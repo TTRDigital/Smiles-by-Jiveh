@@ -14,6 +14,7 @@ Next.js 16 (App Router, static export) + Sanity Studio embedded at `/cms`, Tailw
 | `/who-we-are/`, `/meet-dr-jiveh/`, `/insurance-payment-options/` | Practice pages |
 | `/appointment/` | GoHighLevel appointment form, contact info, map (`/appoinment/` redirects here, in `.htaccess` and `vercel.json`) |
 | 24 treatment pages, e.g. `/general-dentistry/`, `/dental-implants/` | One template (`app/(site)/[slug]`), content in `lib/data/treatments.ts` and Sanity "Treatment" documents |
+| New pages, e.g. `/dentist-wellington-fl/` | Sanity "Page" documents (`/cms` > More pages), same template folder (`app/(site)/[slug]`): the title as the H1, then the text, in the white card of a blog post. None yet; see "New pages" below |
 | `/privacy-policy/` | New (the old site had none); linked from the form and footer |
 | `/blog/` | Lists posts from `/cms` (none yet: hidden from search until the first post) |
 | `/cms` | Sanity Studio |
@@ -80,6 +81,7 @@ In Vercel > Project > Settings > Environment Variables, set `GHL_WEBHOOK_URL` (a
 - **Pages:** Home, Who We Are, Meet Dr. Jiveh, Insurance & Payment Options, Book An Appointment, Privacy Policy. On Book An Appointment and in the Home "Contact Us" section, "GoHighLevel form ID" picks the embedded GHL form; type `off` to show the website's own form instead (sent through `GHL_WEBHOOK_URL`).
 - **Treatments:** by category (General / Cosmetic / Restorative). Each page is a header plus sections: details with table of contents, cards, text and photo, FAQ, or a shared section.
 - **Reviews / FAQs / Blog posts:** collections.
+- **More pages:** new pages at `/<url>/` (title, URL, text with headings, SEO). An address already used by the site or a treatment is refused.
 
 ## Development
 
@@ -109,10 +111,19 @@ On Vercel, `skipTrailingSlashRedirect` is on and `proxy.vercel.ts` makes the sam
 
 Set in the Vercel project (names only; never in the repo): `PREVIEW_SECRET`, `SANITY_READ_TOKEN` (Viewer token, used only in draft mode).
 
+## New pages (Sanity type `page`, for TTR OS v2)
+
+TTR OS stages a new page as a draft document of type `page`; the page lives at `/<slug>/` (one part, small letters, numbers and dashes, trailing slash). Fields: `title` (the H1), `slug.current`, `body` (portable text: normal, h2, h3, h4, bullet and numbered lists, bold, italic, links), `seo.title`, `seo.description` (the meta description), `seo.schema` (optional JSON-LD text; without it the page gets a plain WebPage; review and rating markup is always removed), `seo.noIndex`, and `path` (`/<slug>/`). A document with only `path` and no `slug` is found by its path. Without `seo.title` the title tag is "<title> - Smiles By Jiveh".
+
+- The page is rendered by `app/(site)/[slug]/slug-page.tsx` (treatments and pages) through `components/pages/ContentPageArticle.tsx`. A treatment with the same address always wins, and the site's own addresses (`/appointment/`, `/blog/` and so on) can never be taken.
+- Two thin route files pick the behaviour per build (`next.config.ts`): `page.static.tsx` for the SiteGround export (only pages known at build time; a publish needs the rebuild, as for everything else) and `page.vercel.tsx` for Vercel (an address that was not prerendered is rendered when first asked for).
+- Draft preview: a signed `/api/preview?path=/<slug>/...` link opens the draft at its real address, also when it was never published. Without the link the address answers 404 until the page is published.
+- Publish: `POST /api/revalidate/` with `{_id, _type: "page", path}` makes the published page open on Vercel at once, no rebuild. The sitemap lists published pages (not `noIndex` ones) from the next build on.
+
 ## Publish → refresh on Vercel (`/api/revalidate`)
 
 `POST /api/revalidate` is a Sanity webhook target (`app/api/revalidate/route.vercel.ts`, Vercel builds only). It checks the `sanity-webhook-signature` header (`t=<ms>,v1=<base64url HMAC-SHA256(SANITY_REVALIDATE_SECRET, "<t>.<body>")>`, constant-time) and then refreshes the cache tags of the document's `_id` and `_type`, plus the page at the body's `path` when it is a safe site-relative path. Missing secret: 503; bad signature: 401. Every published Sanity read is tagged `sanity`, the document id (singletons) or the type (collections).
 
-Sanity webhook: URL `https://smilesbyjiveh.com/api/revalidate`, POST, create/update/delete, projection `{_id, _type, path}`, secret = the value of `SANITY_REVALIDATE_SECRET` in Vercel. The site uses trailing slashes (`trailingSlash: true`), so paths look like `/dental-implants/`.
+Sanity webhook: URL `https://smilesbyjiveh.com/api/revalidate/` (with the trailing slash), POST, create/update/delete, projection `{_id, _type, path}`, secret = the value of `SANITY_REVALIDATE_SECRET` in Vercel. The site uses trailing slashes (`trailingSlash: true`), so paths look like `/dental-implants/`.
 
 Page fields the fixer uses: `seo.title`, `seo.description`, `seo.schema` (JSON-LD text; replaces the generated structured data when valid), image `alt`, and `path` (e.g. `/dental-implants/`). `npm run fill-paths` fills `path` on existing documents (`-- --dry-run` first).

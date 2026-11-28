@@ -21,8 +21,8 @@ const onVercel = !!process.env.VERCEL;
 
 const nextConfig: NextConfig = {
   output: onVercel ? undefined : "export",
-  // Files named *.vercel.ts(x) only exist in Vercel builds.
-  pageExtensions: onVercel ? ["vercel.ts", "vercel.tsx", "tsx", "ts"] : ["tsx", "ts"],
+  // Files named *.vercel.ts(x) only exist in Vercel builds, *.static.tsx only in the static export.
+  pageExtensions: onVercel ? ["vercel.ts", "vercel.tsx", "tsx", "ts"] : ["static.tsx", "tsx", "ts"],
   env: { NEXT_PUBLIC_LEAD_ENDPOINT: onVercel ? "/api/lead/" : "/api/lead.php" },
   // /dental-implants/ -> dental-implants/index.html, which Apache serves as is
   // (and matches the old WordPress URLs).

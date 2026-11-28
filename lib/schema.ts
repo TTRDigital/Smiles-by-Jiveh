@@ -1,4 +1,4 @@
-import type { Faq, SiteSettings, Treatment } from "@/lib/types";
+import type { ContentPage, Faq, SiteSettings, Treatment } from "@/lib/types";
 import { absoluteUrl, siteUrl } from "@/lib/site";
 import { images } from "@/lib/data/images";
 
@@ -68,6 +68,18 @@ export function treatmentSchema(t: Treatment, path: string) {
     description: t.seo.description,
     url: absoluteUrl(path),
     about: { "@type": "MedicalProcedure", name: t.title },
+    publisher: { "@id": BUSINESS_ID },
+  };
+}
+
+/** A new page (Sanity type "page") when it has no structured data of its own. */
+export function contentPageSchema(page: ContentPage, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.seo.title,
+    description: page.seo.description,
+    url: absoluteUrl(path),
     publisher: { "@id": BUSINESS_ID },
   };
 }

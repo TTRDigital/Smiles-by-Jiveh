@@ -131,6 +131,42 @@ export const richText = defineType({
   ],
 });
 
+/** Body text of a new page: like Text, plus section headings (H2, H3). The page title is the H1. */
+export const pageText = defineType({
+  name: "pageText",
+  title: "Page text",
+  type: "array",
+  of: [
+    defineArrayMember({
+      type: "block",
+      styles: [
+        { title: "Normal", value: "normal" },
+        { title: "Heading (H2)", value: "h2" },
+        { title: "Subheading (H3)", value: "h3" },
+        { title: "Small heading (H4)", value: "h4" },
+      ],
+      lists: [
+        { title: "Bullets", value: "bullet" },
+        { title: "Numbers", value: "number" },
+      ],
+      marks: {
+        decorators: [
+          { title: "Bold", value: "strong" },
+          { title: "Italic", value: "em" },
+        ],
+        annotations: [
+          defineArrayMember({
+            name: "link",
+            type: "object",
+            title: "Link",
+            fields: [defineField({ name: "href", type: "string", title: "Link", description: "/page/, https://..., tel: or mailto:" })],
+          }),
+        ],
+      },
+    }),
+  ],
+});
+
 export const card = defineType({
   name: "card",
   title: "Card",
@@ -291,4 +327,4 @@ export const sharedBlock = defineType({
 
 export const blockTypes = ["detailsBlock", "cardsBlock", "splitBlock", "faqBlock", "sharedBlock"];
 
-export const objectTypes = [seo, altImage, icon, cta, navLink, richText, card, faqItem, pageHero, detailsBlock, cardsBlock, splitBlock, faqBlock, sharedBlock];
+export const objectTypes = [seo, altImage, icon, cta, navLink, richText, pageText, card, faqItem, pageHero, detailsBlock, cardsBlock, splitBlock, faqBlock, sharedBlock];

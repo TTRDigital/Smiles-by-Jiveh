@@ -3,6 +3,7 @@ import {
   CalendarCheck,
   CircleHelp,
   Cog,
+  FilePlus2,
   FileText,
   HeartHandshake,
   Home,
@@ -33,7 +34,7 @@ const treatments = (S: Parameters<StructureResolver>[0], category: string, title
         .defaultOrdering([{ field: "order", direction: "asc" }]),
     );
 
-/** Grouped sidebar: Settings, Pages, Treatments (by category), Reviews, FAQs, Blog. */
+/** Grouped sidebar: Settings, Pages, Treatments (by category), Reviews, FAQs, Blog, More pages. */
 export const structure: StructureResolver = (S) =>
   S.list()
     .title("Smiles By Jiveh")
@@ -105,5 +106,13 @@ export const structure: StructureResolver = (S) =>
           S.documentTypeList("post")
             .title("Blog posts")
             .defaultOrdering([{ field: "date", direction: "desc" }]),
+        ),
+      S.listItem()
+        .title("More pages")
+        .icon(FilePlus2)
+        .child(
+          S.documentTypeList("page")
+            .title("More pages")
+            .defaultOrdering([{ field: "title", direction: "asc" }]),
         ),
     ]);
