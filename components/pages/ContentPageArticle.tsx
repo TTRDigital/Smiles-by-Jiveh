@@ -1,5 +1,5 @@
 import { breadcrumbSchema, contentPageSchema } from "@/lib/schema";
-import { getHome, getShared, getSiteSettings, getTestimonials, getTreatments } from "@/lib/content";
+import { getHome, getShared, getTreatments } from "@/lib/content";
 import type { ContentPage } from "@/lib/types";
 import { JsonLd, parseSchemaText } from "@/components/ui/JsonLd";
 import { SanityPageLayout } from "@/components/pages/SanityPageLayout";
@@ -21,9 +21,10 @@ function withoutRatings(value: unknown): unknown {
 }
 
 /*
- * A new page (Sanity type "page") at /<slug>/, laid out like a treatment page
- * (components/pages/SanityPageLayout.tsx): photo hero with the title as the H1,
- * the text in sections, then the site's shared sections and closing band.
+ * A new page (Sanity type "page") at /<slug>/, laid out calm and content first
+ * (components/pages/SanityPageLayout.tsx): the site's hero with the title as
+ * the H1, a trust strip, the text in one reading column, related services and
+ * the closing band.
  * Structured data: the CMS text (seo.schema) when valid, otherwise a plain
  * WebPage, plus the breadcrumb. The shared sections add none.
  */
@@ -33,14 +34,14 @@ export async function ContentPageArticle({ page }: { page: ContentPage }) {
     ?.map(withoutRatings)
     .filter((x): x is Record<string, unknown> => x !== undefined);
   const schemas = custom?.length ? custom : [contentPageSchema(page, path)];
-  const [treatments, home, shared, settings, reviews] = await Promise.all([getTreatments(), getHome(), getShared(), getSiteSettings(), getTestimonials()]);
+  const [treatments, home, shared] = await Promise.all([getTreatments(), getHome(), getShared()]);
   return (
     <>
       {schemas.map((data, i) => (
         <JsonLd key={i} data={data} />
       ))}
       <JsonLd data={breadcrumbSchema([{ name: page.title, path }])} />
-      <SanityPageLayout slug={page.slug} title={page.title} body={page.body} treatments={treatments} home={home} shared={shared} settings={settings} reviews={reviews} />
+      <SanityPageLayout slug={page.slug} title={page.title} body={page.body} treatments={treatments} home={home} shared={shared} />
     </>
   );
 }

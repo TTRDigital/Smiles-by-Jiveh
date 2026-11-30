@@ -1,26 +1,28 @@
-import type { HomeContent, Img, Rich, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
-import { images } from "@/lib/data/images";
-import { PageHero } from "@/components/sections/PageHero";
-import { DetailsSection } from "@/components/sections/DetailsSection";
-import { CardSection } from "@/components/sections/Card";
-import { ReviewsCard, WhyChooseUs } from "@/components/sections/SharedSections";
-import { HomeCtaBand, HomeServices } from "@/components/home/HomeSections";
+import Link from "next/link";
+import type { HomeContent, Img, Rich, SharedSections, Treatment } from "@/lib/types";
+import { slugify } from "@/lib/text";
+import { HomeCtaBand, HomeHero } from "@/components/home/HomeSections";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { Icon } from "@/components/ui/Icon";
 import { RichText } from "@/components/ui/RichText";
 
 /*
- * The design of a page or post written in Sanity (by TTR OS or by hand), laid
- * out like the site's treatment pages. Everything here is the site's own: the
- * words are the page's text plus sections already on every treatment page
- * (Why Choose Us, reviews) and the home page (services, closing band); the
- * photos are the site's. Nothing new is said, and no rating markup is added.
+ * The design of a page or post written in Sanity (by TTR OS or by hand): calm
+ * and content first. Everything here is the site's own: the words are the
+ * page's text plus text the site already shows (the Why Choose Us titles, the
+ * home page's services and closing band); the photo is the site's. Nothing new
+ * is said, and no rating markup is added.
  *
- *   1. Hero: a site photo (from the treatment the address names, else the team
- *      photo) beside the title, the opening text and the header's booking button.
- *   2. Sections: the text split at its H2 headings, with the "on this page" list.
- *   3. Trust row: Why Choose Smiles By Jiveh (shared, as on treatment pages).
- *   4. Reviews (shared, as on treatment pages; the widget loads on scroll).
- *   5. Related services: the home page's services slider, closest match first.
- *   6. Book-a-visit band: the home page's closing band.
+ *   1. Hero: the home page's hero (photo behind the title, white fade), with
+ *      the home hero's own photo and video, or a post's own photo.
+ *   2. Trust strip: the Why Choose Smiles By Jiveh titles, small, under the hero
+ *      (the first three on phones).
+ *   3. One centered reading column: the opening answer in a subtle card, then
+ *      each H2 section, separated by quiet dividers. A questions section (H2
+ *      "...questions..." or "FAQ" with H3 questions) becomes the site's accordion.
+ *      No photos in the body unless the text has them.
+ *   4. Related services: the home page's services as plain text cards, closest first.
+ *   5. One book-a-visit band: the home page's closing band.
  */
 
 type Block = Rich[number] & { style?: string; children?: { text?: string }[] };
@@ -48,21 +50,26 @@ export function closestTreatment(slug: string, treatments: Treatment[]): Treatme
   return best;
 }
 
+const textOf = (b: Block) => (b.children ?? []).map((c) => c.text ?? "").join("").trim();
+const isHeading = (b: Block, style: string) => b._type === "block" && b.style === style && !!textOf(b);
+
 /** The opening text (before the first H2) and one section per H2. */
-function splitAtHeadings(body: Rich) {
+function splitAt(body: Rich, style: string) {
   const intro: Rich = [];
   const sections: { heading: string; body: Rich }[] = [];
   for (const b of body as Block[]) {
-    if (b._type === "block" && b.style === "h2") {
-      const heading = (b.children ?? []).map((c) => c.text ?? "").join("").trim();
-      if (heading) {
-        sections.push({ heading, body: [] });
-        continue;
-      }
-    }
-    (sections.length ? sections[sections.length - 1].body : intro).push(b);
+    if (isHeading(b, style)) sections.push({ heading: textOf(b), body: [] });
+    else (sections.length ? sections[sections.length - 1].body : intro).push(b);
   }
   return { intro, sections };
+}
+
+/** A questions section: an H2 about questions whose H3s are all questions. Returns its text before the first question and the questions. */
+function asFaq(section: { heading: string; body: Rich }) {
+  if (!/question|faq/i.test(section.heading)) return null;
+  const { intro, sections } = splitAt(section.body, "h3");
+  if (sections.length < 2 || !sections.every((q) => q.heading.endsWith("?"))) return null;
+  return { intro, items: sections };
 }
 
 export function SanityPageLayout({
@@ -74,48 +81,95 @@ export function SanityPageLayout({
   treatments,
   home,
   shared,
-  settings,
-  reviews,
 }: {
   slug: string;
   title: string;
   body: Rich;
-  /** The page's own photo (a post's main image); otherwise one is chosen from the site. */
+  /** The page's own photo (a post's main image); otherwise the home hero's photo and video. */
   image?: Img;
+  /** Small line above the opening card, e.g. a post's date. */
   eyebrow?: string;
   treatments: Treatment[];
-  home: Pick<HomeContent, "services" | "ctaBand">;
+  home: Pick<HomeContent, "hero" | "services" | "ctaBand">;
   shared: SharedSections;
-  settings: SiteSettings;
-  reviews: Testimonial[];
 }) {
   const match = closestTreatment(slug, treatments);
-  const photo = image ?? match?.hero.images[0] ?? images.teamGroup;
-  const { intro, sections } = splitAtHeadings(body);
-  // The hero card keeps to the first two paragraphs; any longer opening continues in the first card below.
-  const heroText = intro.slice(0, 2);
-  const rest = intro.slice(2);
+  const { intro, sections } = splitAt(body, "h2");
 
-  // Related services: the slide for the matching treatment (or its group) first.
+  // Related services: the matching treatment's slide (or its group's) first, three in all.
   const related = match ? [`/${match.slug}/`, hubs[match.category]] : [];
   const rank = (href: string) => {
     const i = related.indexOf(href);
     return i < 0 ? related.length : i;
   };
-  const slides = [...home.services.slides].sort((a, b) => rank(a.href) - rank(b.href));
+  const services = [...home.services.slides].sort((a, b) => rank(a.href) - rank(b.href)).slice(0, 3);
 
   return (
     <>
-      <PageHero hero={{ eyebrow, heading: title, text: heroText, cta: settings.headerCta, images: [photo] }} />
-      {rest.length ? (
-        <CardSection>
-          <RichText value={rest} className="text-[15px] leading-[1.65] md:text-lg" />
-        </CardSection>
-      ) : null}
-      {sections.length ? <DetailsSection block={{ _type: "detailsBlock", items: sections }} /> : null}
-      <WhyChooseUs data={shared.whyChooseUs} />
-      <ReviewsCard data={shared.testimonials} settings={settings} reviews={reviews} />
-      <HomeServices services={{ ...home.services, slides }} />
+      <HomeHero hero={{ heading: title, text: "", ctas: [], image: image ?? home.hero.image, videoUrl: image ? undefined : home.hero.videoUrl }} />
+
+      <section aria-label={shared.whyChooseUs.heading} className="border-y border-line bg-white">
+        <ul className="container-x grid grid-cols-2 gap-x-4 gap-y-3 py-5 sm:grid-cols-3 lg:grid-cols-6">
+          {shared.whyChooseUs.cards.map((c, i) => (
+            <li key={c.title} className={`${i > 2 ? "hidden sm:flex" : "flex"} items-center gap-2.5 text-[13px] font-semibold leading-[1.35] text-ink md:text-sm`}>
+              <Icon name={c.icon} className="h-5 w-5 shrink-0 text-teal-deep" strokeWidth={1.75} />
+              {c.title}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <article className="bg-white py-10 md:py-16">
+        <div className="mx-auto max-w-[720px] px-4 md:px-0">
+          {eyebrow ? <p className="mb-3 text-sm text-muted">{eyebrow}</p> : null}
+          {intro.length ? (
+            <div className="rounded-[var(--radius-card)] bg-page px-5 py-6 md:px-8 md:py-7">
+              <RichText value={intro} className="text-base leading-[1.7] md:text-lg" />
+            </div>
+          ) : null}
+          {sections.map((s, i) => {
+            const faq = asFaq(s);
+            return (
+              <section key={`${s.heading}-${i}`} id={slugify(s.heading)} aria-label={s.heading} className={i || intro.length ? "mt-10 border-t border-line pt-10 md:mt-14 md:pt-14" : ""}>
+                <h2 className="text-[1.5rem] leading-[1.3] md:text-[2rem] md:leading-[1.25]">{s.heading}</h2>
+                {faq ? (
+                  <>
+                    <RichText value={faq.intro} className="mt-5 text-base leading-[1.7] md:text-[17px]" />
+                    <div className="mt-6">
+                      <FaqAccordion
+                        items={faq.items.map((q) => ({
+                          question: q.heading,
+                          answer: "",
+                          content: <RichText value={q.body} className="[&_a]:text-white" />,
+                        }))}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <RichText value={s.body} className="mt-5 text-base leading-[1.7] md:text-[17px]" />
+                )}
+              </section>
+            );
+          })}
+        </div>
+      </article>
+
+      <section aria-label={home.services.heading} className="py-12 md:py-16">
+        <div className="container-x">
+          <h2 className="mx-auto max-w-[720px] text-center text-[1.5rem] leading-[1.3] md:text-[2rem]">{home.services.heading}</h2>
+          <ul className="mx-auto mt-8 grid max-w-[1100px] gap-5 md:grid-cols-3">
+            {services.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white p-6 transition-shadow hover:shadow-[var(--shadow-card)]">
+                  <span className="font-display text-lg font-bold leading-[1.4] text-black group-hover:text-teal-deep md:text-xl">{s.title}</span>
+                  <span className="mt-2.5 text-[15px] leading-[1.65] text-muted">{s.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <HomeCtaBand band={home.ctaBand} />
     </>
   );

@@ -1,14 +1,15 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import type { Faq } from "@/lib/types";
 
 /**
  * Accordion like the old site's: the open question turns teal. The first is
  * open. Answers stay in the HTML for search engines; closed ones are hidden
- * and taken out of the tab order.
+ * and taken out of the tab order. An item's content (rich text, for pages
+ * written in Sanity) replaces its plain answer when given.
  */
-export function FaqAccordion({ items }: { items: Faq[] }) {
+export function FaqAccordion({ items }: { items: (Faq & { content?: ReactNode })[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
   return (
@@ -43,11 +44,12 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
             >
               <div className="overflow-hidden">
                 <div className="px-5 pb-5 text-[15px] leading-[1.65] text-white/90 md:px-10 md:text-base">
-                  {item.answer.split(/\n+/).map((p) => (
-                    <p key={p} className="mb-3 last:mb-0">
-                      {p}
-                    </p>
-                  ))}
+                  {item.content ??
+                    item.answer.split(/\n+/).map((p) => (
+                      <p key={p} className="mb-3 last:mb-0">
+                        {p}
+                      </p>
+                    ))}
                 </div>
               </div>
             </div>
