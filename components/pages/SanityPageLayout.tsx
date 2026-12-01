@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { HomeContent, Img, Rich, SharedSections, Treatment } from "@/lib/types";
 import { slugify } from "@/lib/text";
+import { images } from "@/lib/data/images";
 import { HomeCtaBand, HomeHero } from "@/components/home/HomeSections";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { Icon } from "@/components/ui/Icon";
@@ -13,11 +14,13 @@ import { RichText } from "@/components/ui/RichText";
  * home page's services and closing band); the photo is the site's. Nothing new
  * is said, and no rating markup is added.
  *
- *   1. Hero: the home page's hero (photo behind the title, white fade), with
- *      the home hero's own photo and video, or a post's own photo.
+ *   1. Hero: the home page's banner style (photo behind the title, white fade)
+ *      with the site's own banner photo from the repo, or a post's own photo.
+ *      No video: where it can't play it shows a dark empty box.
  *   2. Trust strip: the Why Choose Smiles By Jiveh titles, small, under the hero
  *      (the first three on phones).
- *   3. One centered reading column: the opening answer in a subtle card, then
+ *   3. One centered reading column inside the site's white rounded card on the
+ *      grey page, as on the treatment pages: the opening answer in a subtle card, then
  *      each H2 section, separated by quiet dividers. A questions section (H2
  *      "...questions..." or "FAQ" with H3 questions) becomes the site's accordion.
  *      No photos in the body unless the text has them.
@@ -85,12 +88,12 @@ export function SanityPageLayout({
   slug: string;
   title: string;
   body: Rich;
-  /** The page's own photo (a post's main image); otherwise the home hero's photo and video. */
+  /** The page's own photo (a post's main image); otherwise the site's banner photo. */
   image?: Img;
   /** Small line above the opening card, e.g. a post's date. */
   eyebrow?: string;
   treatments: Treatment[];
-  home: Pick<HomeContent, "hero" | "services" | "ctaBand">;
+  home: Pick<HomeContent, "services" | "ctaBand">;
   shared: SharedSections;
 }) {
   const match = closestTreatment(slug, treatments);
@@ -106,7 +109,7 @@ export function SanityPageLayout({
 
   return (
     <>
-      <HomeHero hero={{ heading: title, text: "", ctas: [], image: image ?? home.hero.image, videoUrl: image ? undefined : home.hero.videoUrl }} />
+      <HomeHero hero={{ heading: title, text: "", ctas: [], image: image ?? images.heroVideoPoster }} />
 
       <section aria-label={shared.whyChooseUs.heading} className="border-y border-line bg-white">
         <ul className="container-x grid grid-cols-2 gap-x-4 gap-y-3 py-5 sm:grid-cols-3 lg:grid-cols-6">
@@ -119,8 +122,9 @@ export function SanityPageLayout({
         </ul>
       </section>
 
-      <article className="bg-white py-10 md:py-16">
-        <div className="mx-auto max-w-[720px] px-4 md:px-0">
+      <article className="container-x py-[25px]">
+        <div className="card mx-auto max-w-[1100px] px-4 py-10 sm:px-6 md:px-10 md:py-16">
+          <div className="mx-auto max-w-[720px]">
           {eyebrow ? <p className="mb-3 text-sm text-muted">{eyebrow}</p> : null}
           {intro.length ? (
             <div className="rounded-[var(--radius-card)] bg-page px-5 py-6 md:px-8 md:py-7">
@@ -151,10 +155,11 @@ export function SanityPageLayout({
               </section>
             );
           })}
+          </div>
         </div>
       </article>
 
-      <section aria-label={home.services.heading} className="py-12 md:py-16">
+      <section aria-label={home.services.heading} className="pb-12 pt-6 md:pb-16 md:pt-8">
         <div className="container-x">
           <h2 className="mx-auto max-w-[720px] text-center text-[1.5rem] leading-[1.3] md:text-[2rem]">{home.services.heading}</h2>
           <ul className="mx-auto mt-8 grid max-w-[1100px] gap-5 md:grid-cols-3">
