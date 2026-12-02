@@ -11,11 +11,13 @@ Next.js 16 (App Router, static export) + Sanity Studio embedded at `/cms`, Tailw
 Premium and minimal: a full-screen film banner, generous ivory space, small-caps section labels, teal gradient bands, framed photos, quiet scroll reveals.
 
 - **Brand palette** (`app/globals.css`): teal leads. Large areas use the gradient `#8FB1B8` (top) / `#81A5AC` (mid) / `#4F6D73` (base) (`.band-teal`; `.teal-base` is the deep base). Navy `#1A223D` is for the logo and headline type only, never a background. Beige `#D2C7AA` is an accent only (hairlines, italic accents on teal). Ivory `#F5F2E9` for grounds, cards and type on teal; white for photo borders (`.photo-frame`). Ivory type only sits on the deep teal base (4.98:1); every text pairing passes WCAG AA.
-- **Logo**: the supplied file, unaltered, on light grounds (header, footer, the light top of the closing band).
+- **Logo**: the supplied file, unaltered, on light grounds (header and ivory footer).
 - **Fonts** (`app/layout.tsx`): Newsreader (light display serif, its italic for accent phrases) and Manrope for text.
 - **Headings** go through `components/ui/Display.tsx`: one-sentence headings of four words or fewer become uppercase statements; longer ones get an italic accent on their last phrase. Words never change.
-- **Home rhythm**: film banner (headline low, one clear call to action, scroll cue) → philosophy and three image cards → office photo and story → numbers band → services gallery → Dr. Jiveh → expandable approach → before & after carousel → reviews → three-step process → contact → closing call.
-- **Motion**: headline words rise in, sections fade/slide in on scroll, the banner photo drifts slowly; all off for visitors who prefer reduced motion.
+- **Home rhythm**: film banner (headline and both calls to action solid from the first paint, on a deep-teal scrim) → philosophy and three stacking pillar cards → consultation photo and story → numbers band → services gallery → Dr. Jiveh → Why Choose cards → before & after carousel (labelled Before / After) → reviews → three-step process (stacking cards) → contact → closing banner (the live site's banner photo behind the text).
+- **Images follow the live site page by page and section by section.** Do not move a photo to another section or page, swap it, or add stock/AI images; new design touches use type, colour and shape instead.
+- **Stacking cards** (`components/ui/StackCards.tsx`): each card is sticky a little lower than the one before, and shrinks/dims slightly as the next one covers it. On short screens (under 600px tall, e.g. a phone held sideways) they are an ordinary list, so nothing is trapped or clipped.
+- **Motion**: headline lines rise in (always fully opaque), sections fade/slide in on scroll, photos drift and parallax gently, numbers count up, cards stack; all off for visitors who prefer reduced motion.
 - **No text on photos** except the banner headline (on a deep-teal fade); **less to read**: long paragraphs fold behind "Read more", treatment topics open on tap on phones; all text stays in the HTML.
 
 ### Home banner video
@@ -23,7 +25,7 @@ Premium and minimal: a full-screen film banner, generous ivory space, small-caps
 `components/home/HeroVideo.tsx` plays the banner video over the banner photo, muted, looping and inline, on phones, tablets and computers, and only fades it in once the browser reports it is actually playing; otherwise the photo stays (no black box, no spinner).
 
 - **Best: a video file.** Put `hero.mp4` (H.264) and ideally `hero.webm` (VP9) in `public/videos/` and set `heroVideoFiles` in `lib/data/images.ts` (e.g. `{ mp4: "/videos/hero.mp4", webm: "/videos/hero.webm" }`), or put an `.mp4` link in the CMS "Background video" field. Aim for 1920×1080 or 1280×720, 10–20 s, no audio, under about 6 MB.
-- **Fallback: YouTube** (the CMS link). YouTube can refuse to play an embedded video (bot checks, blockers, autoplay rules); the player stays invisible and is removed after 10 s if it never starts.
+- **Fallback: YouTube** (the CMS link). YouTube can refuse to play an embedded video (bot checks, blockers, autoplay rules); the player plays seconds 2–47 (skipping the opening logo and closing card), has every YouTube control hidden, stays invisible until it is actually playing, and is removed only if YouTube reports an error. A video file is still the reliable path.
 
 ## Pages (URLs unchanged from WordPress)
 

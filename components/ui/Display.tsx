@@ -2,7 +2,12 @@ import { createElement, type ReactNode } from "react";
 
 const words = (text: string) => text.trim().split(/\s+/).filter(Boolean);
 
-const sentences = (text: string) => text.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+// Sentence ends, but not after titles such as "Dr." ("Led by Dr. Farokh Jiveh" is one sentence).
+const sentences = (text: string) =>
+  text
+    .trim()
+    .split(/(?<!\b(?:Dr|Mr|Mrs|Ms|St|Jr|Sr|vs))(?<=[.!?])\s+/)
+    .filter(Boolean);
 
 /** One-sentence headings of four words or fewer read as uppercase statements ("CONTACT US"). */
 export const isStatement = (text: string) => sentences(text).length === 1 && words(text).length <= 4;

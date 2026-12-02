@@ -32,6 +32,25 @@ export function GhlFormEmbed({
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(eager);
+  const [shown, setShown] = useState(false);
+
+  // GoHighLevel's script keeps the iframe hidden (off screen) until the form has loaded: show a form-shaped
+  // placeholder in the reserved space until then, so there is never an empty box.
+  useEffect(() => {
+    if (!near) return;
+    const t = window.setInterval(() => {
+      const f = box.current?.querySelector("iframe");
+      if (!f) return;
+      const s = getComputedStyle(f);
+      const r = f.getBoundingClientRect();
+      const b = box.current!.getBoundingClientRect();
+      if (s.visibility !== "hidden" && +s.opacity > 0.5 && r.left >= b.left - 2 && r.height > 200) {
+        setShown(true);
+        window.clearInterval(t);
+      }
+    }, 250);
+    return () => window.clearInterval(t);
+  }, [near]);
 
   useEffect(() => {
     const el = box.current;
@@ -51,7 +70,16 @@ export function GhlFormEmbed({
   }, [near]);
 
   return (
-    <div ref={box} style={{ minHeight: height }}>
+    <div ref={box} className="relative" style={{ minHeight: height }}>
+      <div aria-hidden="true" className={`absolute inset-0 p-6 transition-opacity duration-500 md:p-8 ${shown ? "pointer-events-none opacity-0" : "opacity-100"}`}>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="mb-7">
+            <div className="skeleton h-3 w-28 rounded-full" />
+            <div className="skeleton mt-3 h-11 rounded-lg" />
+          </div>
+        ))}
+        <div className="skeleton h-12 rounded-full" />
+      </div>
       {near ? (
         <iframe
           loading={eager ? "lazy" : undefined}
@@ -71,7 +99,7 @@ export function GhlFormEmbed({
           data-form-id={formId}
           // GoHighLevel's embed code; form_embed.js then grows the iframe to the form's height.
           style={{ width: "100%", height, border: "none", borderRadius: 8 }}
-          className="block"
+          className="relative block"
         />
       ) : null}
     </div>

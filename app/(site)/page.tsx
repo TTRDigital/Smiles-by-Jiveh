@@ -18,12 +18,14 @@ const fmt = (s: { value: number; decimals?: number; suffix?: string }) =>
 
 export default async function HomePage() {
   const [home, settings, reviews, shared, about] = await Promise.all([getHome(), getSiteSettings(), getTestimonials(), getShared(), getAbout()]);
-  // Numbers band: the practice's own figures from Who We Are (smiles, years) and the live Google rating from Site
-  // settings (the Who We Are rating figure differs from Google's, so it is not repeated here).
-  const [smiles, years, ratingStat] = about.specialties.stats;
+  // Numbers band, only figures that agree with the rest of the site: smiles transformed (Who We Are, and Why Choose's
+  // "more than 10,000 patients"), the year the practice has served the area since (Why Choose: "since 1997"), and
+  // the live Google rating (Site settings; the Google widget shows the same). The site's years-of-experience figures
+  // disagree with one another (20+, 27+, over 28), so none is repeated here.
+  const [smiles, , ratingStat] = about.specialties.stats;
   const stats = [
     smiles ? { value: fmt(smiles), label: smiles.label } : null,
-    years ? { value: fmt(years), label: years.label } : null,
+    { value: "1997", label: "Proudly serving since" },
     settings.googleRating && ratingStat ? { value: settings.googleRating.toFixed(1), label: ratingStat.label } : null,
   ].filter((s): s is { value: string; label: string } => !!s);
   return (
@@ -58,7 +60,7 @@ export default async function HomePage() {
       </section>
       <Process data={shared.process} />
       <HomeContact contact={home.contact} settings={settings} />
-      <HomeCtaBand band={home.ctaBand} logo={settings.logo} />
+      <HomeCtaBand band={home.ctaBand} />
     </>
   );
 }
