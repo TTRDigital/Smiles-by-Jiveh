@@ -75,7 +75,7 @@ export function Slider({
 
   const btn =
     arrows === "teal"
-      ? "flex h-12 w-12 items-center justify-center rounded-full bg-teal text-white shadow-sm transition-colors hover:bg-teal-hi"
+      ? "flex h-12 w-12 items-center justify-center rounded-full bg-teal text-ivory shadow-sm transition-colors hover:bg-teal-hi"
       : arrows === "glass"
         ? "flex h-12 w-12 items-center justify-center rounded-full border border-white/70 bg-white/75 text-ink shadow-[0_10px_30px_-12px_rgb(23_46_48/0.5)] backdrop-blur-md transition-colors hover:bg-white"
         : "flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-black/30 text-white transition-colors hover:bg-black/45";
@@ -105,10 +105,10 @@ export function Slider({
             <span className="absolute inset-y-[-1px] left-0 bg-teal transition-[width] duration-300" style={{ width: `${Math.max(12, progress * 100)}%` }} />
           </div>
           <div className="flex gap-2.5">
-            <button type="button" aria-label="Previous slide" onClick={() => step(-1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-teal hover:bg-teal hover:text-white">
+            <button type="button" aria-label="Previous slide" onClick={() => step(-1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-teal hover:bg-teal hover:text-ivory">
               <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
             </button>
-            <button type="button" aria-label="Next slide" onClick={() => step(1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-teal hover:bg-teal hover:text-white">
+            <button type="button" aria-label="Next slide" onClick={() => step(1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-teal hover:bg-teal hover:text-ivory">
               <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
             </button>
           </div>

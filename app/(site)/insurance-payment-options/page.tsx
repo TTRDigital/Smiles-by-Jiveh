@@ -38,7 +38,7 @@ export default async function InsurancePage() {
         <div className="mx-auto max-w-[860px] text-center">
           <Display text={p.heading} className="text-[30px] leading-[1.15] md:text-[46px]" statementClassName="md:text-[42px]!" />
           {p.text ? <p className="mt-5 text-[15px] leading-[1.8] md:text-base">{p.text}</p> : null}
-          <h3 className="mt-12 text-[26px] italic text-sand-deep md:text-[30px]">{p.directHeading}</h3>
+          <h3 className="mt-12 text-[26px] italic text-teal md:text-[30px]">{p.directHeading}</h3>
           {p.directText ? <p className="mt-3 text-[15px] leading-[1.8]">{p.directText}</p> : null}
           <ul className="mx-auto mt-8 grid max-w-[720px] grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-4">
             {p.methods.map((m) => (
@@ -52,7 +52,7 @@ export default async function InsurancePage() {
             ))}
           </ul>
           {p.dueNote ? <p className="mt-7 text-[15px] leading-[1.8]">{p.dueNote}</p> : null}
-          <h3 className="mt-14 text-[26px] italic text-sand-deep md:text-[30px]">{p.financingHeading}</h3>
+          <h3 className="mt-14 text-[26px] italic text-teal md:text-[30px]">{p.financingHeading}</h3>
           {p.financingText ? <p className="mt-3 text-[15px] leading-[1.8]">{p.financingText}</p> : null}
         </div>
         <div className="mt-10 md:mt-12">

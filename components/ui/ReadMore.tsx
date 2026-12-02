@@ -48,7 +48,7 @@ export function ReadMore({
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
         className={`mt-4 min-h-11 items-center gap-2.5 ${fromMd ? "hidden md:inline-flex" : "inline-flex"} text-[12px] font-bold uppercase tracking-[0.16em] transition-colors ${
-          dark ? "text-sand hover:text-white" : "text-teal hover:text-teal-deep"
+          dark ? "text-ivory hover:text-sand" : "text-teal hover:text-teal-deep"
         }`}
       >
         <span className={`flex h-7 w-7 items-center justify-center rounded-full border ${dark ? "border-sand/50" : "border-teal/40"}`}>

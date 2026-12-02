@@ -16,14 +16,14 @@ export function CardsSection({ block }: { block: CardsBlock }) {
         <ReadMore fold={richLength(block.text) > 360} height={165} className="mx-auto mt-6 max-w-[760px] text-left md:text-center">
           <RichText value={block.text} className="text-[15px] leading-[1.8] [&_h4]:font-display [&_h4]:text-2xl md:text-base [&_ul]:text-left" />
         </ReadMore>
-        {block.subheading ? <h3 className="mt-8 text-[24px] italic text-sand-deep md:text-[28px]">{block.subheading}</h3> : null}
+        {block.subheading ? <h3 className="mt-8 text-[24px] italic text-teal md:text-[28px]">{block.subheading}</h3> : null}
       </div>
       {block.cards.length ? (
         block.layout === "list" ? (
           <ul className="mx-auto mt-12 grid max-w-[1150px] gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
             {block.cards.map((c) => (
               <li key={c.title} className="flex items-start gap-4 border-b border-line py-5 text-[15px] leading-snug text-ink">
-                <Icon name={c.icon ?? "hand-point-right"} className="mt-0.5 h-4 w-4 shrink-0 text-sand-deep" />
+                <Icon name={c.icon ?? "hand-point-right"} className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
                 {c.title}
               </li>
             ))}

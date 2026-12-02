@@ -17,7 +17,7 @@ export default async function PrivacyPage() {
       <div className="mx-auto max-w-[860px]">
         <h1 className="text-[40px] leading-[1.06] md:text-[60px]">{page.heading}</h1>
         {page.updated && !isPlaceholder(page.updated) ? <p className="pill mt-5">Effective {page.updated}</p> : null}
-        <span aria-hidden="true" className="mt-8 block h-px w-20 bg-sand-deep/45" />
+        <span aria-hidden="true" className="mt-8 block h-px w-20 bg-sand" />
         <RichText value={page.body} className="mt-10 text-[15px] leading-[1.85] [&_h4]:font-display md:text-[16.5px]" />
       </div>
     </section>

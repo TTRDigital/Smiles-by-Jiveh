@@ -30,7 +30,7 @@ export default async function WhoWeArePage() {
         <div>
           <Pill>{page.hero.eyebrow}</Pill>
           <Display as="h1" text={page.hero.heading} className="mt-6 text-[38px] leading-[1.06] md:text-[56px] lg:text-[60px]" statementClassName="md:text-[52px]!" />
-          <span aria-hidden="true" className="mt-8 block h-px w-20 bg-sand-deep/45" />
+          <span aria-hidden="true" className="mt-8 block h-px w-20 bg-sand" />
           <p className="mt-7 text-[15px] leading-[1.8] text-body md:text-[16.5px]">{page.hero.text}</p>
           {page.hero.cta ? (
             <div className="mt-9">
@@ -40,7 +40,7 @@ export default async function WhoWeArePage() {
             </div>
           ) : null}
         </div>
-        <div data-reveal="right" className="relative aspect-[1440/1080] overflow-hidden rounded-[var(--radius-panel)]">
+        <div data-reveal="right" className="photo-frame relative aspect-[1440/1080] overflow-hidden rounded-[var(--radius-panel)]">
           <Image src={page.hero.image.src} alt={page.hero.image.alt || page.hero.heading} fill priority fetchPriority="high" sizes="(min-width: 1340px) 710px, (min-width: 768px) 55vw, 100vw" className="object-cover" />
         </div>
       </section>
@@ -55,7 +55,7 @@ export default async function WhoWeArePage() {
             <RichText value={page.philosophy.text} className="text-[15px] leading-[1.85] text-body md:text-[16.5px]" />
           </ReadMore>
         </div>
-        <div data-reveal="up" className="relative mt-12 aspect-[2/1] overflow-hidden rounded-[var(--radius-panel)] md:mt-16 md:aspect-[1296/560]">
+        <div data-reveal="up" className="photo-frame relative mt-12 aspect-[2/1] overflow-hidden rounded-[var(--radius-panel)] md:mt-16 md:aspect-[1296/560]">
           <Image src={page.philosophy.image.src} alt={page.philosophy.image.alt || page.philosophy.heading} fill sizes="(min-width: 1340px) 1296px, 100vw" className="object-cover object-[50%_40%]" />
         </div>
       </section>

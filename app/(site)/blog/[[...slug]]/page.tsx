@@ -49,7 +49,7 @@ export default async function BlogPage(props: PageProps<"/blog/[[...slug]]">) {
     <section className="container-x pb-24 pt-10 md:pb-32 md:pt-16">
       <div>
         <h1 className="statement text-[44px] md:text-[64px]">Blog</h1>
-        <span aria-hidden="true" className="mt-8 block h-px w-20 bg-sand-deep/45" />
+        <span aria-hidden="true" className="mt-8 block h-px w-20 bg-sand" />
         {posts.length ? (
           <ul className="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((p) => (
@@ -67,7 +67,7 @@ export default async function BlogPage(props: PageProps<"/blog/[[...slug]]">) {
             ))}
           </ul>
         ) : (
-          <p className="mt-8 font-display text-[24px] font-light italic text-sand-deep">Articles are coming soon.</p>
+          <p className="mt-8 font-display text-[24px] font-light italic text-teal">Articles are coming soon.</p>
         )}
       </div>
     </section>

@@ -8,15 +8,22 @@ Next.js 16 (App Router, static export) + Sanity Studio embedded at `/cms`, Tailw
 
 ## Design
 
-Quiet, editorial luxury: white pages with ivory, cream and soft teal (`mist`) bands, one deep spruce band colour, large rounded photo panels, pill buttons.
+Premium and minimal: a full-screen film banner, generous ivory space, small-caps section labels, teal gradient bands, framed photos, quiet scroll reveals.
 
-- **Tokens** are in `app/globals.css` (`@theme`): `ivory` page, `cream` panels, `spruce` dark band, `teal` (the brand teal `#81a5ac` deepened to `#3c6770` for buttons and links; `teal-soft` is the brand colour itself, for lines only), `sand` and `sand-deep` (`#d2c7aa` deepened to `#76643c` for small labels and italic accents). Every text pairing passes WCAG AA.
+- **Brand palette** (`app/globals.css`): teal leads. Large areas use the gradient `#8FB1B8` (top) / `#81A5AC` (mid) / `#4F6D73` (base) (`.band-teal`; `.teal-base` is the deep base). Navy `#1A223D` is for the logo and headline type only, never a background. Beige `#D2C7AA` is an accent only (hairlines, italic accents on teal). Ivory `#F5F2E9` for grounds, cards and type on teal; white for photo borders (`.photo-frame`). Ivory type only sits on the deep teal base (4.98:1); every text pairing passes WCAG AA.
+- **Logo**: the supplied file, unaltered, on light grounds (header, footer, the light top of the closing band).
 - **Fonts** (`app/layout.tsx`): Newsreader (light display serif, its italic for accent phrases) and Manrope for text.
-- **Headings** go through `components/ui/Display.tsx`: one-sentence headings of four words or fewer become uppercase statements ("CONTACT US"); longer ones get an italic accent on their last phrase. The words are never changed, so headings typed in `/cms` just work.
-- **Eyebrows** (`Pill`) are tiny tracked capitals after a hairline.
-- **No text on photos**: headings, captions and cards sit beside or under photos, never over faces.
-- **Less to read, nothing removed**: long paragraphs show their first lines and a "Read more" button (`components/ui/ReadMore.tsx`; whether to fold is decided on the server from the text length, so nothing moves after load). All text stays in the HTML for search engines.
-- **Phones first**: card rows (intro cards, Why Choose Us, Our Process, before/after photos) swipe sideways on phones instead of stacking; footer link columns fold open and closed.
+- **Headings** go through `components/ui/Display.tsx`: one-sentence headings of four words or fewer become uppercase statements; longer ones get an italic accent on their last phrase. Words never change.
+- **Home rhythm**: film banner (headline low, one clear call to action, scroll cue) → philosophy and three image cards → office photo and story → numbers band → services gallery → Dr. Jiveh → expandable approach → before & after carousel → reviews → three-step process → contact → closing call.
+- **Motion**: headline words rise in, sections fade/slide in on scroll, the banner photo drifts slowly; all off for visitors who prefer reduced motion.
+- **No text on photos** except the banner headline (on a deep-teal fade); **less to read**: long paragraphs fold behind "Read more", treatment topics open on tap on phones; all text stays in the HTML.
+
+### Home banner video
+
+`components/home/HeroVideo.tsx` plays the banner video over the banner photo, muted, looping and inline, on phones, tablets and computers, and only fades it in once the browser reports it is actually playing; otherwise the photo stays (no black box, no spinner).
+
+- **Best: a video file.** Put `hero.mp4` (H.264) and ideally `hero.webm` (VP9) in `public/videos/` and set `heroVideoFiles` in `lib/data/images.ts` (e.g. `{ mp4: "/videos/hero.mp4", webm: "/videos/hero.webm" }`), or put an `.mp4` link in the CMS "Background video" field. Aim for 1920×1080 or 1280×720, 10–20 s, no audio, under about 6 MB.
+- **Fallback: YouTube** (the CMS link). YouTube can refuse to play an embedded video (bot checks, blockers, autoplay rules); the player stays invisible and is removed after 10 s if it never starts.
 
 ## Pages (URLs unchanged from WordPress)
 

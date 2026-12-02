@@ -40,7 +40,7 @@ export function SplitSection({ block }: { block: SplitBlock }) {
             <ul className="mt-7 grid gap-3">
               {block.items.map((c) => (
                 <li key={c.title} className="flex gap-4 rounded-[18px] bg-white px-5 py-4">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal text-white">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal text-ivory">
                     <Icon name="check" className="h-3 w-3" strokeWidth={2.5} />
                   </span>
                   <span>

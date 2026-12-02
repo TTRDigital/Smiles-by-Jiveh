@@ -38,7 +38,7 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
   return (
     <>
       <div className="hidden bg-spruce lg:block">
-        <div className="container-x flex h-[38px] items-center justify-end gap-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-ivory/85">
+        <div className="container-x flex h-[38px] items-center justify-end gap-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-ivory">
           <a
             href={mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
             target="_blank"
@@ -61,7 +61,7 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
 
       <header
         className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-500 ${
-          scrolled ? "bg-ivory/90 shadow-[0_1px_0_0_rgb(27_42_44/0.08),0_18px_40px_-28px_rgb(23_46_48/0.35)] backdrop-blur-xl" : "bg-ivory shadow-[var(--shadow-header)]"
+          scrolled ? "bg-ivory/90 shadow-[0_1px_0_0_rgb(36_56_61/0.08),0_18px_40px_-28px_rgb(79_109_115/0.45)] backdrop-blur-xl" : "bg-ivory shadow-[var(--shadow-header)]"
         }`}
       >
         <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-6 lg:h-[84px]">
@@ -77,7 +77,7 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
             </ul>
             <Link
               href={cta.href}
-              className="ml-3 inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-teal px-5 text-[10px] font-bold uppercase tracking-[0.12em] xl:h-[46px] xl:px-5 xl:text-[12px] xl:tracking-[0.08em] 2xl:px-6 2xl:tracking-[0.14em] text-white shadow-[0_14px_30px_-14px_rgb(44_79_86/0.7)] transition-colors hover:bg-teal-hi xl:ml-6"
+              className="ml-3 inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-teal px-5 text-[10px] font-bold uppercase tracking-[0.12em] xl:h-[46px] xl:px-5 xl:text-[12px] xl:tracking-[0.08em] 2xl:px-6 2xl:tracking-[0.14em] text-ivory shadow-[0_14px_30px_-14px_rgb(79_109_115/0.75)] transition-colors hover:bg-teal-hi xl:ml-6"
             >
               {cta.label}
             </Link>
@@ -88,7 +88,7 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
             href={phoneHref}
             data-track="click_to_call"
             aria-label={`Call ${phone}`}
-            className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-teal px-4 text-[13px] font-bold tracking-[0.02em] text-white shadow-[0_10px_24px_-12px_rgb(44_79_86/0.7)] lg:hidden"
+            className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-teal px-4 text-[13px] font-bold tracking-[0.02em] text-ivory shadow-[0_10px_24px_-12px_rgb(79_109_115/0.75)] lg:hidden"
           >
             <Phone className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span className="max-[359px]:hidden">{phone}</span>
@@ -271,7 +271,7 @@ function MobileMenu({
               );
             })}
           </ul>
-          <Link href={cta.href} className="mt-8 flex h-[52px] items-center justify-center rounded-full bg-teal px-6 text-[12px] font-bold uppercase tracking-[0.16em] text-white">
+          <Link href={cta.href} className="mt-8 flex h-[52px] items-center justify-center rounded-full bg-teal px-6 text-[12px] font-bold uppercase tracking-[0.16em] text-ivory">
             {cta.label}
           </Link>
           <div className="mt-10 grid gap-3 text-[13px] text-body">

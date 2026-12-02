@@ -85,3 +85,10 @@ export const images = {
 } satisfies Record<string, Img>;
 
 export type ImageKey = keyof typeof images;
+
+/*
+ * Self-hosted banner video for the home page. Leave empty to use the YouTube link from the CMS (which YouTube may
+ * refuse to play; the banner photo then stays). To use a file: put hero.mp4 (H.264) and, ideally, hero.webm (VP9)
+ * in public/videos/ and set the paths here, e.g. { mp4: "/videos/hero.mp4", webm: "/videos/hero.webm" }.
+ */
+export const heroVideoFiles: { mp4?: string; webm?: string } = {};

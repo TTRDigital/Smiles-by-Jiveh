@@ -21,7 +21,7 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
       <div className={`grid gap-3 ${cls}`}>
         {imgs.map((img, i) => (
           // Each photo keeps its own shape: these are before/after photos with labels printed on them.
-          <div key={img.src} className="relative overflow-hidden rounded-[var(--radius-card)]" style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : "3 / 2" }}>
+          <div key={img.src} className="photo-frame relative overflow-hidden rounded-[var(--radius-card)]" style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : "3 / 2" }}>
             <Image src={img.src} alt={img.alt || hero.heading} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className="object-cover" />
           </div>
         ))}
@@ -32,7 +32,7 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
           // The slider takes the shape of its first photo; other photos fit inside it uncropped.
           <div
             key={img.src}
-            className="relative w-full overflow-hidden rounded-[var(--radius-panel)] bg-paper"
+            className="photo-frame relative w-full overflow-hidden rounded-[var(--radius-panel)] bg-paper"
             style={{ aspectRatio: imgs[0].width && imgs[0].height ? `${imgs[0].width} / ${imgs[0].height}` : "4 / 5" }}
           >
             <Image src={img.src} alt={img.alt || hero.heading} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className={i === 0 ? "object-cover" : "object-contain"} />
@@ -40,7 +40,7 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
         ))}
       </Slider>
     ) : imgs[0] ? (
-      <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-panel)] lg:aspect-square ${cls}`}>
+      <div className={`photo-frame relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-panel)] lg:aspect-square ${cls}`}>
         <Image src={imgs[0].src} alt={imgs[0].alt || hero.heading} fill priority fetchPriority="high" sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className="object-cover" />
       </div>
     ) : null;
@@ -61,7 +61,7 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
         <div className="lg:order-1">
           <Pill>{hero.eyebrow}</Pill>
           <Display as="h1" text={hero.heading} className="mt-6 text-[38px] leading-[1.06] md:text-[56px] lg:text-[60px] lg:leading-[1.04]" statementClassName="md:text-[44px]! lg:text-[40px]! xl:text-[48px]!" />
-          <span aria-hidden="true" className="mt-8 block h-px w-20 bg-sand-deep/45" />
+          <span aria-hidden="true" className="mt-8 block h-px w-20 bg-sand" />
           <ReadMore fold={richLength(hero.text) > 420} height={175} className="mt-7">
             <RichText value={hero.text} className="text-[15px] leading-[1.8] md:text-[16.5px] [&_p]:mb-4" />
           </ReadMore>

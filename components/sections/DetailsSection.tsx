@@ -22,7 +22,7 @@ export function DetailsSection({ block }: { block: DetailsBlock }) {
               <li key={it.id} className="border-b border-line [counter-increment:toc]">
                 <a
                   href={`#${it.id}`}
-                  className="flex gap-4 py-3 text-body transition-colors before:w-6 before:shrink-0 before:font-display before:italic before:text-sand-deep before:content-[counter(toc,decimal-leading-zero)] hover:text-teal-deep"
+                  className="flex gap-4 py-3 text-body transition-colors before:w-6 before:shrink-0 before:font-display before:italic before:text-teal before:content-[counter(toc,decimal-leading-zero)] hover:text-teal-deep"
                 >
                   {it.heading}
                 </a>
@@ -45,14 +45,14 @@ export function DetailsSection({ block }: { block: DetailsBlock }) {
                   bodyClassName="md:contents"
                   header={
                     <div className="flex items-baseline gap-4">
-                      <span aria-hidden="true" className="font-display text-[19px] italic text-sand-deep md:text-[22px]">
+                      <span aria-hidden="true" className="font-display text-[19px] italic text-teal md:text-[22px]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <h3 className="text-[22px] leading-[1.22] md:text-[30px]">{it.heading}</h3>
                     </div>
                   }
                   media={
-                    <div className="relative mt-5 overflow-hidden rounded-[20px] md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0">
+                    <div className="photo-frame relative mt-5 overflow-hidden rounded-[20px] md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0">
                       <Image
                         src={it.image.src}
                         alt={it.image.alt || it.heading}
@@ -77,7 +77,7 @@ export function DetailsSection({ block }: { block: DetailsBlock }) {
                   className={`rounded-[var(--radius-card)] p-6 ${twoCols ? "md:p-8" : "md:p-10"} ${i % 2 ? "bg-ivory" : "bg-mist"}`}
                   header={
                     <div className="flex items-baseline gap-4">
-                      <span aria-hidden="true" className="font-display text-[19px] italic text-sand-deep md:text-[22px]">
+                      <span aria-hidden="true" className="font-display text-[19px] italic text-teal md:text-[22px]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <h2 className={`text-[22px] leading-[1.22] ${twoCols ? "md:text-[28px]" : "md:text-[34px]"}`}>{it.heading}</h2>

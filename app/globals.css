@@ -1,52 +1,56 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Smiles By Jiveh design tokens: an editorial, quiet-luxury look.
-   White pages with ivory, cream and teal-mist bands, one deep spruce band
-   colour (the practice's teal taken dark), the brand's muted teal #81a5ac and sand #d2c7aa deepened
-   where they carry text so every pairing passes WCAG AA. Newsreader (light
-   display serif with true italics) for headings, Manrope for text.
+   Smiles By Jiveh design tokens (brand rules, Dec 2026):
+   - Teal leads: large areas use the gradient #8FB1B8 (top) / #81A5AC (mid) /
+     #4F6D73 (base). Text on teal is ivory and only sits on the deep base
+     (#4F6D73, 4.98:1); lighter teal carries navy headlines or ivory cards.
+   - Navy #1A223D is for the logo and headline type only, never a background.
+   - Beige #D2C7AA is a warm accent only (hairlines, numerals, accents on teal).
+   - Ivory #F5F2E9 for light grounds and cards, and for type on teal.
+   - White for photo borders.
+   Newsreader (light display serif with true italics) for headings, Manrope for text.
    ========================================================================== */
 
 @theme {
   /* Text */
-  --color-ink: #1b2a2c;
-  --color-heading: #1b2a2c;
-  --color-hero: #1b2a2c;
-  --color-body: #364244;
-  --color-muted: #5a6466;
-  --color-nav: #1b2a2c;
+  --color-heading: #1a223d;
+  --color-hero: #1a223d;
+  --color-ink: #24383d;
+  --color-body: #33474c;
+  --color-muted: #52666b;
+  --color-nav: #24383d;
 
-  /* Brand. "teal" is the brand teal deepened for buttons and links (6.2:1 with white);
-     teal-soft is the brand colour as it is, for lines and tints only. */
-  --color-teal: #3c6770;
-  --color-teal-hi: #31575f;
-  --color-teal-deep: #2c4f56;
+  /* Brand teal. "teal" (buttons, links) is the brand base #4F6D73 (ivory 4.98:1, white 5.57:1). */
+  --color-teal: #4f6d73;
+  --color-teal-hi: #44606a;
+  --color-teal-deep: #3d5a60;
   --color-teal-soft: #81a5ac;
-  --color-teal-mist: #dfe8e7;
+  --color-teal-light: #8fb1b8;
+  --color-teal-mist: #e4ecea;
   --color-sand: #d2c7aa;
   --color-sand-hi: #c6b994;
   --color-sand-deep: #76643c;
-  --color-cream: #efe9dd;
-  --color-ivory: #f8f5ef;
-  --color-paper: #fdfcf9;
-  --color-spruce: #172e30;
-  --color-spruce-2: #1f3b3d;
-  --color-blue: #3c6770;
-  --color-navy: #2c4f56;
+  --color-cream: #efebe0;
+  --color-ivory: #f5f2e9;
+  --color-paper: #faf8f2;
+  --color-spruce: #4f6d73;
+  --color-spruce-2: #44606a;
+  --color-blue: #4f6d73;
+  --color-navy: #1a223d;
 
-  --color-mist: #eaf1f0;
+  --color-mist: #e4ecea;
 
-  /* Surfaces (names kept from the first design so every component keeps working). White pages; ivory, cream
-     and the teal mist are accent bands. */
-  --color-page: #ffffff;
-  --color-pill: #efe9dd;
-  --color-mint: #efe9dd;
-  --color-icon: #efe9dd;
-  --color-footer: #172e30;
-  --color-band: #172e30;
-  --color-line: #e2ddd2;
-  --color-field: #e2ddd2;
+  /* Surfaces (names kept from the first design so every component keeps working). Ivory grounds; teal wash and
+     teal gradient bands. */
+  --color-page: #f5f2e9;
+  --color-pill: #efebe0;
+  --color-mint: #e4ecea;
+  --color-icon: #e4ecea;
+  --color-footer: #f5f2e9;
+  --color-band: #4f6d73;
+  --color-line: #dcd6c8;
+  --color-field: #dcd6c8;
 
   --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -54,8 +58,8 @@
   --radius-card: 28px;
   --radius-panel: 32px;
   --radius-btn: 999px;
-  --shadow-card: 0 30px 60px -30px rgb(23 46 48 / 0.25);
-  --shadow-header: 0 1px 0 0 rgb(27 42 44 / 0.08);
+  --shadow-card: 0 30px 60px -30px rgb(79 109 115 / 0.35);
+  --shadow-header: 0 1px 0 0 rgb(36 56 61 / 0.08);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -138,14 +142,14 @@
     line-height: 1.5;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--color-sand-deep);
+    color: var(--color-teal);
   }
+  /* The hairline is the warm beige accent. */
   .pill::before {
     content: "";
     width: 2.5rem;
     height: 1px;
-    background: currentColor;
-    opacity: 0.55;
+    background: var(--color-sand);
     flex: none;
   }
   /* Centered eyebrows get a hairline on both sides; shorter on phones so the label keeps to one line. */
@@ -163,13 +167,13 @@
     content: "";
     width: 2.5rem;
     height: 1px;
-    background: currentColor;
-    opacity: 0.55;
+    background: var(--color-sand);
     flex: none;
   }
+  /* On teal: ivory type (the deep teal base gives 4.98:1). */
   .on-dark .pill,
   .pill.on-dark {
-    color: var(--color-sand);
+    color: var(--color-ivory);
   }
 
   /* Display headings: light serif. Short ones become uppercase statements (.statement);
@@ -183,11 +187,38 @@
   :is(h1, h2, h3, blockquote) em {
     font-style: italic;
     font-weight: 300;
-    color: var(--color-sand-deep);
+    color: var(--color-teal);
   }
+  /* On teal the italic accent is warm beige (large type only: 3.3:1 on the deep base). */
   .on-dark :is(h1, h2, h3) em,
   .on-dark .display em {
     color: var(--color-sand);
+  }
+  .on-dark :is(h1, h2, h3, h4),
+  .on-dark .display {
+    color: var(--color-ivory);
+  }
+
+  /* Large teal areas: the brand gradient, light at the top, deep at the base. Text-bearing content in these bands
+     is navy headlines on the light top, ivory cards, or ivory type placed on the deep base. */
+  .band-teal {
+    background: linear-gradient(180deg, #8fb1b8 0%, #81a5ac 42%, #4f6d73 100%);
+  }
+  /* Deep teal panel: ivory type anywhere on it. */
+  .teal-base {
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgb(143 177 184 / 0.22), transparent 55%),
+      #4f6d73;
+  }
+  /* Photos sit in a white border. */
+  .photo-frame {
+    border: 6px solid #fff;
+    box-shadow: 0 34px 70px -40px rgb(79 109 115 / 0.55);
+  }
+  @media (min-width: 768px) {
+    .photo-frame {
+      border-width: 8px;
+    }
   }
 
   /* Plain ivory section; inner pages used to put every section in a white card. */
@@ -206,7 +237,7 @@
     box-shadow: var(--shadow-card);
   }
   .glass-dark {
-    background: rgb(23 46 48 / 0.72);
+    background: rgb(79 109 115 / 0.82);
     -webkit-backdrop-filter: blur(16px) saturate(1.1);
     backdrop-filter: blur(16px) saturate(1.1);
     border: 1px solid rgb(255 255 255 / 0.12);
@@ -311,4 +342,65 @@
 .font-display.italic,
 :is(h1, h2, h3, h4, blockquote, .font-display, .display) :is(em, i) {
   font-family: var(--font-newsreader-italic), var(--font-display);
+}
+
+/* --------------------------------------------------------------------------
+   Motion: the hero headline rises in word by word, a scroll cue breathes, and
+   the banner photo drifts slowly while no video plays. All off for visitors
+   who prefer reduced motion.
+   -------------------------------------------------------------------------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise .w {
+    display: inline-block;
+    opacity: 0;
+    animation: rise-in 1.1s var(--ease-out-expo) forwards;
+    animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+  }
+  .rise-late {
+    opacity: 0;
+    animation: rise-in 1.1s var(--ease-out-expo) forwards;
+    animation-delay: var(--d, 700ms);
+  }
+  .cue-line {
+    animation: cue 2.4s var(--ease-out-expo) infinite;
+  }
+  .drift {
+    animation: drift 24s ease-in-out infinite alternate;
+  }
 }
