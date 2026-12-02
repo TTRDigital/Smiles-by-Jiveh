@@ -15,9 +15,10 @@ import { ReadMore } from "@/components/ui/ReadMore";
 import { RichText } from "@/components/ui/RichText";
 import { SnapRow } from "@/components/ui/SnapRow";
 import { StackCards } from "@/components/ui/StackCards";
-import { heroVideoFiles } from "@/lib/data/images";
+import { heroVideoFiles, images } from "@/lib/data/images";
 import { Slider } from "@/components/ui/Slider";
 import { HeroVideo } from "@/components/home/HeroVideo";
+import { focal } from "@/lib/data/focal";
 
 /* Home rhythm: film banner -> philosophy + stacking cards -> story with its photo -> numbers band -> services gallery ->
    Dr. Jiveh -> why choose -> before & after -> reviews -> stacking process -> contact -> closing call.
@@ -29,53 +30,40 @@ const heroHref = (ctas: HomeContent["hero"]["ctas"], i: number) =>
   i > 0 && ctas.slice(0, i).some((c) => c.href === ctas[i].href) ? "/who-we-are/" : ctas[i].href;
 
 /** The banner heading as two lines (the last sentence is the italic accent). Real text with real spaces. */
-function HeroLines({ text }: { text: string }) {
-  const parts = text.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
-  const accent = parts.length > 1 ? parts.pop()! : "";
-  return (
-    <>
-      <span className="block overflow-hidden pb-[0.08em]">
-        <span className="line-in">{parts.join(" ")}</span>
-      </span>{" "}
-      {accent ? (
-        <span className="block overflow-hidden pb-[0.12em]">
-          <em className="line-in" style={{ "--d": "120ms" } as React.CSSProperties}>
-            {accent}
-          </em>
-        </span>
-      ) : null}
-    </>
-  );
-}
-
 /**
  * Full-screen film banner. The real banner photo (the live site's) is the poster; the film plays over it once it is
- * actually playing. A deep-teal scrim sits under the type at every width, so the headline and both buttons are solid
- * and readable from the first paint (the lines only slide into place; they are never transparent).
+ * actually playing. Faces are never covered: on phones and upright tablets the film is a full-width 16:9 band with
+ * nothing over it and the headline sits under it on teal; on landscape screens (1024px and wider) the headline sits
+ * low on the left over a scrim that stays below the faces (the people are in the upper part of the picture).
+ * The headline is one plain text node (screen readers and search engines read it exactly); its second sentence is
+ * set in italics with ::first-line (see .hero-title in globals.css).
  */
 export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
   preconnect("https://www.youtube-nocookie.com");
   preconnect("https://i.ytimg.com");
   return (
-    <section className="on-dark relative isolate flex h-[calc(100svh-68px)] min-h-[540px] items-end overflow-hidden bg-spruce text-ivory lg:h-[calc(100svh-122px)] lg:max-h-[960px]">
-      <div className="drift absolute inset-0 -z-20">
-        <Image src={hero.image.src} alt={hero.image.alt ?? ""} fill priority fetchPriority="high" sizes="(orientation: portrait) 180vh, 110vw" className="object-cover object-[50%_35%]" />
+    <section className="hero on-dark relative isolate overflow-hidden bg-spruce text-ivory">
+      <div className="hero-media">
+        <div className="drift absolute inset-0 origin-top">
+          <Image src={hero.image.src} alt={hero.image.alt ?? ""} fill priority fetchPriority="high" sizes="(orientation: portrait) 100vw, 110vw" className="object-cover" style={{ objectPosition: focal(hero.image.src) }} />
+        </div>
+        <div className="absolute inset-0">
+          <HeroVideo url={hero.videoUrl} files={heroVideoFiles} />
+        </div>
+        <div aria-hidden="true" className="hero-scrim" />
       </div>
-      <div className="absolute inset-0 -z-10">
-        <HeroVideo url={hero.videoUrl} files={heroVideoFiles} />
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(47_68_73/0.95)_0%,rgb(55_78_83/0.9)_52%,rgb(55_78_83/0.45)_78%,rgb(55_78_83/0.2)_100%)] md:bg-[linear-gradient(to_right,rgb(47_68_73/0.93)_0%,rgb(55_78_83/0.86)_42%,rgb(55_78_83/0.4)_66%,rgb(55_78_83/0.08)_88%),linear-gradient(to_top,rgb(47_68_73/0.6)_0%,rgb(47_68_73/0)_45%)]"
-      />
-      <div className="container-x relative pb-24 md:pb-24 lg:pb-20">
-        <div className="max-w-[720px]">
-          <h1 className="text-[clamp(38px,min(8.6vw,7.4vh),84px)] font-light leading-[1.02] tracking-[-0.015em] text-ivory">
-            <HeroLines text={hero.heading} />
-          </h1>
-          <span aria-hidden="true" className="mt-6 block h-px w-20 bg-sand md:mt-8" />
-          <p className="mt-5 max-w-[520px] text-[15px] leading-[1.7] text-ivory md:mt-6 md:text-[17px]">{hero.text}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 md:mt-9">
+      <div className="hero-copy container-x relative">
+        {/* Phones and upright tablets: one column under the film. Landscape: a low two-column row (headline and buttons
+            on the left, the intro line on the right), in the bottom of the picture where the film has no faces. */}
+        <div className="hero-grid">
+          <div className="hero-h overflow-hidden pb-[0.12em]">
+            <h1 className="hero-title line-in text-[clamp(38px,min(8.6vw,7.4vh),84px)] font-light leading-[1.04] tracking-[-0.015em]">{hero.heading.trim()}</h1>
+          </div>
+          <div className="hero-lede">
+            <span aria-hidden="true" className="mt-6 block h-px w-20 bg-sand md:mt-8" />
+            <p className="mt-5 max-w-[520px] text-[15px] leading-[1.7] text-ivory md:mt-6 md:text-[17px]">{hero.text}</p>
+          </div>
+          <div className="hero-ctas mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 md:mt-9">
             {hero.ctas.map((c, i) =>
               i === 0 ? (
                 <Button key={c.label} href={heroHref(hero.ctas, i)} variant="white" bold className="w-full sm:w-auto sm:min-w-[240px]">
@@ -95,16 +83,6 @@ export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
           </div>
         </div>
       </div>
-      <a
-        href="#intro"
-        aria-label="Scroll down"
-        className="absolute bottom-7 right-[max(20px,calc((100vw-1296px)/2))] hidden min-h-11 flex-col items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-ivory lg:flex"
-      >
-        <span aria-hidden="true">Scroll</span>
-        <span aria-hidden="true" className="relative block h-10 w-px overflow-hidden bg-ivory/25">
-          <span className="cue-line absolute inset-0 bg-ivory" />
-        </span>
-      </a>
     </section>
   );
 }
@@ -158,7 +136,7 @@ export function HomeAbout({ about }: { about: HomeContent["about"] }) {
     <section className="pb-24 md:pb-32">
       <div className="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
         <div data-reveal="up" className="photo-frame parallax relative aspect-[5/4] overflow-hidden rounded-[var(--radius-panel)]">
-          <Image src={about.image.src} alt={about.image.alt || about.heading} fill sizes="(min-width: 1340px) 820px, (min-width: 1024px) 62vw, 110vw" className="object-cover object-[50%_30%]" />
+          <Image src={about.image.src} alt={about.image.alt || about.heading} fill sizes="(min-width: 1340px) 820px, (min-width: 1024px) 62vw, 110vw" className="object-cover object-[50%_30%]" style={{ objectPosition: focal(about.image.src) }} />
         </div>
         <div data-reveal="up" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
           <span aria-hidden="true" className="mb-7 block h-px w-14 bg-sand" />
@@ -178,18 +156,20 @@ export function HomeAbout({ about }: { about: HomeContent["about"] }) {
 }
 
 /** Numbers band: full-bleed deep teal, very large counting numerals. */
-export function HomeStats({ stats }: { stats: { value: string; label: string }[] }) {
+export function HomeStats({ stats }: { stats: { value: string; label: string; labelFirst?: boolean }[] }) {
   if (!stats.length) return null;
   return (
     <section aria-label="Smiles By Jiveh in numbers" className="on-dark teal-base relative overflow-hidden py-20 text-ivory md:py-28">
       <span aria-hidden="true" className="pointer-events-none absolute -right-24 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(143_177_184/0.35),transparent_65%)]" />
       <ul className="container-x relative grid divide-y divide-ivory/20 md:grid-cols-3 md:divide-x md:divide-y-0">
         {stats.map((s, i) => (
-          <li key={s.label} data-reveal="up" style={{ "--reveal-delay": `${i * 140}ms` } as React.CSSProperties} className="py-8 text-center md:px-4 md:py-4 lg:px-8">
+          <li key={s.label} data-reveal="up" style={{ "--reveal-delay": `${i * 140}ms` } as React.CSSProperties} className="flex flex-col justify-center py-8 text-center md:px-4 md:py-4 lg:px-8">
+            {/* In reading order: "10,000+ Smiles Transformed", "Extensive Experience Since 1997", "4.9 Average Google Rating". */}
+            {s.labelFirst ? <p className="mb-5 text-[12px] font-bold uppercase tracking-[0.24em] text-ivory">{s.label}</p> : null}
             <p className="whitespace-nowrap font-display text-[76px] font-light leading-none tracking-[-0.02em] text-ivory md:text-[clamp(52px,7.2vw,104px)]">
               <CountUp value={s.value} />
             </p>
-            <p className="mt-5 text-[12px] font-bold uppercase tracking-[0.24em] text-ivory">{s.label}</p>
+            {s.labelFirst ? null : <p className="mt-5 text-[12px] font-bold uppercase tracking-[0.24em] text-ivory">{s.label}</p>}
           </li>
         ))}
       </ul>
@@ -211,7 +191,7 @@ export function HomeServices({ services }: { services: HomeContent["services"] }
           ) : null}
         </div>
         <div data-reveal="up" className="mt-12 md:mt-16">
-          <Slider label="Our services" slide="basis-[80%] sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]" gap="gap-5 md:gap-6" autoplay={5500} arrows="below">
+          <Slider label="Our services" slide="basis-full sm:basis-[calc(50%-10px)] md:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]" gap="gap-5 md:gap-6" autoplay={5500} arrows="below">
             {services.slides.map((s) => (
               <Link key={s.title} href={s.href} className="group block h-full">
                 <span className="photo-frame relative block aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-mist">
@@ -219,7 +199,8 @@ export function HomeServices({ services }: { services: HomeContent["services"] }
                     src={s.image.src}
                     alt={s.image.alt || s.title}
                     fill
-                    sizes="(min-width: 1340px) 430px, (min-width: 1024px) 34vw, (min-width: 640px) 50vw, 85vw"
+                    sizes="(min-width: 1340px) 560px, (min-width: 1024px) 44vw, (min-width: 640px) 66vw, 130vw"
+                    style={{ objectPosition: focal(s.image.src) }}
                     className="object-cover object-[50%_30%] transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                   />
                 </span>
@@ -322,10 +303,10 @@ export function HomeBeforeAfter({ data }: { data: HomeContent["beforeAfter"] }) 
           <Display text={data.heading} className="mt-6 text-[36px] leading-[1.1] md:text-[56px]" statementClassName="md:text-[50px]!" />
         </div>
         <div data-reveal="up" className="mt-12 md:mt-16">
-          <Slider label={data.heading} slide="basis-[76%] sm:basis-[calc(50%-12px)] lg:basis-[calc(30%-16px)]" gap="gap-5 md:gap-6" arrows="below">
+          <Slider label={data.heading} slide="basis-full sm:basis-[calc(50%-10px)] md:basis-[calc(50%-12px)] lg:basis-[calc(25%-18px)]" gap="gap-5 md:gap-6" arrows="below">
             {data.images.map((img) => (
               <figure key={img.src} className="photo-frame relative aspect-[1080/1350] overflow-hidden rounded-[var(--radius-card)]">
-                <Image src={img.src} alt={img.alt || data.heading} fill sizes="(min-width: 1340px) 380px, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, 80vw" className="object-cover" />
+                <Image src={img.src} alt={img.alt || data.heading} fill sizes="(min-width: 1340px) 380px, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, 80vw" className="object-cover" style={{ objectPosition: focal(img.src) }} />
                 <figcaption className="absolute inset-x-0 top-[40.5%] flex h-[11.5%] items-center justify-between bg-ivory/95 px-4 text-[12px] font-bold uppercase tracking-[0.18em] text-teal shadow-[0_8px_20px_-12px_rgb(0_0_0/0.4)] md:px-5 md:text-[12px]">
                   <span className="flex items-center gap-1.5">
                     <ArrowUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
@@ -350,15 +331,15 @@ export function HomeCtaBand({ band }: { band: HomeContent["ctaBand"] }) {
   return (
     <section className="py-12 md:py-20">
       <div className="container-x">
-        <div className="on-dark teal-base relative isolate overflow-hidden rounded-[var(--radius-panel)] text-ivory">
+        <div className="on-dark teal-base grid overflow-hidden rounded-[var(--radius-panel)] text-ivory md:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
           {band.image ? (
-            // The live site's closing banner: the photo sits behind the text, as on smilesbyjiveh.com.
-            <div aria-hidden="true" className="parallax relative aspect-[16/9] overflow-hidden md:absolute md:inset-0 md:-z-10 md:aspect-auto">
-              <Image src={band.image.src} alt="" fill sizes="(min-width: 1340px) 1240px, 100vw" className="object-cover object-[60%_8%]" />
-              <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(79_109_115)_100%)] md:bg-[linear-gradient(90deg,rgb(79_109_115/0.97)_0%,rgb(79_109_115/0.9)_45%,rgb(79_109_115/0.35)_80%,rgb(79_109_115/0.15)_100%)]" />
+            // The live site's closing banner photo, with nothing laid over it (the smile stays clear); text beside it.
+            <div className="relative aspect-[16/9] overflow-hidden md:order-2 md:aspect-auto md:min-h-[460px]">
+              <Image src={band.image.src} alt={band.image.alt || images.ctaBand.alt} fill sizes="(min-width: 768px) 1100px, 120vw" className="object-cover object-[66%_0%]" />
+              <span aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-16 bg-[linear-gradient(90deg,#4f6d73,transparent)] md:block" />
             </div>
           ) : null}
-          <div className="flex max-w-[640px] flex-col items-start justify-center px-6 pb-12 pt-8 md:min-h-[480px] md:px-12 md:py-16 lg:px-16" data-reveal="up">
+          <div className="flex flex-col items-start justify-center px-6 py-12 md:order-1 md:min-h-[460px] md:px-12 md:py-16 lg:px-16" data-reveal="up">
             <Display text={band.heading} className="text-[30px] leading-[1.12] md:text-[40px] lg:text-[48px] lg:leading-[1.08]" />
             {band.text ? <p className="mt-5 max-w-[520px] text-[15px] leading-[1.8] text-ivory md:mt-6 md:text-[16px]">{band.text}</p> : null}
             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">

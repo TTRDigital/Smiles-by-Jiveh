@@ -33,7 +33,17 @@ export function Slider({
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
+  // Controls only when there is more to see than fits (whole slides are sized to fill the row exactly).
+  const [canScroll, setCanScroll] = useState(true);
   const items = Children.toArray(children);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setCanScroll(el.scrollWidth > el.clientWidth + 4));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Progress line for arrows="below": how far the track has scrolled.
   useEffect(() => {
@@ -68,10 +78,10 @@ export function Slider({
   }, []);
 
   useEffect(() => {
-    if (!autoplay || paused || !visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!autoplay || !canScroll || paused || !visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setInterval(() => step(1), autoplay);
     return () => window.clearInterval(t);
-  }, [autoplay, paused, visible, step]);
+  }, [autoplay, canScroll, paused, visible, step]);
 
   const btn =
     arrows === "teal"
@@ -99,7 +109,7 @@ export function Slider({
           </div>
         ))}
       </div>
-      {arrows === "below" && items.length > 1 ? (
+      {arrows === "below" && items.length > 1 && canScroll ? (
         <div className="mt-8 flex items-center gap-6">
           <div aria-hidden="true" className="relative h-px flex-1 bg-ink/15">
             <span className="absolute inset-y-[-1px] left-0 bg-teal transition-[width] duration-300" style={{ width: `${Math.max(12, progress * 100)}%` }} />
@@ -113,7 +123,7 @@ export function Slider({
             </button>
           </div>
         </div>
-      ) : arrows !== "none" && items.length > 1 ? (
+      ) : arrows !== "none" && arrows !== "below" && items.length > 1 && canScroll ? (
         <>
           <button type="button" aria-label="Previous slide" onClick={() => step(-1)} className={`absolute left-3 z-10 -translate-y-1/2 ${btn}`} style={{ top: arrowTop }}>
             <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />

@@ -37,7 +37,7 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
 
   return (
     <>
-      <div className="hidden bg-spruce lg:block">
+      <div className="hidden bg-spruce xl:block">
         <div className="container-x flex h-[38px] items-center justify-end gap-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-ivory">
           <a
             href={mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
@@ -64,12 +64,12 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
           scrolled ? "bg-ivory/90 shadow-[0_1px_0_0_rgb(36_56_61/0.08),0_18px_40px_-28px_rgb(79_109_115/0.45)] backdrop-blur-xl" : "bg-ivory shadow-[var(--shadow-header)]"
         }`}
       >
-        <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-6 lg:h-[84px]">
+        <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-6 xl:h-[84px]">
           <Link href="/" className="shrink-0" aria-label={`${logo.alt || "Smiles By Jiveh"} home`}>
-            <Image src={logo.src} alt={logo.alt || "Smiles By Jiveh"} width={482} height={213} priority sizes="136px" className="h-[42px] w-auto lg:h-[50px]" />
+            <Image src={logo.src} alt={logo.alt || "Smiles By Jiveh"} width={482} height={213} priority sizes="136px" className="h-[42px] w-auto xl:h-[50px]" />
           </Link>
 
-          <nav aria-label="Main menu" className="hidden h-full items-center lg:flex">
+          <nav aria-label="Main menu" className="hidden h-full items-center xl:flex">
             <ul className="flex h-full items-center gap-0.5 xl:gap-3">
               {nav.map((item) => (
                 <DesktopItem key={item.label} item={item} active={isActive(item, path)} path={path} />
@@ -77,7 +77,7 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
             </ul>
             <Link
               href={cta.href}
-              className="ml-3 inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-teal px-5 text-[10px] font-bold uppercase tracking-[0.12em] xl:h-[46px] xl:px-5 xl:text-[12px] xl:tracking-[0.08em] 2xl:px-6 2xl:tracking-[0.14em] text-ivory shadow-[0_14px_30px_-14px_rgb(79_109_115/0.75)] transition-colors hover:bg-teal-hi xl:ml-6"
+              className="ml-3 inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-teal px-5 text-[12px] font-bold uppercase tracking-[0.08em] xl:h-[46px] xl:px-5 2xl:px-6 2xl:tracking-[0.14em] text-ivory shadow-[0_14px_30px_-14px_rgb(79_109_115/0.75)] transition-colors hover:bg-teal-hi xl:ml-6"
             >
               {cta.label}
             </Link>
@@ -88,7 +88,7 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
             href={phoneHref}
             data-track="click_to_call"
             aria-label={`Call ${phone}`}
-            className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-teal px-4 text-[13px] font-bold tracking-[0.02em] text-ivory shadow-[0_10px_24px_-12px_rgb(79_109_115/0.75)] lg:hidden"
+            className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-teal px-4 text-[13px] font-bold tracking-[0.02em] text-ivory shadow-[0_10px_24px_-12px_rgb(79_109_115/0.75)] xl:hidden"
           >
             <Phone className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span className="max-[359px]:hidden">{phone}</span>
@@ -99,7 +99,7 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label="Open menu"
-            className="-mr-2 flex h-11 w-11 shrink-0 flex-col items-end justify-center gap-[7px] p-2 lg:hidden"
+            className="-mr-2 flex h-11 w-11 shrink-0 flex-col items-end justify-center gap-[7px] p-2 xl:hidden"
           >
             <span className="block h-px w-[24px] bg-ink" />
             <span className="block h-px w-[16px] bg-ink" />
@@ -139,7 +139,7 @@ function DesktopItem({ item, active, path }: { item: NavItem; active: boolean; p
     <Link
       href={item.href}
       aria-current={item.href === path ? "page" : undefined}
-      className={`relative flex h-full items-center whitespace-nowrap px-[2px] text-[10px] font-bold uppercase tracking-[0.07em] text-nav transition-colors hover:text-teal-deep xl:px-[2px] xl:text-[12px] xl:tracking-[0.06em] 2xl:px-[3px] 2xl:tracking-[0.14em] ${active ? "text-teal-deep" : ""}`}
+      className={`relative flex h-full items-center whitespace-nowrap px-[2px] text-[12px] font-bold uppercase tracking-[0.06em] text-nav transition-colors hover:text-teal-deep 2xl:px-[3px] 2xl:tracking-[0.14em] ${active ? "text-teal-deep" : ""}`}
     >
       {item.label}
       {active ? <span aria-hidden="true" className="absolute inset-x-0 bottom-[24px] h-px bg-teal-soft" /> : null}
@@ -218,7 +218,7 @@ function MobileMenu({
   }, [open, onClose]);
 
   return (
-    <div id="mobile-menu" className={`fixed inset-0 z-[60] lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
+    <div id="mobile-menu" className={`fixed inset-0 z-[60] xl:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
       <div onClick={onClose} className={`absolute inset-0 bg-spruce/40 backdrop-blur-sm transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} />
       <div
         ref={panel}

@@ -18,16 +18,16 @@ const fmt = (s: { value: number; decimals?: number; suffix?: string }) =>
 
 export default async function HomePage() {
   const [home, settings, reviews, shared, about] = await Promise.all([getHome(), getSiteSettings(), getTestimonials(), getShared(), getAbout()]);
-  // Numbers band, only figures that agree with the rest of the site: smiles transformed (Who We Are, and Why Choose's
-  // "more than 10,000 patients"), the year the practice has served the area since (Why Choose: "since 1997"), and
-  // the live Google rating (Site settings; the Google widget shows the same). The site's years-of-experience figures
-  // disagree with one another (20+, 27+, over 28), so none is repeated here.
+  // Numbers band, in the live site's own words: "10,000+ Smiles Transformed" and the "Average Google Rating" label
+  // (Who We Are), and the Why Choose card title "Extensive Experience Since 1997" (shown as its words, then the year).
+  // The rating figure is the live Google rating (Site settings; the Google reviews widget shows the same). The site's
+  // years-of-experience figures disagree with one another (20+, 27+, over 28), so none is repeated here.
   const [smiles, , ratingStat] = about.specialties.stats;
-  const stats = [
-    smiles ? { value: fmt(smiles), label: smiles.label } : null,
-    { value: "1997", label: "Proudly serving since" },
-    settings.googleRating && ratingStat ? { value: settings.googleRating.toFixed(1), label: ratingStat.label } : null,
-  ].filter((s): s is { value: string; label: string } => !!s);
+  const since = shared.whyChooseUs.cards.map((c) => c.title.match(/^(.*\S)\s+(\d{4})$/)).find(Boolean);
+  const stats: { value: string; label: string; labelFirst?: boolean }[] = [];
+  if (smiles) stats.push({ value: fmt(smiles), label: smiles.label });
+  if (since) stats.push({ value: since[2], label: since[1], labelFirst: true });
+  if (settings.googleRating && ratingStat) stats.push({ value: settings.googleRating.toFixed(1), label: ratingStat.label });
   return (
     <>
       <SeoSchema seo={home.seo} />

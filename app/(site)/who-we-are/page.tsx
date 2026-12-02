@@ -11,6 +11,7 @@ import { RichText } from "@/components/ui/RichText";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { richLength } from "@/lib/rich";
 import { CheckColumns } from "@/components/sections/CheckColumns";
+import { focal } from "@/lib/data/focal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getAbout();
@@ -41,7 +42,7 @@ export default async function WhoWeArePage() {
           ) : null}
         </div>
         <div data-reveal="right" className="photo-frame relative aspect-[1440/1080] overflow-hidden rounded-[var(--radius-panel)]">
-          <Image src={page.hero.image.src} alt={page.hero.image.alt || page.hero.heading} fill priority fetchPriority="high" sizes="(min-width: 1340px) 710px, (min-width: 768px) 55vw, 100vw" className="object-cover" />
+          <Image src={page.hero.image.src} alt={page.hero.image.alt || page.hero.heading} fill priority fetchPriority="high" sizes="(min-width: 1340px) 710px, (min-width: 768px) 55vw, 100vw" className="object-cover" style={{ objectPosition: focal(page.hero.image.src) }} />
         </div>
       </section>
 
@@ -56,7 +57,7 @@ export default async function WhoWeArePage() {
           </ReadMore>
         </div>
         <div data-reveal="up" className="photo-frame relative mt-12 aspect-[2/1] overflow-hidden rounded-[var(--radius-panel)] md:mt-16 md:aspect-[1296/560]">
-          <Image src={page.philosophy.image.src} alt={page.philosophy.image.alt || page.philosophy.heading} fill sizes="(min-width: 1340px) 1296px, 100vw" className="object-cover object-[50%_40%]" />
+          <Image src={page.philosophy.image.src} alt={page.philosophy.image.alt || page.philosophy.heading} fill sizes="(min-width: 1340px) 1296px, 100vw" className="object-cover object-[50%_40%]" style={{ objectPosition: focal(page.philosophy.image.src) }} />
         </div>
       </section>
 

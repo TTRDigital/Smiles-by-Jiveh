@@ -45,9 +45,8 @@ export function DetailsSection({ block }: { block: DetailsBlock }) {
                   bodyClassName="md:contents"
                   header={
                     <div className="flex items-baseline gap-4">
-                      <span aria-hidden="true" className="font-display text-[19px] italic text-teal md:text-[22px]">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
+                      {/* Decorative number, drawn by CSS (not page text). */}
+                      <span aria-hidden="true" className="font-display text-[19px] italic text-teal before:content-[attr(data-n)] md:text-[22px]" data-n={String(i + 1).padStart(2, "0")} />
                       <h3 className="text-[22px] leading-[1.22] md:text-[30px]">{it.heading}</h3>
                     </div>
                   }
@@ -77,9 +76,8 @@ export function DetailsSection({ block }: { block: DetailsBlock }) {
                   className={`rounded-[var(--radius-card)] p-6 ${twoCols ? "md:p-8" : "md:p-10"} ${i % 2 ? "bg-ivory" : "bg-mist"}`}
                   header={
                     <div className="flex items-baseline gap-4">
-                      <span aria-hidden="true" className="font-display text-[19px] italic text-teal md:text-[22px]">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
+                      {/* Decorative number, drawn by CSS (not page text). */}
+                      <span aria-hidden="true" className="font-display text-[19px] italic text-teal before:content-[attr(data-n)] md:text-[22px]" data-n={String(i + 1).padStart(2, "0")} />
                       <h2 className={`text-[22px] leading-[1.22] ${twoCols ? "md:text-[28px]" : "md:text-[34px]"}`}>{it.heading}</h2>
                     </div>
                   }

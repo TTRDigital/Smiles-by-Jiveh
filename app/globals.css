@@ -357,24 +357,6 @@
     transform: none;
   }
 }
-@keyframes cue {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  45% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  55% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
 @keyframes drift {
   from {
     transform: scale(1.02);
@@ -405,14 +387,11 @@
     animation: line-in 1.1s var(--ease-out-expo) both;
     animation-delay: var(--d, 0ms);
   }
-  .cue-line {
-    animation: cue 2.4s var(--ease-out-expo) infinite;
-  }
   .drift {
     animation: drift 22s ease-in-out infinite alternate;
   }
   .skeleton {
-    background-image: linear-gradient(90deg, rgb(228 236 234 / 0.6) 0%, rgb(245 242 233 / 1) 50%, rgb(228 236 234 / 0.6) 100%);
+    background-image: linear-gradient(90deg, rgb(79 109 115 / 0) 0%, rgb(255 255 255 / 0.65) 50%, rgb(79 109 115 / 0) 100%);
     background-size: 200% 100%;
     animation: shimmer 1.6s linear infinite;
   }
@@ -424,19 +403,19 @@
   }
 }
 .skeleton {
-  background-color: rgb(228 236 234 / 0.7);
+  background-color: rgb(79 109 115 / 0.14);
 }
 
 /* Stacking cards (components/ui/StackCards.tsx): each card sticks below the header, the next slides over it. */
+/* The gap is a pause: each card stays stuck and fully readable for that much scrolling before the next one covers it. */
 .stack {
   --stack-top: 88px;
   display: grid;
-  gap: 1.25rem;
+  gap: max(9rem, 30vh);
 }
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .stack {
     --stack-top: 116px;
-    gap: 1.75rem;
   }
 }
 .stack-card {
@@ -452,6 +431,9 @@
 }
 /* Short screens (a phone held sideways): a plain list. */
 @media (max-height: 600px) {
+  .stack {
+    gap: 1.25rem;
+  }
   .stack-card {
     position: static;
   }
@@ -465,4 +447,100 @@
 .elf-skeleton:has(+ [class*="elfsight-app"] > *) {
   opacity: 0;
   transition: opacity 0.5s;
+}
+
+/* Heading accents (components/ui/Display.tsx): the heading stays one plain text node; its last phrase is coloured
+   with the CSS Custom Highlight API (registered in lib/accent-script.ts), so nothing splits the words. */
+::highlight(accent) {
+  color: var(--color-teal);
+}
+::highlight(accent-dark) {
+  color: var(--color-sand);
+}
+
+/* Home banner (HomeHero). Phones and upright tablets: the film is a full-width 16:9 band with nothing laid over it
+   (the poster is 16:9, so every face shows whole) and the headline sits under it on teal. */
+.hero-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.hero-scrim {
+  display: none;
+}
+.hero-copy {
+  padding-block: 2.25rem 2.75rem;
+}
+/* One text node: the first line ("Elevated Dentistry.") upright and ivory, the rest italic beige. The width keeps
+   the break right after the first sentence. */
+.hero-title.line-in {
+  display: block;
+}
+.hero-title {
+  max-width: 11.6em;
+  font-style: italic;
+  color: var(--color-sand);
+}
+.hero-title::first-line {
+  font-style: normal;
+  color: var(--color-ivory);
+}
+/* Landscape screens (900px and wider): the film fills the banner and the type sits in a low two-column row along
+   the bottom, over a scrim that only covers the bottom of the picture. Faces in the film are in its upper and
+   middle part (the bottom quarter has a face in 2 of the 46 seconds played), and the poster's are in its top 40%. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    height: calc(100svh - 68px);
+    min-height: 560px;
+    max-height: 960px;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    aspect-ratio: auto;
+  }
+  .hero-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(38 56 61 / 0.93) 0%, rgb(38 56 61 / 0.86) 28%, rgb(38 56 61 / 0.5) 37%, rgb(38 56 61 / 0) 46%);
+  }
+  .hero-copy {
+    width: min(1296px, calc(100% - 80px));
+    padding-block: 0 3rem;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: "h lede" "c lede";
+    column-gap: 4rem;
+    align-items: end;
+  }
+  .hero-h {
+    grid-area: h;
+  }
+  .hero-lede {
+    grid-area: lede;
+    align-self: end;
+    justify-self: end;
+    max-width: 30rem;
+  }
+  .hero-ctas {
+    grid-area: c;
+    margin-top: 1.5rem;
+  }
+  .hero-title {
+    font-size: clamp(38px, min(4.6vw, 7vh), 66px);
+  }
+  .hero-copy :is(h1, p) {
+    text-shadow: 0 1px 22px rgb(20 34 38 / 0.55);
+  }
+}
+@media (min-width: 1280px) and (orientation: landscape) {
+  .hero {
+    height: calc(100svh - 122px);
+  }
 }

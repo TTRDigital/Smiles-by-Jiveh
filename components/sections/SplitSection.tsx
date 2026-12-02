@@ -6,6 +6,7 @@ import { Display } from "@/components/ui/Display";
 import { Icon } from "@/components/ui/Icon";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { RichText } from "@/components/ui/RichText";
+import { focal } from "@/lib/data/focal";
 
 /**
  * Photo panel beside a soft teal text panel ("Healthy smiles begin with
@@ -22,13 +23,18 @@ export function SplitSection({ block }: { block: SplitBlock }) {
           portrait ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
         }`}
       >
-        <div className={`relative ${portrait ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/3]"} lg:aspect-auto`}>
+        {/* Portrait photos (often two stacked portraits) keep their own shape at every width, so no face is cropped. */}
+        <div
+          className={`relative ${portrait ? "mx-auto w-full max-w-[460px] lg:max-w-none lg:self-start" : "aspect-[4/3] lg:aspect-auto"}`}
+          style={portrait ? { aspectRatio: `${block.image.width} / ${block.image.height}` } : undefined}
+        >
           <Image
             src={block.image.src}
             alt={block.image.alt || block.heading}
             fill
             sizes={portrait ? "(min-width: 1340px) 540px, (min-width: 1024px) 42vw, 100vw" : "(min-width: 1340px) 760px, (min-width: 1024px) 58vw, 100vw"}
             className="object-cover"
+            style={{ objectPosition: focal(block.image.src) }}
           />
         </div>
         <div className="flex flex-col justify-center px-6 py-10 md:px-12 md:py-14">

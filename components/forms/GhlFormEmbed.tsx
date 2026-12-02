@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preconnect } from "react-dom";
 
 /**
  * GoHighLevel (LeadConnector) form, embedded exactly as the old WordPress
@@ -30,32 +31,35 @@ export function GhlFormEmbed({
   height?: number;
   eager?: boolean;
 }) {
+  // Open the connections to GoHighLevel early, so the form starts loading sooner.
+  preconnect("https://api.leadconnectorhq.com");
+  preconnect("https://link.msgsndr.com");
+  preconnect("https://stcdn.leadconnectorhq.com");
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(eager);
   const [shown, setShown] = useState(false);
 
-  // GoHighLevel's script keeps the iframe hidden (off screen) until the form has loaded: show a form-shaped
-  // placeholder in the reserved space until then, so there is never an empty box.
+  // The form's iframe is visible (and blank white) for a while before GoHighLevel has drawn the form, longer on slow
+  // connections. A form-shaped placeholder covers it until the form tells the page it has loaded (GoHighLevel posts
+  // "iframeLoaded" from the form), with a 25 s fallback so the form always shows in the end.
   useEffect(() => {
     if (!near) return;
-    const t = window.setInterval(() => {
-      const f = box.current?.querySelector("iframe");
-      if (!f) return;
-      const s = getComputedStyle(f);
-      const r = f.getBoundingClientRect();
-      const b = box.current!.getBoundingClientRect();
-      if (s.visibility !== "hidden" && +s.opacity > 0.5 && r.left >= b.left - 2 && r.height > 200) {
-        setShown(true);
-        window.clearInterval(t);
-      }
-    }, 250);
-    return () => window.clearInterval(t);
+    const onMsg = (e: MessageEvent) => {
+      if (!/^https:\/\/([\w-]+\.)*(leadconnectorhq|msgsndr)\.com$/.test(e.origin)) return;
+      if (Array.isArray(e.data) && e.data[0] === "iframeLoaded") setShown(true);
+    };
+    window.addEventListener("message", onMsg);
+    const t = window.setTimeout(() => setShown(true), 25000);
+    return () => {
+      window.removeEventListener("message", onMsg);
+      window.clearTimeout(t);
+    };
   }, [near]);
 
   useEffect(() => {
     const el = box.current;
     if (!el || eager) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "800px 0px" });
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "1600px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, [eager]);
@@ -70,15 +74,21 @@ export function GhlFormEmbed({
   }, [near]);
 
   return (
-    <div ref={box} className="relative" style={{ minHeight: height }}>
-      <div aria-hidden="true" className={`absolute inset-0 p-6 transition-opacity duration-500 md:p-8 ${shown ? "pointer-events-none opacity-0" : "opacity-100"}`}>
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="mb-7">
+    <div ref={box} className="relative" style={{ minHeight: height }} aria-busy={!shown}>
+      {/* Placeholder over the (still blank) iframe: labels, fields and the button, in the site's teal. */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 z-10 rounded-[8px] bg-white p-5 transition-opacity duration-500 md:p-7 ${shown ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      >
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <div key={i} className="mb-6">
             <div className="skeleton h-3 w-28 rounded-full" />
-            <div className="skeleton mt-3 h-11 rounded-lg" />
+            <div className={`mt-2.5 rounded-lg border border-teal/30 bg-white ${i === 6 ? "h-24" : "h-11"}`}>
+              <div className="skeleton m-3 h-2.5 w-40 max-w-[60%] rounded-full opacity-70" />
+            </div>
           </div>
         ))}
-        <div className="skeleton h-12 rounded-full" />
+        <div className="skeleton h-12 rounded-full bg-teal/35!" />
       </div>
       {near ? (
         <iframe

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { getSiteSettings } from "@/lib/content";
 import { businessSchema } from "@/lib/schema";
 import { revealScript } from "@/lib/reveal-script";
+import { accentScript } from "@/lib/accent-script";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -39,6 +40,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <Analytics />
       <ReviewBar />
       <script dangerouslySetInnerHTML={{ __html: revealScript }} />
+      <script dangerouslySetInnerHTML={{ __html: accentScript }} />
     </>
   );
 }

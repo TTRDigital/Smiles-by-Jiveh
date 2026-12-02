@@ -1,4 +1,4 @@
-import { createElement, type ReactNode } from "react";
+import { createElement } from "react";
 
 const words = (text: string) => text.trim().split(/\s+/).filter(Boolean);
 
@@ -13,33 +13,22 @@ const sentences = (text: string) =>
 export const isStatement = (text: string) => sentences(text).length === 1 && words(text).length <= 4;
 
 /**
- * A heading's own text with an italic accent on its last phrase: the last
- * sentence when there are several ("Elevated Dentistry. *Personalized
- * Experience.*"), otherwise the last word or two. The words never change;
- * the accent is only a wrapper, so headings typed in /cms work as they are.
+ * Where a heading's accent starts (character offset into the heading's text): the last sentence when there are
+ * several ("Elevated Dentistry. |Personalized Experience."), otherwise the last word or two. The words never
+ * change and the heading stays one text node; lib/accent-script.ts colours the accent with the Highlight API.
  */
-export function Accent({ text }: { text: string }): ReactNode {
-  const t = text.trim();
-  if (!t || isStatement(t)) return t;
+export function accentFrom(text: string): number | undefined {
+  const t = text.trim().replace(/\s+/g, " ");
+  if (!t || isStatement(t)) return undefined;
   const parts = sentences(t);
-  if (parts.length > 1) {
-    const last = parts.pop()!;
-    return (
-      <>
-        {parts.join(" ")} <em>{last}</em>
-      </>
-    );
-  }
+  if (parts.length > 1) return t.length - parts[parts.length - 1].length;
   const w = words(t);
   const tail = w[w.length - 1].replace(/[^\p{L}]/gu, "").length >= 8 ? 1 : 2;
-  return (
-    <>
-      {w.slice(0, -tail).join(" ")} <em>{w.slice(-tail).join(" ")}</em>
-    </>
-  );
+  if (w.length <= tail) return undefined;
+  return t.length - w.slice(-tail).join(" ").length;
 }
 
-/** A display heading: statement styling for short text, an italic accent for longer text. */
+/** A display heading: statement styling for short text, an accent on the last phrase for longer text. */
 export function Display({
   as = "h2",
   text,
@@ -54,6 +43,11 @@ export function Display({
   statementClassName?: string;
   id?: string;
 }) {
-  const statement = isStatement(text);
-  return createElement(as, { id, className: `display ${statement ? `statement ${statementClassName}` : ""} ${className}` }, <Accent text={text} />);
+  const t = text.trim().replace(/\s+/g, " ");
+  const statement = isStatement(t);
+  return createElement(
+    as,
+    { id, className: `display ${statement ? `statement ${statementClassName}` : ""} ${className}`, "data-accent-from": accentFrom(t) },
+    t,
+  );
 }
