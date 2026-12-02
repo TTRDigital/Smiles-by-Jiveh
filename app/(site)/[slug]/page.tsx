@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getShared, getSiteSettings, getTestimonials, getTreatment, getTreatments } from "@/lib/content";
+import { getHome, getShared, getSiteSettings, getTestimonials, getTreatment, getTreatments } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, treatmentSchema } from "@/lib/schema";
 import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Blocks } from "@/components/sections/Blocks";
+import { HomeBeforeAfter } from "@/components/home/HomeSections";
 
 /* Every treatment page lives at the site root (/dental-implants/), as on the old WordPress site. */
 export const dynamicParams = false;
@@ -21,13 +22,19 @@ export async function generateMetadata(props: PageProps<"/[slug]">): Promise<Met
   return pageMetadata(t.seo, `/${slug}/`, t.hero.images[0]);
 }
 
+/* Pages that also show the home page's Before and After gallery (same photos, heading and labels), placed right
+   after the page's main treatment content (its first details section). */
+const beforeAfterPages = new Set(["cosmetic-dentistry"]);
+
 const hubs = { general: "/general-dentistry/", cosmetic: "/cosmetic-dentistry/", restorative: "/reconstructive-dentistry/" } as const;
 const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry", restorative: "Reconstructive Dentistry" } as const;
 
 export default async function TreatmentPage(props: PageProps<"/[slug]">) {
   const { slug } = await props.params;
-  const [t, shared, settings, reviews] = await Promise.all([getTreatment(slug), getShared(), getSiteSettings(), getTestimonials()]);
+  const [t, shared, settings, reviews, home] = await Promise.all([getTreatment(slug), getShared(), getSiteSettings(), getTestimonials(), getHome()]);
   if (!t) notFound();
+  const ba = beforeAfterPages.has(slug) && home.beforeAfter.images.length ? home.beforeAfter : null;
+  const split = ba ? t.blocks.findIndex((b) => b._type === "detailsBlock") + 1 : t.blocks.length;
   const path = `/${slug}/`;
   const crumbs =
     hubs[t.category] === path
@@ -41,7 +48,9 @@ export default async function TreatmentPage(props: PageProps<"/[slug]">) {
       <SeoSchema seo={t.seo} fallback={treatmentSchema(t, path)} />
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero hero={t.hero} />
-      <Blocks blocks={t.blocks} shared={shared} settings={settings} reviews={reviews} />
+      <Blocks blocks={t.blocks.slice(0, split)} shared={shared} settings={settings} reviews={reviews} />
+      {ba ? <HomeBeforeAfter data={ba} /> : null}
+      {split < t.blocks.length ? <Blocks blocks={t.blocks.slice(split)} shared={shared} settings={settings} reviews={reviews} /> : null}
     </>
   );
 }
