@@ -13,7 +13,7 @@ export function CardsSection({ block }: { block: CardsBlock }) {
         <RichText value={block.text} className="mt-4 text-[15px] [&_h4]:font-display [&_h4]:text-2xl md:text-base" />
         {block.subheading ? <h3 className="mt-5 text-xl text-teal md:text-2xl">{block.subheading}</h3> : null}
       </div>
-      {block.cards.length ? (
+      {block.cards?.length ? (
         block.layout === "list" ? (
           <ul className="mx-auto mt-8 grid max-w-[1150px] gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
             {block.cards.map((c) => (
