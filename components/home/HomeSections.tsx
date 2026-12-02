@@ -31,11 +31,11 @@ const heroHref = (ctas: HomeContent["hero"]["ctas"], i: number) =>
 
 /** The banner heading as two lines (the last sentence is the italic accent). Real text with real spaces. */
 /**
- * Home banner. The real banner photo (the live site's) is the poster; the film plays over it once it is actually
- * playing. Nothing is laid over either: the picture is a band in the film's own 2.39:1 shape (no face in the film is
- * ever cropped or covered) and the headline and buttons sit under it on teal (see .hero in globals.css).
+ * Full-screen film banner at every width. The real banner photo (the live site's) is the poster; the film plays over
+ * it once it is actually playing. The headline and buttons sit low over the picture, on a scrim that only darkens the
+ * bottom of the picture (see .hero in globals.css); the poster is anchored at its top so the faces stay above the type.
  * The headline is one plain text node (screen readers and search engines read it exactly); its second sentence is
- * set in italics with ::first-line.
+ * set in italics with ::first-line (see .hero-title in globals.css).
  */
 export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
   preconnect("https://www.youtube-nocookie.com");
@@ -45,16 +45,14 @@ export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
       <div className="hero-media">
         <div className="drift absolute inset-0 origin-top">
           <Image src={hero.image.src} alt={hero.image.alt ?? ""} fill priority fetchPriority="high" sizes="(orientation: portrait) 100vw, 110vw" className="object-cover" style={{ objectPosition: focal(hero.image.src) }} />
-          {/* The poster's own printed logo sits below the people and the band ends across it: the poster (only the
-              poster; the film plays above this with nothing over it) fades into the teal from below the faces. */}
-          <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_60%,#4f6d73_88%)]" />
         </div>
         <div className="absolute inset-0">
           <HeroVideo url={hero.videoUrl} files={heroVideoFiles} />
         </div>
+        <div aria-hidden="true" className="hero-scrim" />
       </div>
       <div className="hero-copy container-x relative">
-        {/* Phones and upright tablets: one column under the film. Landscape: a low two-column row (headline and buttons
+        {/* Phones and upright tablets: one column low over the picture. Landscape: a low two-column row (headline and buttons
             on the left, the intro line on the right), in the bottom of the picture where the film has no faces. */}
         <div className="hero-grid">
           <div className="hero-h overflow-hidden pb-[0.12em]">

@@ -458,18 +458,32 @@
   color: var(--color-sand);
 }
 
-/* Home banner (HomeHero). Nothing is ever laid over the film or the poster: the picture is a band in the film's own
-   shape (2.39:1, so the film is never cropped and every face in every second stays whole), and the headline and
-   buttons sit under it on teal. The poster (16:9) fills the same band from its top, so its faces keep their margin
-   (only the bottom of the poster, below the people, is outside the band). */
+/* Home banner (HomeHero): full screen at every width, the film filling it, the headline and buttons low over it.
+   The scrim only darkens the bottom of the picture, behind the type; the people are in the upper part of the poster
+   and of most of the film, and the poster is anchored at its top so the faces stay clear of the type. */
+.hero {
+  display: flex;
+  align-items: flex-end;
+  height: calc(100svh - 68px);
+  min-height: 540px;
+  max-height: 960px;
+}
 .hero-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 2.39 / 1;
+  position: absolute;
+  inset: 0;
+  z-index: -10;
   overflow: hidden;
 }
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(38 56 61 / 0.92) 0%, rgb(38 56 61 / 0.85) 34%, rgb(38 56 61 / 0.5) 47%, rgb(38 56 61 / 0) 58%);
+}
 .hero-copy {
-  padding-block: 2rem 2.75rem;
+  padding-block: 0 2.5rem;
+}
+.hero-copy :is(h1, p) {
+  text-shadow: 0 1px 18px rgb(20 34 38 / 0.45);
 }
 /* One text node: the first line ("Elevated Dentistry.") upright and ivory, the rest italic beige. The width keeps
    the break right after the first sentence. */
@@ -485,28 +499,26 @@
   font-style: normal;
   color: var(--color-ivory);
 }
-/* Landscape screens (900px and wider): the band sits inside the page width with rounded corners, sized so the
-   headline row under it is on the first screen too; the headline on the left, the intro line and buttons on the right. */
+/* Landscape screens (900px and wider): the film fills the banner and the type sits in a low two-column row along
+   the bottom, over a scrim that only covers the bottom of the picture. Faces in the film are in its upper and
+   middle part (the bottom quarter has a face in 2 of the 46 seconds played), and the poster's are in its top 40%. */
 @media (min-width: 900px) and (orientation: landscape) {
   .hero {
-    --hdr: 68px;
-    --copy: 236px;
-    padding-top: 1.25rem;
+    min-height: 560px;
   }
-  .hero-media {
-    width: min(1296px, calc(100% - 80px), calc((100svh - var(--hdr) - var(--copy)) * 2.39));
-    margin-inline: auto;
-    border-radius: var(--radius-panel);
+  .hero-scrim {
+    background: linear-gradient(to top, rgb(38 56 61 / 0.93) 0%, rgb(38 56 61 / 0.86) 28%, rgb(38 56 61 / 0.5) 37%, rgb(38 56 61 / 0) 46%);
   }
   .hero-copy {
-    padding-block: 1.75rem 2rem;
+    width: min(1296px, calc(100% - 80px));
+    padding-block: 0 3rem;
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    grid-template-areas: "h lede" "h c";
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: "h lede" "c lede";
     column-gap: 4rem;
-    align-items: center;
+    align-items: end;
   }
   .hero-h {
     grid-area: h;
@@ -514,30 +526,22 @@
   .hero-lede {
     grid-area: lede;
     align-self: end;
-  }
-  .hero-lede > span {
-    display: none;
-  }
-  .hero-lede > p {
-    margin-top: 0;
+    justify-self: end;
+    max-width: 30rem;
   }
   .hero-ctas {
     grid-area: c;
-    align-self: start;
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
   }
   .hero-title {
-    font-size: clamp(38px, min(3.9vw, 6.4vh), 60px);
+    font-size: clamp(38px, min(4.6vw, 7vh), 66px);
   }
-}
-/* Narrower landscape screens: the copy row wraps onto more lines, so the band leaves it more room. */
-@media (min-width: 900px) and (max-width: 1199px) and (orientation: landscape) {
-  .hero {
-    --copy: 290px;
+  .hero-copy :is(h1, p) {
+    text-shadow: 0 1px 22px rgb(20 34 38 / 0.55);
   }
 }
 @media (min-width: 1280px) and (orientation: landscape) {
   .hero {
-    --hdr: 122px;
+    height: calc(100svh - 122px);
   }
 }
