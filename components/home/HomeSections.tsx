@@ -244,10 +244,10 @@ export function HomeDoctor({ doctor }: { doctor: HomeContent["doctor"] }) {
   return (
     <section className="py-12 md:py-20">
       <div className="container-x">
-        <div className="grid items-center gap-10 rounded-[var(--radius-panel)] bg-mist p-5 sm:p-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:p-10 lg:gap-20 lg:p-14">
-          <div data-reveal="left" className="w-full max-w-[460px] justify-self-center md:max-w-none">
+        <div className="grid items-start gap-10 rounded-[var(--radius-panel)] bg-mist p-5 sm:p-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:p-10 lg:gap-20 lg:p-14">
+          <div data-reveal="left" className="w-full max-w-[460px] justify-self-center md:max-w-none md:self-stretch">
             {/* The portrait is a cut-out on white: shown whole (contain) on an ivory-to-teal panel, in a white border. */}
-            <div className="photo-frame relative aspect-[1121/1403] overflow-hidden rounded-[var(--radius-panel)] bg-[linear-gradient(180deg,#f5f2e9_0%,#d3e0e0_100%)] [&_img]:mix-blend-multiply">
+            <div className="photo-frame relative aspect-[1121/1403] overflow-hidden rounded-[var(--radius-panel)] md:sticky md:top-28 bg-[linear-gradient(180deg,#f5f2e9_0%,#d3e0e0_100%)] [&_img]:mix-blend-multiply">
               <Image src={doctor.image.src} alt={doctor.image.alt || doctor.heading} fill sizes="(min-width: 1340px) 480px, (min-width: 768px) 40vw, 100vw" className="object-contain object-bottom" />
             </div>
           </div>
