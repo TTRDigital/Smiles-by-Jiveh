@@ -31,12 +31,11 @@ const heroHref = (ctas: HomeContent["hero"]["ctas"], i: number) =>
 
 /** The banner heading as two lines (the last sentence is the italic accent). Real text with real spaces. */
 /**
- * Full-screen film banner. The real banner photo (the live site's) is the poster; the film plays over it once it is
- * actually playing. Faces are never covered: on phones and upright tablets the film is a full-width 16:9 band with
- * nothing over it and the headline sits under it on teal; on landscape screens (1024px and wider) the headline sits
- * low on the left over a scrim that stays below the faces (the people are in the upper part of the picture).
+ * Home banner. The real banner photo (the live site's) is the poster; the film plays over it once it is actually
+ * playing. Nothing is laid over either: the picture is a band in the film's own 2.39:1 shape (no face in the film is
+ * ever cropped or covered) and the headline and buttons sit under it on teal (see .hero in globals.css).
  * The headline is one plain text node (screen readers and search engines read it exactly); its second sentence is
- * set in italics with ::first-line (see .hero-title in globals.css).
+ * set in italics with ::first-line.
  */
 export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
   preconnect("https://www.youtube-nocookie.com");
@@ -46,11 +45,13 @@ export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
       <div className="hero-media">
         <div className="drift absolute inset-0 origin-top">
           <Image src={hero.image.src} alt={hero.image.alt ?? ""} fill priority fetchPriority="high" sizes="(orientation: portrait) 100vw, 110vw" className="object-cover" style={{ objectPosition: focal(hero.image.src) }} />
+          {/* The poster's own printed logo sits below the people and the band ends across it: the poster (only the
+              poster; the film plays above this with nothing over it) fades into the teal from below the faces. */}
+          <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_60%,#4f6d73_88%)]" />
         </div>
         <div className="absolute inset-0">
           <HeroVideo url={hero.videoUrl} files={heroVideoFiles} />
         </div>
-        <div aria-hidden="true" className="hero-scrim" />
       </div>
       <div className="hero-copy container-x relative">
         {/* Phones and upright tablets: one column under the film. Landscape: a low two-column row (headline and buttons
@@ -336,7 +337,6 @@ export function HomeCtaBand({ band }: { band: HomeContent["ctaBand"] }) {
             // The live site's closing banner photo, with nothing laid over it (the smile stays clear); text beside it.
             <div className="relative aspect-[16/9] overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[460px]">
               <Image src={band.image.src} alt={band.image.alt || images.ctaBand.alt} fill sizes="(min-width: 1024px) 1100px, 120vw" className="object-cover object-[66%_0%]" />
-              <span aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-16 bg-[linear-gradient(90deg,#4f6d73,transparent)] lg:block" />
             </div>
           ) : null}
           <div className="flex flex-col items-start justify-center px-6 py-12 md:px-12 md:py-14 lg:order-1 lg:min-h-[460px] lg:px-16 lg:py-16" data-reveal="up">
