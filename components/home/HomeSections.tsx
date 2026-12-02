@@ -331,15 +331,15 @@ export function HomeCtaBand({ band }: { band: HomeContent["ctaBand"] }) {
   return (
     <section className="py-12 md:py-20">
       <div className="container-x">
-        <div className="on-dark teal-base grid overflow-hidden rounded-[var(--radius-panel)] text-ivory md:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+        <div className="on-dark teal-base grid overflow-hidden rounded-[var(--radius-panel)] text-ivory lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
           {band.image ? (
             // The live site's closing banner photo, with nothing laid over it (the smile stays clear); text beside it.
-            <div className="relative aspect-[16/9] overflow-hidden md:order-2 md:aspect-auto md:min-h-[460px]">
-              <Image src={band.image.src} alt={band.image.alt || images.ctaBand.alt} fill sizes="(min-width: 768px) 1100px, 120vw" className="object-cover object-[66%_0%]" />
-              <span aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-16 bg-[linear-gradient(90deg,#4f6d73,transparent)] md:block" />
+            <div className="relative aspect-[16/9] overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[460px]">
+              <Image src={band.image.src} alt={band.image.alt || images.ctaBand.alt} fill sizes="(min-width: 1024px) 1100px, 120vw" className="object-cover object-[66%_0%]" />
+              <span aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-16 bg-[linear-gradient(90deg,#4f6d73,transparent)] lg:block" />
             </div>
           ) : null}
-          <div className="flex flex-col items-start justify-center px-6 py-12 md:order-1 md:min-h-[460px] md:px-12 md:py-16 lg:px-16" data-reveal="up">
+          <div className="flex flex-col items-start justify-center px-6 py-12 md:px-12 md:py-14 lg:order-1 lg:min-h-[460px] lg:px-16 lg:py-16" data-reveal="up">
             <Display text={band.heading} className="text-[30px] leading-[1.12] md:text-[40px] lg:text-[48px] lg:leading-[1.08]" />
             {band.text ? <p className="mt-5 max-w-[520px] text-[15px] leading-[1.8] text-ivory md:mt-6 md:text-[16px]">{band.text}</p> : null}
             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
