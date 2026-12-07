@@ -25,3 +25,16 @@ export function sendLead(params: Record<string, string> = {}, w: Win = globalThi
 export function leadDelivered(body: unknown) {
   return !!body && typeof body === "object" && (body as { delivered?: unknown }).delivered === true;
 }
+
+/**
+ * The live forms are GoHighLevel's embedded form (components/forms/GhlFormEmbed.tsx), in an iframe the page cannot read.
+ * After GoHighLevel accepts a submission, its success handler posts ["set-sticky-contacts", "embedded_iframe_<id>", ...]
+ * to the page, once per accepted form (read from its form bundle, Dec 7; nothing else sends that key, and a blocked or
+ * failed send never reaches that handler). That message, from GoHighLevel's own hosts only, is one generate_lead. Only the
+ * message name and key are read: no contact details.
+ */
+export const GHL_LEAD_SCRIPT =
+  `(function(){addEventListener('message',function(e){var d=e.data,h='';try{h=new URL(e.origin).hostname}catch(x){}` +
+  `if(!/(^|\\.)(leadconnectorhq|msgsndr)\\.com$/.test(h)||!d||d[0]!=='set-sticky-contacts'||String(d[1]).indexOf('embedded_iframe_')!==0)return;` +
+  `var p={form:'ghl',page_path:location.pathname};` +
+  `if(window.gtag)window.gtag('event','generate_lead',p);else(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:'generate_lead'},p))})})();`;

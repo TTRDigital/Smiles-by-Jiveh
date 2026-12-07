@@ -1,5 +1,5 @@
 import { gaId, gtmId, ttrSiteKey } from "@/lib/integrations";
-import { PHONE_TAP_SCRIPT } from "@/lib/conversions";
+import { GHL_LEAD_SCRIPT, PHONE_TAP_SCRIPT } from "@/lib/conversions";
 
 /*
  * Clicks on elements with data-track="event_name" (click_to_call) are sent as
@@ -31,7 +31,7 @@ export function Analytics() {
   return (
     <>
       {ttrSiteKey ? <script async src="https://portal.ttrdigitalmarketing.com/api/site/script/5a23a7758595" data-site={ttrSiteKey} /> : null}
-      {gaId || gtmId ? <script dangerouslySetInnerHTML={{ __html: GOOGLE_LOADER + TRACK_CLICKS + PHONE_TAP_SCRIPT }} /> : null}
+      {gaId || gtmId ? <script dangerouslySetInnerHTML={{ __html: GOOGLE_LOADER + TRACK_CLICKS + PHONE_TAP_SCRIPT + GHL_LEAD_SCRIPT }} /> : null}
     </>
   );
 }

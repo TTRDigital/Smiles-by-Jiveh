@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
-import { PHONE_TAP_SCRIPT, leadDelivered, sendLead } from "../lib/conversions.ts";
+import { GHL_LEAD_SCRIPT, PHONE_TAP_SCRIPT, leadDelivered, sendLead } from "../lib/conversions.ts";
 
 /** Runs the phone tap script in a fake page and returns a click function plus what reached gtag and dataLayer. */
 function page(withGtag: boolean) {
@@ -65,4 +65,28 @@ test("sendLead sends one generate_lead: gtag when it is there, else dataLayer", 
   const noTag: { dataLayer?: unknown[] } = {};
   sendLead({ form: "contact" }, noTag);
   assert.deepEqual(noTag.dataLayer, [{ event: "generate_lead", form: "contact" }]);
+});
+
+/** Runs the GoHighLevel listener in a fake page and returns a function that delivers a window message. */
+function ghlPage() {
+  const listeners: ((e: unknown) => void)[] = [];
+  const calls: unknown[][] = [];
+  const win: Record<string, unknown> = { location: { pathname: "/appointment/" }, URL, gtag: (...a: unknown[]) => calls.push(a) };
+  win.addEventListener = (_t: string, fn: (e: unknown) => void) => listeners.push(fn);
+  win.window = win;
+  vm.runInNewContext(GHL_LEAD_SCRIPT, win);
+  const post = (origin: string, data: unknown) => listeners.forEach((fn) => fn({ origin, data }));
+  return { post, get calls() { return JSON.parse(JSON.stringify(calls)) as unknown[][]; } };
+}
+
+test("GoHighLevel form: one generate_lead per accepted submission, nothing else counts", () => {
+  const p = ghlPage();
+  const gh = "https://api.leadconnectorhq.com";
+  p.post(gh, ["iframeLoaded"]);
+  p.post(gh, ["fetch-sticky-contacts", "loc"]);
+  p.post(gh, ["set-sticky-contacts", "_ud", "{}", "loc", "fp"]); // the contact cookie, sent next to the success message
+  p.post("https://evil.example.com", ["set-sticky-contacts", "embedded_iframe_x", "x"]); // another site
+  assert.equal(p.calls.length, 0);
+  p.post(gh, ["set-sticky-contacts", "embedded_iframe_o5N2Cg1KTnReA0wS8Jh2", "o5N2Cg1KTnReA0wS8Jh2", "loc", "fp"]);
+  assert.deepEqual(p.calls, [["event", "generate_lead", { form: "ghl", page_path: "/appointment/" }]]);
 });
