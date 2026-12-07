@@ -72,7 +72,7 @@ export function Design({ page }: { page: V2Page }) {
       {/* 1. Banner: the site's photo behind the title, the home page's white fade. */}
       <section className="relative isolate overflow-hidden bg-white md:bg-page">
         {/* Phones: the photo as a clear block above the title. Wider: behind it, faded to white on the text side. */}
-        <div className="relative h-[170px] sm:h-[320px] md:absolute md:inset-0 md:-z-20 md:h-auto">
+        <div className="relative h-[220px] sm:h-[320px] md:absolute md:inset-0 md:-z-20 md:h-auto">
           <Image src={page.photo.src} alt={page.photo.alt || page.title} fill priority fetchPriority="high" sizes="100vw" className="object-cover object-[70%_center]" />
         </div>
         <div aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-white via-white/90 to-white/30 md:block" />
