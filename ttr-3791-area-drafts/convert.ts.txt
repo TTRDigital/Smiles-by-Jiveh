@@ -1,0 +1,93 @@
+// Turn the claude/smile-area-pages area pages into Sanity "page" drafts (smiles-v2 shape).
+import { areaTreatments } from "../lib/data/areas.ts";
+import { rich } from "../lib/rich.ts";
+import { writeFileSync } from "node:fs";
+
+const SLUGS = ["dentist-royal-palm-beach-fl","dentist-wellington-fl","veneers-smile-makeovers-wellington-fl","all-on-x-wellington-palm-beach-county","smile-rehabilitation-palm-beach-county","night-guards-sports-guards","new-patient-health-evaluation","invisalign-clear-aligners-royal-palm-beach-wellington","sedation-dentistry-nervous-patients-royal-palm-beach","teeth-whitening-wellington-royal-palm-beach","dental-implants-royal-palm-beach-wellington"];
+
+let k = 0;
+const key = () => `a${(k++).toString(36).padStart(4, "0")}`;
+const span = (text: string, marks: string[] = []) => ({ _type: "span", _key: key(), text, marks });
+const block = (style: string, children: any[], markDefs: any[] = [], listItem?: string) => ({ _type: "block", _key: key(), style, markDefs, children, ...(listItem ? { listItem, level: 1 } : {}) });
+const h = (style: string, text: string) => block(style, [span(text)]);
+const p = (text: string) => (rich(text) as any[]);
+const bullet = (text: string) => ((rich(`- ${text}`) as any[]));
+// Re-key rich() output so keys are unique and stable inside the doc.
+const rekey = (blocks: any[]) => blocks.map((b) => {
+  const map = new Map<string, string>();
+  const markDefs = (b.markDefs ?? []).map((d: any) => { const nk = key(); map.set(d._key, nk); return { ...d, _key: nk }; });
+  const children = (b.children ?? []).map((c: any) => ({ ...c, _key: key(), marks: (c.marks ?? []).map((m: string) => map.get(m) ?? m) }));
+  return { ...b, _key: key(), markDefs, children };
+});
+const linkLine = (title: string, href: string, text?: string, list = true) => {
+  const lk = key();
+  const children = [span(title, ["strong", lk])];
+  if (text) children.push(span(`: ${text}`));
+  return block("normal", children, [{ _type: "link", _key: lk, href }], list ? "bullet" : undefined);
+};
+
+const out: any[] = [];
+for (const slug of SLUGS) {
+  const t: any = areaTreatments.find((x: any) => x.slug === slug);
+  if (!t) throw new Error(`missing ${slug}`);
+  const body: any[] = [];
+  const skipped: string[] = [];
+  body.push(...rekey(t.hero.text));
+  let faq: any = null, band: any = null;
+  for (const b of t.blocks) {
+    switch (b._type) {
+      case "imageCardsBlock":
+        body.push(h("h2", b.heading));
+        if (b.text) body.push(...rekey(p(b.text)));
+        for (const c of b.cards) body.push(c.href ? linkLine(c.title, c.href, c.text) : block("normal", [span(c.title, ["strong"]), ...(c.text ? [span(`: ${c.text}`)] : [])], [], "bullet"));
+        break;
+      case "featureBlock":
+      case "proseBlock":
+      case "doctorBlock":
+        body.push(h("h2", b.heading));
+        body.push(...rekey(b.text));
+        for (const x of b.bullets ?? b.points ?? []) body.push(...rekey(bullet(x)));
+        break;
+      case "stepsBlock":
+        body.push(h("h2", b.heading));
+        if (b.text) body.push(...rekey(p(b.text)));
+        b.steps.forEach((s: any) => { body.push(h("h3", s.title)); body.push(...rekey(p(s.text))); });
+        break;
+      case "galleryBlock":
+        body.push(h("h2", b.heading));
+        if (b.text) body.push(...rekey(p(b.text)));
+        skipped.push("gallery photos");
+        break;
+      case "locationBlock":
+        body.push(h("h2", b.heading));
+        if (b.text) body.push(...rekey(p(b.text)));
+        for (const a of b.areas ?? []) body.push(...rekey(bullet(a)));
+        break;
+      case "faqBlock": faq = b; break;
+      case "ctaBandBlock": band = b; break;
+      case "statsBlock": skipped.push("stats strip (rating, reviews, since 1997, private practice)"); break;
+      case "sharedBlock": skipped.push(`shared ${b.kind}`); break;
+      default: throw new Error(`unhandled ${b._type} on ${slug}`);
+    }
+  }
+  if (band) { body.push(h("h2", band.heading)); if (band.text) body.push(...rekey(p(band.text))); }
+  if (faq) {
+    body.push(h("h2", faq.heading));
+    for (const q of faq.items) { body.push(h("h3", q.question)); body.push(...rekey(p(q.answer))); }
+  }
+  const path = `/${slug}/`;
+  out.push({
+    _id: `drafts.ttr-area-${slug}`,
+    _type: "page",
+    title: t.hero.heading,
+    slug: { _type: "slug", current: slug },
+    path,
+    seo: { title: t.seo.title, description: t.seo.description, canonical: `https://smilesbyjiveh.com${path}` },
+    body,
+    __skipped: skipped,
+    __heroImage: t.hero.images?.[0]?.src,
+    __faqCount: faq?.items.length ?? 0,
+  });
+}
+writeFileSync(new URL("./drafts.json", import.meta.url), JSON.stringify(out, null, 1));
+for (const d of out) console.log(d._id, "|", d.title, "| blocks", d.body.length, "| faq", d.__faqCount, "| hero", d.__heroImage, "| skipped:", [...new Set(d.__skipped)].join("; "));
