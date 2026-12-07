@@ -201,7 +201,7 @@ export function parseBody(body: Rich) {
     else rest.push({ id: anchor(s.heading), heading: s.heading, body: s.body });
   }
   // A typed byline line at the top ("Dr. Farokh Jiveh, Smiles By Jiveh, ...") gives way to the template's byline.
-  const lead = (intro as Block[]).filter((b, i) => !(i === 0 && /^dr\.? farokh jiveh\b/i.test(textOf(b)) && textOf(b).length < 160));
+  const lead = (intro as Block[]).filter((b) => !(/^dr\.? farokh jiveh\b/i.test(textOf(b)) && textOf(b).length < 160));
   return { intro: lead as Rich, sections: rest, faq };
 }
 
