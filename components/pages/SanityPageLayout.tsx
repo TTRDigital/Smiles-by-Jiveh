@@ -75,6 +75,9 @@ function asFaq(section: { heading: string; body: Rich }) {
   return { intro, items: sections };
 }
 
+/** The TTR OS content template's design version for this site. */
+export const TTR_DESIGN = "smiles-v1";
+
 export function SanityPageLayout({
   slug,
   title,
@@ -107,8 +110,11 @@ export function SanityPageLayout({
   };
   const services = [...home.services.slides].sort((a, b) => rank(a.href) - rank(b.href)).slice(0, 3);
 
+  // TTR OS design mark (TTR-3659): the portal's design gate looks for it in the page's HTML. It sits on this
+  // wrapper, not <body>, because <body> is in the root layout, which every page (static export too) shares.
+  // "contents" keeps the wrapper out of the layout. Only this template carries it (npm run check:ttr-design).
   return (
-    <>
+    <div data-ttr-design={TTR_DESIGN} className="contents">
       <HomeHero hero={{ heading: title, text: "", ctas: [], image: image ?? images.heroVideoPoster }} />
 
       <section aria-label={shared.whyChooseUs.heading} className="border-y border-line bg-white">
@@ -176,6 +182,6 @@ export function SanityPageLayout({
       </section>
 
       <HomeCtaBand band={home.ctaBand} />
-    </>
+    </div>
   );
 }
