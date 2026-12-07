@@ -7,7 +7,6 @@ import { richLength } from "@/lib/rich";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { GhlFormEmbed } from "@/components/forms/GhlFormEmbed";
 import { Button } from "@/components/ui/Button";
-import { CountUp } from "@/components/ui/CountUp";
 import { Display } from "@/components/ui/Display";
 import { Icon } from "@/components/ui/Icon";
 import { Pill } from "@/components/ui/Pill";
@@ -150,28 +149,6 @@ export function HomeAbout({ about }: { about: HomeContent["about"] }) {
           ) : null}
         </div>
       </div>
-    </section>
-  );
-}
-
-/** Numbers band: full-bleed deep teal, very large counting numerals. */
-export function HomeStats({ stats }: { stats: { value: string; label: string; labelFirst?: boolean }[] }) {
-  if (!stats.length) return null;
-  return (
-    <section aria-label="Smiles By Jiveh in numbers" className="on-dark teal-base relative overflow-hidden py-20 text-ivory md:py-28">
-      <span aria-hidden="true" className="pointer-events-none absolute -right-24 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(143_177_184/0.35),transparent_65%)]" />
-      <ul className="container-x relative grid divide-y divide-ivory/20 md:grid-cols-3 md:divide-x md:divide-y-0">
-        {stats.map((s, i) => (
-          <li key={s.label} data-reveal="up" style={{ "--reveal-delay": `${i * 140}ms` } as React.CSSProperties} className="flex flex-col justify-center py-8 text-center md:px-4 md:py-4 lg:px-8">
-            {/* In reading order: "10,000+ Smiles Transformed", "Extensive Experience Since 1997", "4.9 Average Google Rating". */}
-            {s.labelFirst ? <p className="mb-5 text-[12px] font-bold uppercase tracking-[0.24em] text-ivory">{s.label}</p> : null}
-            <p className="whitespace-nowrap font-display text-[76px] font-light leading-none tracking-[-0.02em] text-ivory md:text-[clamp(52px,7.2vw,104px)]">
-              <CountUp value={s.value} />
-            </p>
-            {s.labelFirst ? null : <p className="mt-5 text-[12px] font-bold uppercase tracking-[0.24em] text-ivory">{s.label}</p>}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

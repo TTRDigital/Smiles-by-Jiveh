@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { getAbout, getHome, getShared, getSiteSettings, getTestimonials } from "@/lib/content";
+import { getHome, getShared, getSiteSettings, getTestimonials } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { HomeAbout, HomeApproach, HomeBeforeAfter, HomeContact, HomeCtaBand, HomeDoctor, HomeHero, HomeIntro, HomeServices, HomeStats } from "@/components/home/HomeSections";
+import { HomeAbout, HomeApproach, HomeBeforeAfter, HomeContact, HomeCtaBand, HomeDoctor, HomeHero, HomeIntro, HomeServices } from "@/components/home/HomeSections";
 import { Process } from "@/components/sections/SharedSections";
 import { SeoSchema } from "@/components/ui/JsonLd";
 import { Display } from "@/components/ui/Display";
@@ -13,28 +13,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata(home.seo, "/", home.hero.image);
 }
 
-const fmt = (s: { value: number; decimals?: number; suffix?: string }) =>
-  `${s.value.toLocaleString("en-US", { minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ""}`;
-
 export default async function HomePage() {
-  const [home, settings, reviews, shared, about] = await Promise.all([getHome(), getSiteSettings(), getTestimonials(), getShared(), getAbout()]);
-  // Numbers band, in the live site's own words: "10,000+ Smiles Transformed" and the "Average Google Rating" label
-  // (Who We Are), and the Why Choose card title "Extensive Experience Since 1997" (shown as its words, then the year).
-  // The rating figure is the live Google rating (Site settings; the Google reviews widget shows the same). The site's
-  // years-of-experience figures disagree with one another (20+, 27+, over 28), so none is repeated here.
-  const [smiles, , ratingStat] = about.specialties.stats;
-  const since = shared.whyChooseUs.cards.map((c) => c.title.match(/^(.*\S)\s+(\d{4})$/)).find(Boolean);
-  const stats: { value: string; label: string; labelFirst?: boolean }[] = [];
-  if (smiles) stats.push({ value: fmt(smiles), label: smiles.label });
-  if (since) stats.push({ value: since[2], label: since[1], labelFirst: true });
-  if (settings.googleRating && ratingStat) stats.push({ value: settings.googleRating.toFixed(1), label: ratingStat.label });
+  const [home, settings, reviews, shared] = await Promise.all([getHome(), getSiteSettings(), getTestimonials(), getShared()]);
   return (
     <>
       <SeoSchema seo={home.seo} />
       <HomeHero hero={home.hero} />
       <HomeIntro intro={home.intro} />
       <HomeAbout about={home.about} />
-      <HomeStats stats={stats} />
       <HomeServices services={home.services} />
       <HomeDoctor doctor={home.doctor} />
       <HomeApproach data={shared.whyChooseUs} />
