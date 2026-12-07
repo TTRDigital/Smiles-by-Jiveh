@@ -148,7 +148,7 @@ export const fallbackPosts: Post[] = [
       { before: "3D-printed composite veneers", image: images.veneers3dPrinted },
       {
         before: "Is there a gentler option than veneers for my concern?",
-        image: images.whiteningHero,
+        image: images.serviceCosmetic,
         caption: "Professional whitening in the office changes the color of teeth without removing any enamel.",
       },
       {
