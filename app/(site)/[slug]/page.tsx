@@ -22,9 +22,24 @@ export async function generateMetadata(props: PageProps<"/[slug]">): Promise<Met
   return pageMetadata(t.seo, `/${slug}/`, t.hero.images[0]);
 }
 
-/* Pages that also show the home page's Before and After gallery (same photos, heading and labels), placed right
-   after the page's main treatment content (its first details section). */
-const beforeAfterPages = new Set(["cosmetic-dentistry"]);
+/* Service pages that also show the home page's Before and After gallery (same photos, heading and labels), placed
+   right after the page's main treatment content (its first details section): the cosmetic and reconstructive pages.
+   Not Dental Veneers, whose banner already shows these same photos, nor the general dentistry pages. */
+const beforeAfterPages = new Set([
+  "cosmetic-dentistry",
+  "teeth-whitening-treatment",
+  "smile-makeovers",
+  "invisalign",
+  "clear-aligners",
+  "reconstructive-dentistry",
+  "dental-implants",
+  "all-on-x-full-arch-restoration",
+  "dental-crowns",
+  "dental-bridges",
+  "dentures",
+  "full-mouth-reconstruction",
+  "worn-teeth-rehabilitation",
+]);
 
 const hubs = { general: "/general-dentistry/", cosmetic: "/cosmetic-dentistry/", restorative: "/reconstructive-dentistry/" } as const;
 const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry", restorative: "Reconstructive Dentistry" } as const;
