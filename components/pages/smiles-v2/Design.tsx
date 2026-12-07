@@ -32,7 +32,7 @@ export function Design({ page }: { page: V2Page }) {
       {/* 1. Hero: as on the service pages, the photo card beside the title card. */}
       <section className="container-x mb-[25px] pt-[25px]">
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="relative h-[170px] overflow-hidden rounded-[var(--radius-card)] sm:h-auto sm:aspect-[638/460] lg:order-none lg:aspect-auto lg:min-h-[480px]">
+          <div className="relative h-[230px] overflow-hidden rounded-[var(--radius-card)] sm:h-auto sm:aspect-[638/460] lg:order-none lg:aspect-auto lg:min-h-[480px]">
             <Image src={page.photo.src} alt={page.photo.alt || page.title} fill priority fetchPriority="high" sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
           </div>
           <div className="card flex flex-col justify-center px-5 py-7 sm:px-8 md:p-10">
