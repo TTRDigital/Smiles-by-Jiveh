@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { CalendarDays, Check, CircleAlert, LoaderCircle, Mail } from "lucide-react";
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys, serviceOptions } from "@/lib/lead-options";
+import { leadDelivered, sendLead } from "@/lib/conversions";
 
 type Field = "first_name" | "last_name" | "phone" | "email" | "preferred_time" | "service" | "message";
 type Values = Record<Field, string>;
@@ -93,10 +94,10 @@ export function AppointmentForm({ phone, phoneHref, practice }: { phone: string;
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      const body = await res.json().catch(() => null);
       setStatus("success");
-      const w = window as unknown as { gtag?: (...args: unknown[]) => void; dataLayer?: unknown[] };
-      w.gtag?.("event", "generate_lead", { service: values.service });
-      w.dataLayer?.push({ event: "generate_lead", service: values.service });
+      // One generate_lead, only for a form the server delivered (not the spam trap's quiet "ok"; TTR-3457).
+      if (leadDelivered(body)) sendLead({ service: values.service });
     } catch {
       setStatus("error");
     }
