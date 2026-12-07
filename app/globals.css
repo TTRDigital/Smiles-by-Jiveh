@@ -157,6 +157,11 @@
   .prose-site li + li {
     margin-top: 0.25rem;
   }
+  .prose-site h3 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.375rem;
+    line-height: 1.35;
+  }
   .prose-site h4 {
     margin: 1.75rem 0 0.75rem;
     font-size: 1.25rem;

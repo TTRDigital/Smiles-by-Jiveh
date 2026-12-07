@@ -22,14 +22,16 @@ export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
       <div className="container-x relative py-10 md:py-[150px]">
         <div className="max-w-[713px]">
           <h1 className="text-[25px] font-extrabold leading-[1.3] text-hero md:text-[52px]">{hero.heading}</h1>
-          <p className="mt-6 text-[15px] leading-[1.6] text-hero md:mt-[30px] md:text-lg">{hero.text}</p>
-          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:gap-5 md:mt-[30px]">
-            {hero.ctas.map((c, i) => (
-              <Button key={c.label} href={c.href} variant={i ? "sand" : "primary"} bold arrow={!i} className="w-full sm:w-auto sm:min-w-[199px]">
-                {c.label}
-              </Button>
-            ))}
-          </div>
+          {hero.text ? <p className="mt-6 text-[15px] leading-[1.6] text-hero md:mt-[30px] md:text-lg">{hero.text}</p> : null}
+          {hero.ctas.length ? (
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:gap-5 md:mt-[30px]">
+              {hero.ctas.map((c, i) => (
+                <Button key={c.label} href={c.href} variant={i ? "sand" : "primary"} bold arrow={!i} className="w-full sm:w-auto sm:min-w-[199px]">
+                  {c.label}
+                </Button>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

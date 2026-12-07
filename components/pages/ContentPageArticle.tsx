@@ -1,7 +1,8 @@
 import { breadcrumbSchema, contentPageSchema } from "@/lib/schema";
+import { getHome, getShared, getTreatments } from "@/lib/content";
 import type { ContentPage } from "@/lib/types";
 import { JsonLd, parseSchemaText } from "@/components/ui/JsonLd";
-import { RichText } from "@/components/ui/RichText";
+import { SanityPageLayout } from "@/components/pages/SanityPageLayout";
 
 // Never on this site: review or rating markup. Removed from the CMS text wherever it sits.
 const BANNED = new Set(["AggregateRating", "Review"]);
@@ -20,30 +21,27 @@ function withoutRatings(value: unknown): unknown {
 }
 
 /*
- * A new page (Sanity type "page") at /<slug>/, in the same white card as a
- * blog post or the privacy policy: the title as the H1, then the text.
+ * A new page (Sanity type "page") at /<slug>/, laid out calm and content first
+ * (components/pages/SanityPageLayout.tsx): the site's hero with the title as
+ * the H1, a trust strip, the text in one reading column, related services and
+ * the closing band.
  * Structured data: the CMS text (seo.schema) when valid, otherwise a plain
- * WebPage, plus the breadcrumb.
+ * WebPage, plus the breadcrumb. The shared sections add none.
  */
-export function ContentPageArticle({ page }: { page: ContentPage }) {
+export async function ContentPageArticle({ page }: { page: ContentPage }) {
   const path = `/${page.slug}/`;
   const custom = parseSchemaText(page.seo.schema)
     ?.map(withoutRatings)
     .filter((x): x is Record<string, unknown> => x !== undefined);
   const schemas = custom?.length ? custom : [contentPageSchema(page, path)];
+  const [treatments, home, shared] = await Promise.all([getTreatments(), getHome(), getShared()]);
   return (
-    <article className="container-x py-[25px]">
+    <>
       {schemas.map((data, i) => (
         <JsonLd key={i} data={data} />
       ))}
       <JsonLd data={breadcrumbSchema([{ name: page.title, path }])} />
-      <div className="card mx-auto max-w-[900px] px-5 py-10 md:px-[60px] md:py-[50px]">
-        <h1 className="text-[32px] leading-[1.2] md:text-[45px]">{page.title}</h1>
-        <RichText
-          value={page.body}
-          className="mt-8 md:text-lg [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[26px] [&_h2]:leading-[1.25] md:[&_h2]:text-[32px] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-[22px] [&_h3]:leading-[1.3] md:[&_h3]:text-[26px]"
-        />
-      </div>
-    </article>
+      <SanityPageLayout slug={page.slug} title={page.title} body={page.body} treatments={treatments} home={home} shared={shared} />
+    </>
   );
 }
