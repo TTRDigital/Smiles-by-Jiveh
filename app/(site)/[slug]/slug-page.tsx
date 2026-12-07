@@ -1,25 +1,32 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getHome, getShared, getSiteSettings, getTestimonials, getTreatment, getTreatments } from "@/lib/content";
+import { getContentPage, getContentPages, getHome, getShared, getSiteSettings, getTestimonials, getTreatment, getTreatments } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, treatmentSchema } from "@/lib/schema";
 import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Blocks } from "@/components/sections/Blocks";
+import { ContentPageArticle } from "@/components/pages/ContentPageArticle";
 import { HomeBeforeAfter } from "@/components/home/HomeSections";
 
-/* Every treatment page lives at the site root (/dental-implants/), as on the old WordPress site. */
-export const dynamicParams = false;
+/*
+ * Every treatment page lives at the site root (/dental-implants/), as on the old WordPress site.
+ * New pages (Sanity type "page") live there too, at /<url>/; a treatment with the same address wins.
+ * This file is the page itself; page.static.tsx and page.vercel.tsx route to it.
+ */
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  return (await getTreatments()).map((t) => ({ slug: t.slug }));
+  const [treatments, pages] = await Promise.all([getTreatments(), getContentPages()]);
+  return [...new Set([...treatments.map((t) => t.slug), ...pages.map((p) => p.slug)])].map((slug) => ({ slug }));
 }
 
-export async function generateMetadata(props: PageProps<"/[slug]">): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug } = await props.params;
   const t = await getTreatment(slug);
-  if (!t) return {};
-  return pageMetadata(t.seo, `/${slug}/`, t.hero.images[0]);
+  if (t) return pageMetadata(t.seo, `/${slug}/`, t.hero.images[0]);
+  const page = await getContentPage(slug);
+  return page ? pageMetadata(page.seo, `/${slug}/`) : {};
 }
 
 /* Service pages that also show the home page's Before and After gallery (same photos, heading and labels), placed
@@ -44,10 +51,14 @@ const beforeAfterPages = new Set([
 const hubs = { general: "/general-dentistry/", cosmetic: "/cosmetic-dentistry/", restorative: "/reconstructive-dentistry/" } as const;
 const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry", restorative: "Reconstructive Dentistry" } as const;
 
-export default async function TreatmentPage(props: PageProps<"/[slug]">) {
+export default async function SlugPage(props: Props) {
   const { slug } = await props.params;
   const [t, shared, settings, reviews, home] = await Promise.all([getTreatment(slug), getShared(), getSiteSettings(), getTestimonials(), getHome()]);
-  if (!t) notFound();
+  if (!t) {
+    const page = await getContentPage(slug);
+    if (!page) notFound();
+    return <ContentPageArticle page={page} />;
+  }
   const ba = beforeAfterPages.has(slug) && home.beforeAfter.images.length ? home.beforeAfter : null;
   const split = ba ? t.blocks.findIndex((b) => b._type === "detailsBlock") + 1 : t.blocks.length;
   const path = `/${slug}/`;

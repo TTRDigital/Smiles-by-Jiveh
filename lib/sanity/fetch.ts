@@ -44,7 +44,7 @@ export async function sanityFetch<T>(query: string, params: Record<string, unkno
 
 // draftMode() throws outside a request (generateStaticParams at build time, where the
 // Vercel build has PREVIEW_SECRET set): there is no draft there, so read published content.
-async function isDraftMode(): Promise<boolean> {
+export async function isDraftMode(): Promise<boolean> {
   try {
     return (await draftMode()).isEnabled;
   } catch (error) {

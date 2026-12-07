@@ -8,6 +8,7 @@ import { fallbackTreatments } from "@/lib/data/treatments";
 import type {
   AboutContent,
   AppointmentContent,
+  ContentPage,
   DoctorContent,
   Faq,
   HomeContent,
@@ -118,6 +119,31 @@ export const getPosts = cache(async (): Promise<Post[]> => {
     ["post"],
   );
   return cms ?? [];
+});
+
+/* ---------- New pages (Sanity type "page", shown at /<slug>/) ---------- */
+
+// The address comes from the URL field, or from "path" (/my-page/) when TTR OS filled only that.
+const PAGE_SLUG = `coalesce(slug.current, string::split(path, "/")[1])`;
+
+export type ContentPageRef = { slug: string; noIndex?: boolean; updated?: string };
+
+/** Every published page: for prerendering and the sitemap. */
+export const getContentPages = cache(async (): Promise<ContentPageRef[]> => {
+  const cms = await sanityFetch<Partial<ContentPageRef>[]>(`*[_type == "page" && defined(title)]{ "slug": ${PAGE_SLUG}, "noIndex": seo.noIndex, "updated": _updatedAt }`, {}, ["page"]);
+  return (cms ?? []).filter((p): p is ContentPageRef => typeof p.slug === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug));
+});
+
+/** One page by its address (the draft in draft mode), or null. */
+export const getContentPage = cache(async (slug: string): Promise<ContentPage | null> => {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return null;
+  const cms = await sanityFetch<{ title?: string; body?: ContentPage["body"]; seo?: Partial<ContentPage["seo"]> }>(
+    `*[_type == "page" && defined(title) && (slug.current == $slug || (!defined(slug.current) && path == $path))][0]{ title, body, ${SEO} }`,
+    { slug, path: `/${slug}/` },
+    ["page"],
+  );
+  if (!cms?.title) return null;
+  return { slug, title: cms.title, body: cms.body ?? [], seo: { ...cms.seo, title: cms.seo?.title || `${cms.title} - Smiles By Jiveh`, description: cms.seo?.description ?? "" } };
 });
 
 /* ---------- Pages ---------- */

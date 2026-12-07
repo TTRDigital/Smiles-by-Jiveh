@@ -441,6 +441,52 @@ export const post = defineType({
   preview: { select: { title: "title", subtitle: "date", media: "image" } },
 });
 
+// Addresses a new page can never take: the site's own pages and folders. Treatment addresses are checked in the URL field below.
+const reservedSlugs = new Set(["api", "appointment", "appoinment", "blog", "blog-draft-preview", "cms", "images", "insurance-payment-options", "meet-dr-jiveh", "privacy-policy", "who-we-are"]);
+
+/*
+ * A new page at /<url>/ (for example a town or topic page), shown in the
+ * site's article layout: the title as the H1, then the text. TTR OS stages
+ * new pages as drafts of this type. Rendered by app/(site)/[slug].
+ */
+export const page = defineType({
+  name: "page",
+  title: "Page",
+  type: "document",
+  groups,
+  fields: [
+    defineField({ name: "title", type: "string", group: "content", description: "The main heading (H1) of the page.", validation: (r) => r.required() }),
+    defineField({
+      name: "slug",
+      title: "URL",
+      type: "slug",
+      group: "content",
+      options: {
+        source: "title",
+        // One address per page: no other page and no treatment may use it.
+        isUnique: async (slug, context) => {
+          const id = context.document?._id.replace(/^drafts\./, "") ?? "";
+          const client = context.getClient({ apiVersion: "2025-02-19" });
+          const taken = await client.fetch<number>(`count(*[_type in ["page", "treatment"] && slug.current == $slug && !(_id in [$id, $draftId])])`, { slug, id, draftId: `drafts.${id}` });
+          return taken === 0;
+        },
+      },
+      description: "The page address, e.g. dentist-wellington-fl for /dentist-wellington-fl/. Changing it changes the URL.",
+      validation: (r) =>
+        r.required().custom((v) => {
+          const s = v?.current;
+          if (!s) return true;
+          if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)) return "Use small letters, numbers and dashes only, e.g. dentist-wellington-fl.";
+          return reservedSlugs.has(s) ? "This address is already used by the site. Choose another." : true;
+        }),
+    }),
+    defineField({ name: "body", title: "Text", type: "pageText", group: "content" }),
+    seoField,
+    pathField,
+  ],
+  preview: { select: { title: "title", subtitle: "slug.current" } },
+});
+
 export const singletonTypes = new Set(["siteSettings", "sharedSections", "homePage", "aboutPage", "doctorPage", "insurancePage", "appointmentPage", "privacyPage"]);
 
-export const documentTypes = [siteSettings, sharedSections, homePage, aboutPage, doctorPage, insurancePage, appointmentPage, privacyPage, treatment, testimonial, faq, post];
+export const documentTypes = [siteSettings, sharedSections, homePage, aboutPage, doctorPage, insurancePage, appointmentPage, privacyPage, treatment, testimonial, faq, post, page];

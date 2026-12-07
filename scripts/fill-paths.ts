@@ -40,7 +40,7 @@ const singletons: Record<string, string> = {
 
 const targets: { id: string; path: string }[] = Object.entries(singletons).map(([id, path]) => ({ id, path }));
 const slugDocs = await client.fetch<{ _id: string; _type: string; slug: string }[]>(
-  `*[_type in ["treatment","post"] && defined(slug.current) && !(_id in path("drafts.**"))]{ _id, _type, "slug": slug.current }`,
+  `*[_type in ["treatment","post","page"] && defined(slug.current) && !(_id in path("drafts.**"))]{ _id, _type, "slug": slug.current }`,
 );
 for (const d of slugDocs) targets.push({ id: d._id, path: d._type === "post" ? `/blog/${d.slug}/` : `/${d.slug}/` });
 

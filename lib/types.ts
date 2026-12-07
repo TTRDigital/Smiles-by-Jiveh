@@ -172,6 +172,9 @@ export type AppointmentContent = {
 
 export type LegalContent = { heading: string; updated?: string; body: Rich; seo: Seo };
 
+/** A new page at /<slug>/ (Sanity type "page"): the title is the H1, then the text. */
+export type ContentPage = { slug: string; title: string; body: Rich; seo: Seo };
+
 export type Post = {
   slug: string;
   title: string;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, CircleAlert, LoaderCircle } from "lucide-react";
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys } from "@/lib/lead-options";
+import { leadDelivered, sendLead } from "@/lib/conversions";
 
 type Field = "name" | "email" | "phone" | "message";
 type Values = Record<Field, string>;
@@ -87,10 +88,10 @@ export function ContactForm({ phone, phoneHref, practice }: { phone: string; pho
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      const body = await res.json().catch(() => null);
       setStatus("success");
-      const w = window as unknown as { gtag?: (...args: unknown[]) => void; dataLayer?: unknown[] };
-      w.gtag?.("event", "generate_lead", { form: "contact" });
-      w.dataLayer?.push({ event: "generate_lead", form: "contact" });
+      // One generate_lead, only for a form the server delivered (not the spam trap's quiet "ok"; TTR-3457).
+      if (leadDelivered(body)) sendLead({ form: "contact" });
     } catch {
       setStatus("error");
     }

@@ -1,14 +1,15 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import type { Faq } from "@/lib/types";
 
 /**
  * Hairline accordion: serif questions, a plus that turns into a minus. The
  * first is open. Answers stay in the HTML for search engines; closed ones are
- * hidden and taken out of the tab order.
+ * hidden and taken out of the tab order. An item's content (rich text, for pages
+ * written in Sanity) replaces its plain answer when given.
  */
-export function FaqAccordion({ items }: { items: Faq[] }) {
+export function FaqAccordion({ items }: { items: (Faq & { content?: ReactNode })[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
   return (
@@ -44,11 +45,12 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
             >
               <div className="overflow-hidden">
                 <div className="max-w-[720px] pb-7 pr-12 text-[15px] leading-[1.8] text-body md:text-base">
-                  {item.answer.split(/\n+/).map((p) => (
-                    <p key={p} className="mb-3 last:mb-0">
-                      {p}
-                    </p>
-                  ))}
+                  {item.content ??
+                    item.answer.split(/\n+/).map((p) => (
+                      <p key={p} className="mb-3 last:mb-0">
+                        {p}
+                      </p>
+                    ))}
                 </div>
               </div>
             </div>
