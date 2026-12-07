@@ -116,6 +116,13 @@ export function closestTreatment(slug: string, treatments: Treatment[]): Treatme
 
 const isBeforeAfter = (img: Img) => /before-after/.test(img.src);
 
+/**
+ * Photos a TTR OS page or post never shows, in its hero or its cards: the teeth whitening lamp photo
+ * (a device shot, not a smile; TTR-3791). The live treatment pages still show their own photos.
+ */
+export const EXCLUDED_PHOTOS = ["/images/treatments/teeth-whitening.webp"];
+const allowed = (img: Img | undefined): img is Img => !!img && !EXCLUDED_PHOTOS.includes(img.src);
+
 /** Every photo a treatment page shows, in page order. */
 function photosOf(t: Treatment): Img[] {
   const found: Img[] = [];
@@ -128,17 +135,17 @@ function photosOf(t: Treatment): Img[] {
   };
   walk(t.hero.images);
   walk(t.blocks);
-  return found.filter((img, i) => found.findIndex((x) => x.src === img.src) === i);
+  return found.filter((img, i) => allowed(img) && found.findIndex((x) => x.src === img.src) === i);
 }
 
-/** The page's main photo: the treatment page's own photo (not a before and after), else the home services photo, else the team. */
+/** The page's main photo: the treatment page's own photo (not a before and after), else the home services photo, else the team. Never an excluded photo. */
 export function heroPhoto(match: Treatment | null, home: Pick<HomeContent, "services">, own?: Img): Img {
   if (own) return own;
   if (!match) return images.heroVideoPoster;
   const plain = photosOf(match).find((img) => !isBeforeAfter(img) && (img.width ?? 2) >= (img.height ?? 1));
   if (plain) return plain;
   const slide = home.services.slides.find((s) => s.href === `/${match.slug}/`);
-  return slide?.image ?? images.heroVideoPoster;
+  return allowed(slide?.image) ? slide.image : images.heroVideoPoster;
 }
 
 /** Before and after photos: only those the matching treatment page already shows, at most four. */
@@ -162,7 +169,7 @@ export function relatedServices(match: Treatment | null, treatments: Treatment[]
     // The home page's first three services, as their own pages.
     return home.services.slides.slice(0, 3).map((s) => {
       const t = treatments.find((x) => `/${x.slug}/` === s.href);
-      return t ? card(t) : { title: s.title, text: s.text, href: s.href, image: s.image };
+      return t ? card(t) : { title: s.title, text: s.text, href: s.href, image: allowed(s.image) ? s.image : images.heroVideoPoster };
     });
   }
   const group = treatments.filter((t) => t.category === match.category && t.slug !== match.slug);
