@@ -34,9 +34,20 @@ const focalPoints: Record<string, string> = {
   "/images/treatments/tmj-jaw-pain": "44% 6%",
 };
 
+/**
+ * The local path of a photo, also for a Sanity copy of a local photo: scripts/seed.ts uploads /images/a/b.jpg under the file name
+ * images__a__b.jpg, and lib/content.ts adds it to the photo's address as ?f=<file name>. Anything else comes back as it is.
+ */
+export function localPath(src: string): string {
+  if (!src.startsWith("https://cdn.sanity.io/")) return src;
+  let f: string | null = null;
+  try { f = new URL(src).searchParams.get("f"); } catch { return src; }
+  return f && /^images__[A-Za-z0-9_.-]+$/.test(f) ? `/${f.replace(/__/g, "/")}` : src;
+}
+
 /** object-position for a photo, by its path (any size suffix or extension), or undefined for photos without faces. */
 export function focal(src: string | undefined): string | undefined {
   if (!src) return undefined;
-  const key = src.split("?")[0].replace(/\.(webp|jpe?g|png|avif)$/i, "").replace(/-\d+$/, "");
+  const key = localPath(src).split("?")[0].replace(/\.(webp|jpe?g|png|avif)$/i, "").replace(/-\d+$/, "");
   return focalPoints[key];
 }

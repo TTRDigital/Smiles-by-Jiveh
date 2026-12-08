@@ -35,6 +35,8 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       </main>
       <Footer settings={s} />
       <ChatWidget />
+      {/* TTR OS edit bar (TTR-3855): does nothing unless the client opened their private edit link (its token is in the page's address). */}
+      <script src="https://portal.ttrdigitalmarketing.com/api/site/edit/bar" async />
       <AttributionCapture />
       <HydrationSignal />
       <Analytics />
