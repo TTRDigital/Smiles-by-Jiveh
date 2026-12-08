@@ -23,7 +23,8 @@ export const images = {
   hygieneVisit: { src: "/images/treatments/dental-cleaning.webp", alt: "Smiling patient in the dental chair with a hygienist", width: 1536, height: 1024 },
   bridgesHero: { src: "/images/treatments/dental-bridges.webp", alt: "Smiling man with before and after photos of a dental bridge closing a gap", width: 1536, height: 1024 },
   crownsHero: { src: "/images/treatments/dental-crowns.webp", alt: "Smiling man with before and after photos of a dental crown", width: 1536, height: 1024 },
-  whiteningHero: { src: "/images/treatments/teeth-whitening.webp", alt: "Patient having professional in-office teeth whitening", width: 1536, height: 1024 },
+  // Dr. Jiveh, Dec 8: no whitening-light photo anywhere (he uses KöR, not a light; the photo is deceiving). The practice's own team photo instead.
+  whiteningHero: { src: "/images/team/team-group.jpg", alt: "Dr. Farokh Jiveh and the Smiles By Jiveh team in front of the office logo", width: 2000, height: 1000 },
   cosmeticCta: { src: "/images/treatments/smiling-man.webp", alt: "Smiling man with a confident smile", width: 1660, height: 947 },
   fillingsBeforeAfter: {
     src: "/images/treatments/tooth-colored-filling-before-after.jpg",
