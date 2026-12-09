@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "check:ttr-design": "node scripts/check-ttr-design.mjs",
+    "check:live-images": "node scripts/compare-live-images.mjs",
     "seed": "node --experimental-strip-types --no-warnings scripts/seed.ts",
     "fill-paths": "node --experimental-strip-types --no-warnings scripts/fill-paths.ts",
     "test": "node --test --experimental-strip-types --no-warnings tests/*.test.ts"
