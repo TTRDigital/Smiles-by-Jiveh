@@ -36,7 +36,7 @@ export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChoo
           <div className="lg:self-stretch">
             {/* At the photo's own shape, never cropped (Kia, Dec 9); it stays in view beside the list on desktop. */}
             <div className="lg:sticky lg:top-28">
-              <FramedPhoto img={photo} alt={photo.alt || data.heading} maxHeight={620} sizes="(min-width: 1340px) 560px, (min-width: 1024px) 42vw, 100vw" />
+              <FramedPhoto img={photo} alt={photo.alt || data.heading} cap="min(620px, 70vh)" sizes="(min-width: 1340px) 560px, (min-width: 1024px) 42vw, 100vw" />
             </div>
           </div>
         ) : null}

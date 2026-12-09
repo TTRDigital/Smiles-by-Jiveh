@@ -1,0 +1,145 @@
+{
+ "_note": "Photos with people in them (team, doctor, patients, consultations) and every before and after photo, by file (folder/name as scripts/image-names.mjs and photoKey() name them). The value is the part of the photo that must always stay visible, as fractions [left, top, right, bottom]: every face with hair and chin, plus key content (a tablet, an aligner in hand). Set by eye, Dec 9 (TTR-4036). null means the whole photo is protected (group collages, composites, every before and after). Frames may crop outside the box (background, bodies) but never inside it; scripts/check-photo-crops.mjs checks this on every page. Add every new people photo here.",
+ "people": {
+  "home/hero-team": [
+   0.18,
+   0.0,
+   0.82,
+   0.52
+  ],
+  "home/cta-banner": null,
+  "home/consultation": [
+   0.2,
+   0.02,
+   0.96,
+   0.58
+  ],
+  "team/dr-farokh-jiveh": [
+   0.18,
+   0.04,
+   0.86,
+   0.56
+  ],
+  "team/dr-jiveh-treating-patient": null,
+  "team/team-collage": null,
+  "team/team-group": [
+   0.0,
+   0.04,
+   1.0,
+   0.56
+  ],
+  "team/hygienist-treating-patient": [
+   0.0,
+   0.08,
+   1.0,
+   0.66
+  ],
+  "treatments/cosmetic-dentistry": [
+   0.25,
+   0.0,
+   0.95,
+   0.8
+  ],
+  "treatments/porcelain-veneers": [
+   0.3,
+   0.0,
+   0.95,
+   0.9
+  ],
+  "treatments/all-on-x-patient": [
+   0.2,
+   0.0,
+   0.9,
+   0.9
+  ],
+  "treatments/clear-aligners": [
+   0.35,
+   0.0,
+   0.92,
+   0.88
+  ],
+  "treatments/surgical-implant-rehabilitation": [
+   0.1,
+   0.02,
+   0.9,
+   0.56
+  ],
+  "treatments/general-dentistry": [
+   0.0,
+   0.0,
+   1.0,
+   0.9
+  ],
+  "treatments/general-dentistry-consultation": [
+   0.0,
+   0.0,
+   1.0,
+   0.76
+  ],
+  "treatments/dental-cleaning": [
+   0.15,
+   0.04,
+   1.0,
+   0.64
+  ],
+  "treatments/dental-bridges": null,
+  "treatments/dental-crowns": null,
+  "treatments/smiling-man": [
+   0.2,
+   0.0,
+   0.95,
+   0.86
+  ],
+  "treatments/fotona-laser": [
+   0.0,
+   0.0,
+   1.0,
+   0.8
+  ],
+  "treatments/sleep-apnea": [
+   0.0,
+   0.08,
+   1.0,
+   0.86
+  ],
+  "treatments/tmj-jaw-pain": [
+   0.2,
+   0.0,
+   0.86,
+   0.82
+  ],
+  "treatments/sedation-dentistry": null,
+  "treatments/dentures": [
+   0.2,
+   0.0,
+   0.86,
+   0.95
+  ],
+  "treatments/smile-makeover-shade-guide": null,
+  "treatments/invisalign": [
+   0.35,
+   0.0,
+   0.96,
+   0.92
+  ],
+  "treatments/teeth-whitening": null,
+  "treatments/tooth-colored-filling-before-after": null,
+  "treatments/crown-filling-before-after": null,
+  "before-after/worn-teeth": null,
+  "before-after/all-on-x-woman": null,
+  "before-after/all-on-x-man": null,
+  "before-after/reconstruction-smile": null,
+  "before-after/full-mouth-reconstruction-man": null,
+  "before-after/smile-makeover-woman": null,
+  "before-after/front-teeth": null,
+  "before-after/portrait-woman": null,
+  "before-after/smile-1": null,
+  "before-after/smile-2": null,
+  "before-after/smile-3": null,
+  "before-after/smile-4": null,
+  "before-after/veneers-mobile-1": null,
+  "before-after/veneers-mobile-2": null,
+  "before-after/veneers-mobile-3": null,
+  "before-after/veneers-mobile-4": null
+ }
+}

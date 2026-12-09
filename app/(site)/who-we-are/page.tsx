@@ -41,7 +41,7 @@ export default async function WhoWeArePage() {
           ) : null}
         </div>
         <div data-reveal="right">
-          <FramedPhoto img={page.hero.image} alt={page.hero.image.alt || page.hero.heading} priority sizes="(min-width: 1340px) 710px, (min-width: 768px) 55vw, 100vw" />
+          <FramedPhoto cap="clamp(420px, 60vh, 680px)" img={page.hero.image} alt={page.hero.image.alt || page.hero.heading} priority sizes="(min-width: 1340px) 710px, (min-width: 768px) 55vw, 100vw" />
         </div>
       </section>
 
@@ -57,7 +57,7 @@ export default async function WhoWeArePage() {
         </div>
         {/* The team photo at its own shape: no one cut off (Kia, Dec 9). */}
         <div data-reveal="up" className="mt-12 md:mt-16">
-          <FramedPhoto img={page.philosophy.image} alt={page.philosophy.image.alt || page.philosophy.heading} sizes="(min-width: 1340px) 1296px, 100vw" />
+          <FramedPhoto cap="clamp(420px, 60vh, 680px)" img={page.philosophy.image} alt={page.philosophy.image.alt || page.philosophy.heading} sizes="(min-width: 1340px) 1296px, 100vw" />
         </div>
       </section>
 

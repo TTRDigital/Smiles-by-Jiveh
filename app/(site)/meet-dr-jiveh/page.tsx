@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { getDoctor, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, doctorSchema } from "@/lib/schema";
@@ -11,7 +12,6 @@ import { RichText } from "@/components/ui/RichText";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { richLength } from "@/lib/rich";
 import { CheckColumns } from "@/components/sections/CheckColumns";
-import { focal } from "@/lib/data/focal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getDoctor();
@@ -47,8 +47,9 @@ export default async function MeetDrJivehPage() {
 
       <section className="container-x">
         <div className="grid gap-12 border-t border-line pt-16 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16 md:pt-24 lg:gap-24">
-          <div data-reveal="left" className="photo-frame relative aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)] md:aspect-[520/650] md:self-start">
-            <Image src={page.story.image.src} alt={page.story.image.alt || page.story.heading} fill sizes="(min-width: 1340px) 560px, (min-width: 768px) 45vw, 100vw" className="object-cover" style={{ objectPosition: focal(page.story.image.src) }} />
+          {/* Its own shape, no face cut (the patient is at the bottom edge), no taller than the screen allows (TTR-4036). */}
+          <div data-reveal="left" className="md:self-start">
+            <FramedPhoto img={page.story.image} alt={page.story.image.alt || page.story.heading} cap="min(620px, 68vh)" sizes="(min-width: 1340px) 560px, (min-width: 768px) 45vw, 100vw" />
           </div>
           <div>
             <Pill>{page.story.eyebrow}</Pill>

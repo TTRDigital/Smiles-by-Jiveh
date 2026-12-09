@@ -41,7 +41,9 @@ export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
   preconnect("https://i.ytimg.com");
   return (
     <section className="hero on-dark relative isolate overflow-hidden bg-spruce text-ivory">
-      <div className="hero-media">
+      {/* data-full-bleed: the full-screen film banner is meant to fill the screen; the photo checks only ask that every
+          face stays in it (scripts/check-photo-crops.mjs). */}
+      <div className="hero-media" data-full-bleed="">
         <div className="drift absolute inset-0 origin-top">
           <Image src={hero.image.src} alt={hero.image.alt ?? ""} fill priority fetchPriority="high" sizes="(orientation: portrait) 100vw, 110vw" className="object-cover" style={{ objectPosition: focal(hero.image.src) }} />
         </div>

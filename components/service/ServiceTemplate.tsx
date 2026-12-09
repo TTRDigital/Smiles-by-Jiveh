@@ -1,8 +1,6 @@
-import Image from "next/image";
 import type { Block, DetailItem, FaqBlock, HomeContent, Img, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
 import { slugify } from "@/lib/text";
 import { richLength } from "@/lib/rich";
-import { focal } from "@/lib/data/focal";
 import { images } from "@/lib/data/images";
 import { photoKey } from "@/lib/safe-content";
 import { faqSchema } from "@/lib/schema";
@@ -236,7 +234,7 @@ function ServiceHero({
         {pairs ? (
           <BeforeAfterCompare images={pairs} label={pairsLabel} priority />
         ) : photo ? (
-          <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority maxHeight={wide ? 720 : 620} sizes={wide ? "(min-width: 1340px) 1296px, 100vw" : "(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw"} />
+          <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority cap="clamp(420px, 60vh, 680px)" sizes={wide ? "(min-width: 1340px) 1296px, 100vw" : "(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw"} />
         ) : null}
       </div>
       {trust.length ? (
@@ -277,13 +275,10 @@ function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string;
       </section>
     );
   }
-  const portrait = (photo.height ?? 0) > (photo.width ?? 0);
   return (
     <section id={id} aria-label={item.heading} className="grid scroll-mt-28 items-center gap-8 border-t border-line py-12 md:grid-cols-2 md:gap-12 md:py-16 xl:gap-16">
       <div className={`${flip ? "md:order-2" : ""}`}>
-        <figure className={`photo-frame relative mx-auto w-full overflow-hidden rounded-[var(--radius-card)] ${portrait ? "max-w-[320px] md:max-w-[420px]" : ""}`} style={{ aspectRatio: photo.width && photo.height ? `${photo.width} / ${photo.height}` : "4 / 3" }}>
-          <Image src={photo.src} alt={photo.alt || item.heading} fill sizes="(min-width: 1340px) 460px, (min-width: 768px) 40vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
-        </figure>
+        <FramedPhoto img={photo} alt={photo.alt || item.heading} cap="min(560px, 65vh)" radius="var(--radius-card)" sizes="(min-width: 1340px) 460px, (min-width: 768px) 40vw, 100vw" />
       </div>
       <div className={flip ? "md:order-1" : ""}>{text}</div>
     </section>
@@ -299,7 +294,7 @@ function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img })
           {photo ? (
             // The photo at its own shape (never cropped), centred in its half of the band.
             <div className="flex items-center justify-center p-5 md:p-8 lg:order-2">
-              <FramedPhoto img={photo} alt={photo.alt || band.heading} maxHeight={440} radius="var(--radius-card)" sizes="(min-width: 1340px) 560px, (min-width: 1024px) 45vw, 100vw" />
+              <FramedPhoto img={photo} alt={photo.alt || band.heading} cap="min(440px, 60vh)" radius="var(--radius-card)" sizes="(min-width: 1340px) 560px, (min-width: 1024px) 45vw, 100vw" />
             </div>
           ) : null}
           <div className="flex flex-col items-start justify-center px-6 py-12 md:px-12 md:py-14 lg:order-1 lg:min-h-[460px] lg:px-16 lg:py-16">

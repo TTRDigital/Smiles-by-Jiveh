@@ -568,3 +568,18 @@
     height: calc(100svh - 122px);
   }
 }
+
+/* FramedPhoto (components/ui/FramedPhoto.tsx): the photo's own shape up to a cap, 70% of the screen on phones and the
+   component's own cap from 1024px. Past the cap the frame crops outside the photo's keep box (faces); when the keep box
+   itself would be taller than the cap at full width, the frame narrows instead (Kia, Dec 9; TTR-4036). */
+.framed {
+  --cap: 70svh;
+  aspect-ratio: var(--r);
+  width: min(100%, calc(var(--cap) * var(--r) / var(--fh)));
+  max-height: var(--cap);
+}
+@media (min-width: 1024px) {
+  .framed {
+    --cap: var(--cap-lg, 70svh);
+  }
+}

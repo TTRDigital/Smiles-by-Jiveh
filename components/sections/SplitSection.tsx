@@ -23,7 +23,7 @@ export function SplitSection({ block }: { block: SplitBlock }) {
           <FramedPhoto
             img={block.image}
             alt={block.image.alt || block.heading}
-            maxHeight={560}
+            cap="min(560px, 65vh)"
             radius="var(--radius-card)"
             sizes={portrait ? "(min-width: 1340px) 540px, (min-width: 1024px) 42vw, 100vw" : "(min-width: 1340px) 760px, (min-width: 1024px) 58vw, 100vw"}
           />

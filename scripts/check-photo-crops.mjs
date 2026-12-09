@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /*
- * TTR-4016 (Kia, Dec 9): a photo of people must never crop a face. This renders every page of the live sitemap on
- * staging at 375, 390 and 1440 wide, scrolls to the bottom so lazy photos load, and for every visible photo listed in
- * scripts/people-photos.json works out how much of the photo is cut off on each side: by object-fit/object-position
- * in its frame, and by any parent that clips it (overflow hidden/clip, rounded frames). It fails when a people photo
- * loses more than 10% on any side.
- * Not checked: the before and after slider (data-image-group), which shows the before half and the after half of
- * one pair file by design, and its thumbnails; the Google reviews widget. No face detection: the people list says
- * which photos have people, and the crop is measured on the whole photo.
+ * TTR-4016 / TTR-4036 (Kia, Dec 9): a photo must never cut a face, and must never be so large it fills the screen.
+ * Renders every page of the live sitemap on staging at 375x812, 390x844, 1440x900 and 1920x1080, scrolls to the bottom
+ * so lazy photos load, and for every visible photo works out which part of it shows (object-fit, object-position and
+ * every clipping parent). Two rules:
+ *  1. People photos (lib/data/people-photos.json): the photo's keep box (every face with hair and chin, set by eye;
+ *     the whole photo when it has none) must be fully visible. Cropping background outside the box is fine.
+ *  2. No photo taller than 70% of the screen (--tall=0.7). The full-screen home banner (data-full-bleed) is meant to
+ *     fill the screen and only has to keep its faces.
+ * The before and after slider shows halves of one pair file by design: its height counts, its crop doesn't.
+ * Not checked: the Google reviews widget, the header, footer and nav.
  *
- * Usage: node scripts/check-photo-crops.mjs [--staging=https://...] [--only=/a/,/b/] [--widths=375,390,1440] [--preview]
+ * Usage: node scripts/check-photo-crops.mjs [--staging=https://...] [--only=/a/,/b/] [--widths=375,390,1440,1920] [--preview]
  *        (--preview: in preview/draft mode; needs PREVIEW_LINK or PREVIEW_SECRET, see scripts/preview-mode.mjs)
  *        npm run check:photo-crops
  */
@@ -27,9 +29,11 @@ const args = Object.fromEntries(
 );
 const LIVE = String(args.live || process.env.LIVE_URL || "https://smilesbyjiveh.com").replace(/\/$/, "");
 const STAGING = String(args.staging || process.env.STAGING_URL || "https://smiles-by-jiveh-git-claude-redesign-staging-ttr15.vercel.app").replace(/\/$/, "");
-const WIDTHS = String(args.widths || "375,390,1440").split(",").map(Number);
-const LIMIT = Number(args.limit || 0.1);
-const PEOPLE = new Set(JSON.parse(readFileSync(new URL("./people-photos.json", import.meta.url), "utf8")).people);
+const WIDTHS = String(args.widths || "375,390,1440,1920").split(",").map(Number);
+// Keep boxes: the part of each people photo that must stay visible (faces), or null for the whole photo.
+const KEEP = JSON.parse(readFileSync(new URL("../lib/data/people-photos.json", import.meta.url), "utf8")).people;
+const VIEWPORT_H = { 375: 812, 390: 844, 1440: 900, 1920: 1080 };
+const TALL = Number(args.tall || 0.7);
 
 function loadPlaywright() {
   const req = createRequire(import.meta.url);
@@ -51,7 +55,10 @@ function measure() {
   const pos = (v, free) => (v.endsWith("%") ? (parseFloat(v) / 100) * free : parseFloat(v) || 0);
   const out = [];
   for (const img of document.querySelectorAll("img")) {
-    if (img.closest("[data-image-group], [data-live-images-ignore], [class*='elfsight'], [class*='eapps-'], header, footer, nav")) continue;
+    if (img.closest("[data-live-images-ignore], [class*='elfsight'], [class*='eapps-'], header, footer, nav")) continue;
+    // The before and after slider shows halves of one pair file by design: its height counts, its crop doesn't.
+    const inSlider = !!img.closest("[data-image-group]");
+    const fullBleed = !!img.closest("[data-full-bleed]");
     const r = img.getBoundingClientRect();
     if (!r.width || !r.height || !img.naturalWidth) continue;
     const cs = getComputedStyle(img);
@@ -90,7 +97,9 @@ function measure() {
       top: Math.max(0, vt - dt) / dh,
       bottom: Math.max(0, dt + dh - vb) / dh,
     };
-    out.push({ src: img.currentSrc || img.src, cut, top: Math.round(r.top + scrollY), label: img.closest("section")?.getAttribute("aria-label") || "" });
+    // What part of the photo shows, as fractions of the photo: [left, top, right, bottom].
+    const seen = [Math.max(0, (vl - dl) / dw), Math.max(0, (vt - dt) / dh), Math.min(1, (vr - dl) / dw), Math.min(1, (vb - dt) / dh)];
+    out.push({ src: img.currentSrc || img.src, cut, seen, shownHeight: Math.max(0, vb - vt), inSlider, fullBleed, top: Math.round(r.top + scrollY), label: img.closest("section")?.getAttribute("aria-label") || "" });
   }
   return out;
 }
@@ -102,7 +111,7 @@ async function main() {
   const list = await paths();
   const flags = [];
   for (const w of WIDTHS) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: w < 800 ? 812 : 900 } });
+    const ctx = await browser.newContext({ viewport: { width: w, height: VIEWPORT_H[w] ?? (w < 800 ? 812 : 900) } });
     if (args.preview) await enablePreview(ctx, STAGING);
     let next = 0;
     await Promise.all(
@@ -116,12 +125,22 @@ async function main() {
             await page.waitForTimeout(50);
             if (done) break;
           }
+          await page.waitForTimeout(300);
           await page.evaluate(() => Promise.race([Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))), new Promise((r) => setTimeout(r, 4000))]));
           for (const m of await page.evaluate(measure)) {
             const name = normalise(m.src);
-            if (!PEOPLE.has(name)) continue;
-            const worst = Object.entries(m.cut).sort((a, b) => b[1] - a[1])[0];
-            if (worst[1] > LIMIT) flags.push({ path, width: w, name, side: worst[0], cut: Math.round(worst[1] * 100), section: m.label, top: m.top });
+            const where = `(section "${m.section ?? m.label}", y=${m.top})`;
+            // Rule 1: no face cut. A people photo's keep box (or the whole photo when it has none) must be fully visible.
+            if (name in KEEP && !m.inSlider) {
+              const k = KEEP[name] ?? [0, 0, 1, 1];
+              // 2% of the photo: frames round to whole pixels and the white border overlaps by a pixel or two.
+              const tol = 0.02;
+              const miss = [k[0] < m.seen[0] - tol && "left", k[1] < m.seen[1] - tol && "top", k[2] > m.seen[2] + tol && "right", k[3] > m.seen[3] + tol && "bottom"].filter(Boolean);
+              if (miss.length) flags.push({ path, width: w, name, rule: `keep box cut at the ${miss.join(", ")} (shows ${m.seen.map((v) => v.toFixed(2)).join(",")}, keep ${k.join(",")})`, where });
+            }
+            // Rule 2: no photo taller than 70% of the screen (the full-screen home banner excepted).
+            const limit = TALL * (VIEWPORT_H[w] ?? 900);
+            if (!m.fullBleed && m.shownHeight > limit) flags.push({ path, width: w, name, rule: `${Math.round(m.shownHeight)}px tall, over ${Math.round(limit)}px (${TALL * 100}% of the screen)`, where });
           }
         }
         await page.close();
@@ -131,9 +150,9 @@ async function main() {
   }
   await browser.close();
   flags.sort((a, b) => a.path.localeCompare(b.path) || a.width - b.width);
-  for (const f of flags) console.log(`CROP  ${f.path} @${f.width}  ${f.name}  ${f.cut}% off the ${f.side}  (section "${f.section}", y=${f.top})`);
+  for (const f of flags) console.log(`PHOTO  ${f.path} @${f.width}  ${f.name}  ${f.rule}  ${f.where}`);
   const pages = new Set(flags.map((f) => f.path));
-  console.log(`\n${list.length - pages.size}/${list.length} pages show every people photo with no more than ${LIMIT * 100}% cut off any side at ${WIDTHS.join(", ")}.`);
+  console.log(`\n${list.length - pages.size}/${list.length} pages: no face cut and no photo taller than ${TALL * 100}% of the screen, at ${WIDTHS.join(", ")}.`);
   if (flags.length) process.exitCode = 1;
 }
 
