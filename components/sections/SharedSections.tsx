@@ -1,9 +1,8 @@
-import Image from "next/image";
 import type { Img, SharedSections, SiteSettings, Testimonial } from "@/lib/types";
-import { focal } from "@/lib/data/focal";
 import { CtaPair } from "@/components/ui/Button";
 import { Display } from "@/components/ui/Display";
 import { Pill } from "@/components/ui/Pill";
+import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { ReviewsWidget } from "@/components/sections/Reviews";
 import { StackCards } from "@/components/ui/StackCards";
 
@@ -35,8 +34,9 @@ export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChoo
       <div className={`grid gap-12 border-t border-line py-16 md:py-24 ${photo ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20" : ""}`}>
         {photo ? (
           <div className="lg:self-stretch">
-            <div className="photo-frame relative aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)] sm:aspect-[4/3] lg:sticky lg:top-28 lg:aspect-[4/5]">
-              <Image src={photo.src} alt={photo.alt || data.heading} fill sizes="(min-width: 1340px) 560px, (min-width: 1024px) 42vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
+            {/* At the photo's own shape, never cropped (Kia, Dec 9); it stays in view beside the list on desktop. */}
+            <div className="lg:sticky lg:top-28">
+              <FramedPhoto img={photo} alt={photo.alt || data.heading} maxHeight={620} sizes="(min-width: 1340px) 560px, (min-width: 1024px) 42vw, 100vw" />
             </div>
           </div>
         ) : null}

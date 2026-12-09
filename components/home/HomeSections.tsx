@@ -170,14 +170,14 @@ export function HomeServices({ services }: { services: HomeContent["services"] }
           <Slider label="Our services" slide="basis-full sm:basis-[calc(50%-10px)] md:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]" gap="gap-5 md:gap-6" autoplay={5500} arrows="below">
             {services.slides.map((s) => (
               <Link key={s.title} href={s.href} className="group block h-full">
-                <span className="photo-frame relative block aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-mist">
+                {/* 3:2 like most of these photos, the whole photo shown (contain), so no one is cut off (Kia, Dec 9). */}
+                <span className="photo-frame relative block aspect-[3/2] overflow-hidden rounded-[var(--radius-card)] bg-mist">
                   <Image
                     src={s.image.src}
                     alt={s.image.alt || s.title}
                     fill
                     sizes="(min-width: 1340px) 560px, (min-width: 1024px) 44vw, (min-width: 640px) 66vw, 130vw"
-                    style={{ objectPosition: focal(s.image.src) }}
-                    className="object-cover object-[50%_30%] transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                    className="object-contain transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                   />
                 </span>
                 <span className="mt-6 flex items-start justify-between gap-3 px-1">

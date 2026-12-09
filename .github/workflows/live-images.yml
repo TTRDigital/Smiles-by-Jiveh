@@ -44,6 +44,12 @@ jobs:
           STAGING_URL: ${{ github.event.deployment_status.target_url || github.event.deployment_status.environment_url || inputs.staging_url }}
         run: node scripts/compare-live-images.mjs --md=live-images.md
 
+      - name: No people photo cropped (375, 390, 1440)
+        if: always()
+        env:
+          STAGING_URL: ${{ github.event.deployment_status.target_url || github.event.deployment_status.environment_url || inputs.staging_url }}
+        run: node scripts/check-photo-crops.mjs
+
       - name: Report
         if: always()
         run: test -f live-images.md && cat live-images.md >> "$GITHUB_STEP_SUMMARY" || true

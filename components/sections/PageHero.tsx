@@ -8,6 +8,7 @@ import { RichText } from "@/components/ui/RichText";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { Slider } from "@/components/ui/Slider";
 import { focal } from "@/lib/data/focal";
+import { FramedPhoto } from "@/components/ui/FramedPhoto";
 
 /**
  * Inner page header: eyebrow, large serif heading and intro beside a big
@@ -41,13 +42,8 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
         ))}
       </Slider>
     ) : imgs[0] ? (
-      // 4:3 on phones and tablets, or the photo's own shape when it is squarer than that (no face cropped), square beside the text.
-      <div
-        className={`photo-frame relative aspect-[var(--ar)] w-full overflow-hidden rounded-[var(--radius-panel)] lg:aspect-square ${cls}`}
-        style={{ "--ar": imgs[0].width && imgs[0].height ? Math.max(0.8, Math.min(4 / 3, imgs[0].width / imgs[0].height)) : 4 / 3 } as React.CSSProperties}
-      >
-        <Image src={imgs[0].src} alt={imgs[0].alt || hero.heading} fill priority fetchPriority="high" sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className="object-cover" style={{ objectPosition: focal(imgs[0].src) }} />
-      </div>
+      // The photo at its own shape, never cropped (Kia, Dec 9: no face is ever cut off).
+      <FramedPhoto img={imgs[0]} alt={imgs[0].alt || hero.heading} priority maxHeight={640} className={cls} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" />
     ) : null;
 
   return (

@@ -31,6 +31,7 @@
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
+import { normalise } from "./image-names.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -54,29 +55,6 @@ function loadPlaywright() {
     const globalRoot = execSync("npm root -g").toString().trim();
     return createRequire(globalRoot + "/")("playwright");
   }
-}
-
-export function normalise(raw) {
-  if (!raw) return null;
-  const s = raw.trim().replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
-  if (!s || s === "none" || s.startsWith("data:")) return null;
-  let u;
-  try {
-    u = new URL(s, "https://x.invalid");
-  } catch {
-    return s;
-  }
-  if (u.pathname.startsWith("/_next/image") && u.searchParams.get("url")) return normalise(u.searchParams.get("url"));
-  if (u.hostname === "cdn.sanity.io") {
-    const m = u.pathname.match(/\/images\/[^/]+\/[^/]+\/([a-f0-9]+)-\d+x\d+\.\w+/);
-    return m ? `sanity:${m[1]}` : u.pathname;
-  }
-  let p = decodeURIComponent(u.pathname);
-  p = p.replace(/^\/_img\//, "/").replace(/^\/images\//, "/").replace(/^\/wp-content\/uploads\/(\d+\/\d+\/)?/, "/");
-  p = p.replace(/\.(webp|jpe?g|png|gif|avif|svg|mp4|webm)$/i, "");
-  p = p.replace(/-\d{2,4}$/, ""); // our pipeline's width suffix (x-640.webp)
-  p = p.replace(/-\d+x\d+$/, ""); // WordPress-style size suffix
-  return p.replace(/^\//, "");
 }
 
 async function sitemapPaths(base) {

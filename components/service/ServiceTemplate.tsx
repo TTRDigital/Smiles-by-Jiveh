@@ -16,6 +16,7 @@ import { CardsSection } from "@/components/sections/CardsSection";
 import { SplitSection } from "@/components/sections/SplitSection";
 import { ProcessTimeline, ReviewsCard, WhyChooseUs, whyStats } from "@/components/sections/SharedSections";
 import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
+import { FramedPhoto } from "@/components/ui/FramedPhoto";
 
 /*
  * The service page template (TTR-4016 part 4). Same words and the live page's own photos; only layout and design are
@@ -206,7 +207,9 @@ function ServiceHero({
   settings: SiteSettings;
   shared: SharedSections;
 }) {
-  const ratio = photo?.width && photo?.height ? Math.max(0.8, Math.min(1.25, photo.width / photo.height)) : 1;
+  // A wide photo (a group, a banner) runs the full width under the headline at its own shape; others sit beside it.
+  const ratio = photo?.width && photo?.height ? photo.width / photo.height : 1;
+  const wide = !pairs && ratio > 1.45;
   const stats = whyStats(shared.whyChooseUs);
   // No review count: a typed-in number goes stale against Google (Ben, Dec 9).
   const trust = [
@@ -215,11 +218,13 @@ function ServiceHero({
   ];
   return (
     <section aria-label={t.hero.heading} className="container-x pb-12 pt-6 md:pb-16 md:pt-12">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 xl:gap-20">
-        <div>
+      <div className={`grid grid-cols-[minmax(0,1fr)] gap-10 ${wide ? "lg:gap-12" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 xl:gap-20"}`}>
+        <div className={wide ? "lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16" : ""}>
+          <div>
           <Pill>{t.hero.eyebrow}</Pill>
           <Display as="h1" text={t.hero.heading} className="mt-6 text-[38px] leading-[1.06] md:text-[58px] lg:text-[54px] xl:text-[64px] xl:leading-[1.03]" statementClassName="md:text-[48px]!" />
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+          </div>
+          <div className={`mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 ${wide ? "lg:mt-0" : ""}`}>
             {t.hero.cta ? (
               <Button href={t.hero.cta.href} className="w-full sm:w-auto">
                 {t.hero.cta.label}
@@ -233,9 +238,7 @@ function ServiceHero({
         {pairs ? (
           <BeforeAfterCompare images={pairs} label={pairsLabel} priority />
         ) : photo ? (
-          <div className="photo-frame relative w-full overflow-hidden rounded-[var(--radius-panel)]" style={{ aspectRatio: String(ratio) }}>
-            <Image src={photo.src} alt={photo.alt || t.hero.heading} fill priority fetchPriority="high" sizes="(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
-          </div>
+          <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority maxHeight={wide ? 720 : 620} sizes={wide ? "(min-width: 1340px) 1296px, 100vw" : "(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw"} />
         ) : null}
       </div>
       {trust.length ? (
@@ -296,8 +299,9 @@ function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img })
       <div className="container-x">
         <div className="on-dark teal-base grid overflow-hidden rounded-[var(--radius-panel)] text-ivory lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
           {photo ? (
-            <div className="relative aspect-[16/10] overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[460px]">
-              <Image src={photo.src} alt={photo.alt || band.heading} fill sizes="(min-width: 1340px) 560px, (min-width: 1024px) 45vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
+            // The photo at its own shape (never cropped), centred in its half of the band.
+            <div className="flex items-center justify-center p-5 md:p-8 lg:order-2">
+              <FramedPhoto img={photo} alt={photo.alt || band.heading} maxHeight={440} radius="var(--radius-card)" sizes="(min-width: 1340px) 560px, (min-width: 1024px) 45vw, 100vw" />
             </div>
           ) : null}
           <div className="flex flex-col items-start justify-center px-6 py-12 md:px-12 md:py-14 lg:order-1 lg:min-h-[460px] lg:px-16 lg:py-16">

@@ -485,6 +485,29 @@
 .hero-copy :is(h1, p) {
   text-shadow: 0 1px 18px rgb(20 34 38 / 0.45);
 }
+/* Phones and upright tablets: a full-screen banner can't hold the wide team photo without cutting people off at the
+   sides (Kia, Dec 9: never crop a face). There the photo (and the film over it) sits at its own 16:9 shape at the top,
+   and the headline and buttons follow on the deep teal. Landscape screens keep the full-bleed banner below. */
+@media (max-width: 899px), (orientation: portrait) {
+  .hero {
+    display: block;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .hero-media {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .hero-scrim {
+    display: none;
+  }
+  .hero-copy {
+    padding-block: 2.25rem 2.75rem;
+  }
+}
 /* One text node: the first line ("Elevated Dentistry.") upright and ivory, the rest italic beige. The width keeps
    the break right after the first sentence. */
 .hero-title.line-in {

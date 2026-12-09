@@ -1,12 +1,11 @@
-import Image from "next/image";
 import type { SplitBlock } from "@/lib/types";
 import { richLength } from "@/lib/rich";
 import { CtaPair } from "@/components/ui/Button";
 import { Display } from "@/components/ui/Display";
 import { Icon } from "@/components/ui/Icon";
+import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { RichText } from "@/components/ui/RichText";
-import { focal } from "@/lib/data/focal";
 
 /**
  * Photo panel beside a soft teal text panel ("Healthy smiles begin with
@@ -18,23 +17,15 @@ export function SplitSection({ block }: { block: SplitBlock }) {
   const portrait = (block.image.height ?? 0) > (block.image.width ?? 0);
   return (
     <section aria-label={block.heading} className="container-x py-10 md:py-16">
-      <div
-        className={`grid overflow-hidden rounded-[var(--radius-panel)] bg-mist lg:min-h-[560px] ${
-          portrait ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
-        }`}
-      >
-        {/* Portrait photos (often two stacked portraits) keep their own shape at every width, so no face is cropped. */}
-        <div
-          className={`relative ${portrait ? "mx-auto w-full max-w-[460px] lg:max-w-none lg:self-start" : "aspect-[4/3] lg:aspect-auto"}`}
-          style={portrait ? { aspectRatio: `${block.image.width} / ${block.image.height}` } : undefined}
-        >
-          <Image
-            src={block.image.src}
+      <div className={`grid items-center overflow-hidden rounded-[var(--radius-panel)] bg-mist ${portrait ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"}`}>
+        {/* The photo at its own shape, never cropped (Kia, Dec 9: no face is ever cut off). */}
+        <div className="p-4 md:p-6">
+          <FramedPhoto
+            img={block.image}
             alt={block.image.alt || block.heading}
-            fill
+            maxHeight={560}
+            radius="var(--radius-card)"
             sizes={portrait ? "(min-width: 1340px) 540px, (min-width: 1024px) 42vw, 100vw" : "(min-width: 1340px) 760px, (min-width: 1024px) 58vw, 100vw"}
-            className="object-cover"
-            style={{ objectPosition: focal(block.image.src) }}
           />
         </div>
         <div className="flex flex-col justify-center px-6 py-10 md:px-12 md:py-14">
