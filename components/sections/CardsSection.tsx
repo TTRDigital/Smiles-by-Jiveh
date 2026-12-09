@@ -5,9 +5,9 @@ import { Icon } from "@/components/ui/Icon";
 import { RichText } from "@/components/ui/RichText";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { CardSection } from "@/components/sections/Card";
-import { IconCards } from "@/components/sections/IconCards";
+import { ToneTiles } from "@/components/sections/ToneTiles";
 
-/** Centered heading and text, then icon cards in a grid, or a short benefit list. */
+/** Centered heading and text, then the cards as staggered tone tiles, or a short benefit list. */
 export function CardsSection({ block }: { block: CardsBlock }) {
   return (
     <CardSection label={block.heading}>
@@ -30,7 +30,7 @@ export function CardsSection({ block }: { block: CardsBlock }) {
           </ul>
         ) : (
           <div className="mt-12 md:mt-14">
-            <IconCards cards={block.cards} columns={block.columns ?? 3} label={block.heading} />
+            <ToneTiles cards={block.cards} columns={block.columns ?? 3} label={block.heading} />
           </div>
         )
       ) : null}

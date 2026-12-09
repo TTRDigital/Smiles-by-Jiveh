@@ -1,24 +1,104 @@
-import type { SharedSections, SiteSettings, Testimonial } from "@/lib/types";
+import Image from "next/image";
+import type { Img, SharedSections, SiteSettings, Testimonial } from "@/lib/types";
+import { focal } from "@/lib/data/focal";
 import { CtaPair } from "@/components/ui/Button";
 import { Display } from "@/components/ui/Display";
 import { Pill } from "@/components/ui/Pill";
-import { CardSection } from "@/components/sections/Card";
-import { IconCards } from "@/components/sections/IconCards";
 import { ReviewsWidget } from "@/components/sections/Reviews";
 import { StackCards } from "@/components/ui/StackCards";
 
-export function WhyChooseUs({ data }: { data: SharedSections["whyChooseUs"] }) {
+/**
+ * The figures in the strip, only when the Why Choose copy itself says them ("since 1997", "over 28 years",
+ * "more than 10,000 patients"). Nothing is shown that the text does not state.
+ */
+export function whyStats(data: SharedSections["whyChooseUs"]) {
+  const all = [data.text ?? "", ...data.cards.map((c) => `${c.title} ${c.text ?? ""}`)].join(" ");
+  const stats: { value: string; label: string }[] = [];
+  const since = all.match(/since (\d{4})/i);
+  if (since) stats.push({ value: since[1], label: "Serving patients since" });
+  const years = all.match(/(?:over|more than) (\d+) years/i);
+  if (years) stats.push({ value: `${years[1]}+`, label: "Years of experience" });
+  const patients = all.match(/(?:over|more than) ([\d,]+) patients/i);
+  if (patients) stats.push({ value: `${patients[1]}+`, label: "Patients cared for" });
+  return stats;
+}
+
+/**
+ * Why Choose Smiles By Jiveh: one large real photo of the page's own on one side (it stays in view on desktop), and on
+ * the other the reasons as a numbered list (01 to 06) between thin rules, under a small strip of the figures the copy
+ * already states. Without a photo the list sits under the heading on its own.
+ */
+export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChooseUs"]; photo?: Img; id?: string }) {
+  const stats = whyStats(data);
   return (
-    <CardSection label={data.heading}>
-      <div className="mx-auto max-w-[760px] text-center">
-        <Pill centered>{data.eyebrow}</Pill>
-        <Display text={data.heading} className="mt-6 text-[30px] leading-[1.15] md:text-[46px]" statementClassName="md:text-[42px]!" />
-        {data.text ? <p className="mx-auto mt-6 max-w-[640px] text-left text-[15px] leading-[1.8] md:text-center md:text-base">{data.text}</p> : null}
+    <section id={id} aria-label={data.heading} className="container-x scroll-mt-28">
+      <div className={`grid gap-12 border-t border-line py-16 md:py-24 ${photo ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20" : ""}`}>
+        {photo ? (
+          <div className="lg:self-stretch">
+            <div className="photo-frame relative aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)] sm:aspect-[4/3] lg:sticky lg:top-28 lg:aspect-[4/5]">
+              <Image src={photo.src} alt={photo.alt || data.heading} fill sizes="(min-width: 1340px) 560px, (min-width: 1024px) 42vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
+            </div>
+          </div>
+        ) : null}
+        <div>
+          <Pill>{data.eyebrow}</Pill>
+          <Display text={data.heading} className="mt-6 text-[32px] leading-[1.12] md:text-[48px]" statementClassName="md:text-[42px]!" />
+          {data.text ? <p className="mt-6 max-w-[620px] text-[15px] leading-[1.8] md:text-base">{data.text}</p> : null}
+          {stats.length ? (
+            <dl className="mt-10 grid grid-cols-3 border-y border-line">
+              {stats.map((s, i) => (
+                <div key={s.label} className={`flex flex-col py-5 ${i ? "border-l border-line pl-4 md:pl-6" : "pr-4"}`}>
+                  <dt className="order-2 mt-1 text-[10.5px] font-bold uppercase leading-snug tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
+                  <dd className="order-1 font-display text-[30px] font-light leading-none text-teal md:text-[44px]">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          <ol className={`${stats.length ? "mt-4" : "mt-10 border-t border-line"}`}>
+            {data.cards.map((c, i) => (
+              <li key={c.title} className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-4 border-b border-line py-7 md:grid-cols-[64px_minmax(0,1fr)] md:py-8">
+                <span aria-hidden="true" className="font-display text-[22px] italic leading-none text-teal before:content-[attr(data-n)] md:text-[28px]" data-n={String(i + 1).padStart(2, "0")} />
+                <div>
+                  <h3 className="text-[22px] leading-[1.22] md:text-[27px]">{c.title}</h3>
+                  {c.text ? <p className="mt-3 text-[14.5px] leading-[1.75] text-body md:text-[15.5px]">{c.text}</p> : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
-      <div className="mt-12 md:mt-14">
-        <IconCards cards={data.cards} columns={3} label={data.heading} />
+    </section>
+  );
+}
+
+/**
+ * Our Process as a timeline: on desktop the three steps run left to right along one hairline, each with its number on
+ * the line; on phones they run down a line on the left. No scroll-stacked cards, so no empty teal between them.
+ */
+export function ProcessTimeline({ data, showCtas = true, id }: { data: SharedSections["process"]; showCtas?: boolean; id?: string }) {
+  return (
+    <section id={id} aria-label={data.heading} className="scroll-mt-28 bg-mist py-20 md:py-28">
+      <div className="container-x">
+        <div className="max-w-[820px]">
+          <Pill>{data.eyebrow}</Pill>
+          <Display text={data.heading} className="mt-6 text-[32px] leading-[1.12] md:text-[48px]" statementClassName="md:text-[42px]!" />
+          {data.text ? <p className="mt-6 max-w-[640px] text-[15px] leading-[1.8] md:text-base">{data.text}</p> : null}
+        </div>
+        <ol className="relative mt-12 grid gap-10 border-l border-teal/30 pl-8 md:mt-16 lg:grid-cols-3 lg:gap-12 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-12">
+          {data.steps.map((s, i) => (
+            <li key={s.title} className="relative">
+              <span aria-hidden="true" className="absolute -left-[41px] top-0 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-teal bg-mist lg:-top-[57px] lg:left-0">
+                <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+              </span>
+              <span aria-hidden="true" className="block font-display text-[44px] font-light leading-none text-teal before:content-[attr(data-n)] md:text-[56px]" data-n={String(i + 1).padStart(2, "0")} />
+              <h3 className="mt-5 text-[23px] leading-[1.22] md:text-[27px]">{s.title}</h3>
+              <p className="mt-3 text-[14.5px] leading-[1.75] text-body md:text-[15.5px]">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        {showCtas && data.ctas.length ? <CtaPair ctas={data.ctas} className="mt-12 md:mt-16" /> : null}
       </div>
-    </CardSection>
+    </section>
   );
 }
 
@@ -59,9 +139,10 @@ export function Process({ data, showCtas = true }: { data: SharedSections["proce
   );
 }
 
-export function ReviewsCard({ data, settings, reviews }: { data: SharedSections["testimonials"]; settings: SiteSettings; reviews: Testimonial[] }) {
+export function ReviewsCard({ data, settings, reviews, id }: { data: SharedSections["testimonials"]; settings: SiteSettings; reviews: Testimonial[]; id?: string }) {
   return (
-    <section aria-label={data.heading} className="container-x py-16 md:py-24">
+    // data-live-images-ignore: the widget's reviewer photos are Google's, not the page's (scripts/compare-live-images.mjs).
+    <section id={id} aria-label={data.heading} data-live-images-ignore="" className="container-x scroll-mt-28 py-16 md:py-24">
       <div>
         <div className="mx-auto max-w-[760px] text-center">
           <Pill centered>{data.eyebrow}</Pill>
