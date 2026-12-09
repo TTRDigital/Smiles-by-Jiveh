@@ -9,8 +9,8 @@ import type { Faq } from "@/lib/types";
  * hidden and taken out of the tab order. An item's content (rich text, for pages
  * written in Sanity) replaces its plain answer when given.
  */
-export function FaqAccordion({ items }: { items: (Faq & { content?: ReactNode })[] }) {
-  const [open, setOpen] = useState<number | null>(0);
+export function FaqAccordion({ items, firstOpen = true }: { items: (Faq & { content?: ReactNode })[]; firstOpen?: boolean }) {
+  const [open, setOpen] = useState<number | null>(firstOpen ? 0 : null);
   const base = useId();
   return (
     <ul className="border-t border-line">

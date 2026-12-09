@@ -1,0 +1,273 @@
+import Image from "next/image";
+import { Star } from "lucide-react";
+import type { DetailItem, FaqBlock, HomeContent, Img, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
+import { slugify } from "@/lib/text";
+import { richLength } from "@/lib/rich";
+import { focal } from "@/lib/data/focal";
+import { faqSchema } from "@/lib/schema";
+import { Button } from "@/components/ui/Button";
+import { Display } from "@/components/ui/Display";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { Pill } from "@/components/ui/Pill";
+import { ReadMore } from "@/components/ui/ReadMore";
+import { RichText } from "@/components/ui/RichText";
+import { CardsSection } from "@/components/sections/CardsSection";
+import { SplitSection } from "@/components/sections/SplitSection";
+import { ProcessTimeline, ReviewsCard, WhyChooseUs, whyStats } from "@/components/sections/SharedSections";
+import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
+
+/*
+ * The service page template (TTR-4016 part 4). Same words and the live page's own photos; only layout and design are
+ * new. Top to bottom: split hero with the page photo large and a trust strip -> the intro (lead paragraph large, the
+ * rest behind Read more) and the detail topics as alternating photo and text rows, with a sticky "on this page" list
+ * beside them on desktop -> Dr. Jiveh's before and after photos with a compare slider -> Why Choose (numbered, with a
+ * photo) -> the process as a timeline -> Google reviews (loaded only when scrolled near) -> the questions in two
+ * columns -> a closing call band with the page photo.
+ * Photos: the page's own (hero and topic photos); topics without one borrow, in turn, the page's other photos and
+ * then the before and after photos the page already shows. scripts/compare-live-images.mjs checks the result.
+ */
+
+type Props = {
+  t: Treatment;
+  shared: SharedSections;
+  settings: SiteSettings;
+  reviews: Testimonial[];
+  beforeAfter: HomeContent["beforeAfter"] | null;
+  ctaBand: HomeContent["ctaBand"];
+};
+
+export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, ctaBand }: Props) {
+  const photo = t.hero.images[0];
+  const details = t.blocks.flatMap((b) => (b._type === "detailsBlock" ? b.items : []));
+  const faq = t.blocks.find((b): b is FaqBlock => b._type === "faqBlock" && b.items.length > 0);
+  const rest = t.blocks.filter((b) => b._type !== "detailsBlock" && b._type !== "faqBlock" && !(b._type === "sharedBlock" && b.kind === "testimonials"));
+  const hasWhy = rest.some((b) => b._type === "sharedBlock" && b.kind === "whyChooseUs");
+  const hasProcess = rest.some((b) => b._type === "sharedBlock" && b.kind === "process");
+  const baImages = beforeAfter?.images ?? [];
+
+  // Photos for topics that have none of their own: the page's other photos, then its before and after photos.
+  const pool: Img[] = [...t.hero.images.slice(1), ...baImages].filter((im) => !details.some((d) => d.image?.src === im.src));
+  let next = 0;
+  const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? pool[next++] }));
+  const isPair = (im?: Img) => !!im && baImages.some((b) => b.src === im.src);
+
+  const nav = [
+    { id: "overview", label: t.hero.eyebrow || t.title },
+    ...rows.map((r) => ({ id: r.id, label: r.heading })),
+    ...(baImages.length && beforeAfter ? [{ id: "before-after", label: beforeAfter.heading }] : []),
+    ...(hasWhy ? [{ id: "why-choose", label: shared.whyChooseUs.heading }] : []),
+    ...(hasProcess ? [{ id: "process", label: shared.process.heading }] : []),
+    { id: "reviews", label: shared.testimonials.eyebrow || shared.testimonials.heading },
+    ...(faq ? [{ id: "faq", label: faq.heading }] : []),
+  ];
+
+  const [lead, ...more] = t.hero.text;
+
+  return (
+    <>
+      <ServiceHero t={t} photo={photo} settings={settings} shared={shared} />
+
+      <div className="container-x">
+        <div className="grid gap-10 border-t border-line pt-14 md:pt-20 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+          <nav aria-label="On this page" className="hidden lg:block">
+            <div className="sticky top-28">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">On this page</p>
+              <ol className="mt-5 border-l border-line text-[13.5px] leading-[1.45]">
+                {nav.map((n) => (
+                  <li key={n.id}>
+                    <a href={`#${n.id}`} className="-ml-px block border-l border-transparent py-2 pl-4 text-body transition-colors hover:border-teal hover:text-teal-deep">
+                      {n.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </nav>
+
+          <div className="min-w-0">
+            <section id="overview" aria-label={t.hero.eyebrow || t.title} className="scroll-mt-28">
+              {lead ? <RichText value={[lead]} className="max-w-[860px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]" /> : null}
+              {more.length ? (
+                <ReadMore fold={richLength(more) > 200} height={120} className="mt-6 max-w-[760px]">
+                  <RichText value={more} className="text-[15px] leading-[1.8] md:text-[16px] [&_p]:mb-4" />
+                </ReadMore>
+              ) : null}
+            </section>
+
+            <div className="mt-14 md:mt-20">
+              {rows.map((r, i) => (
+                <DetailRow key={r.id} item={r} id={r.id} photo={r.photo} pair={isPair(r.photo)} n={i + 1} flip={i % 2 === 1} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {baImages.length && beforeAfter ? (
+        <section id="before-after" aria-label={beforeAfter.heading} className="mt-16 scroll-mt-24 bg-mist py-20 md:mt-24 md:py-28">
+          <div className="container-x">
+            <div className="mx-auto max-w-[760px] text-center">
+              <Pill centered>{beforeAfter.eyebrow}</Pill>
+              <Display text={beforeAfter.heading} className="mt-6 text-[34px] leading-[1.1] md:text-[52px]" statementClassName="md:text-[46px]!" />
+            </div>
+            <div className="mt-10 md:mt-14">
+              <BeforeAfterCompare images={baImages} label={beforeAfter.heading} />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {rest.map((b, i) => {
+        const key = b._key ?? `${b._type}-${i}`;
+        if (b._type === "sharedBlock" && b.kind === "whyChooseUs") return <WhyChooseUs key={key} id="why-choose" data={shared.whyChooseUs} photo={photo} />;
+        if (b._type === "sharedBlock" && b.kind === "process") return <ProcessTimeline key={key} id="process" data={shared.process} showCtas={!b.hideButtons} />;
+        if (b._type === "cardsBlock") return <CardsSection key={key} block={b} />;
+        if (b._type === "splitBlock") return <SplitSection key={key} block={b} />;
+        return null;
+      })}
+
+      <ReviewsCard id="reviews" data={shared.testimonials} settings={settings} reviews={reviews} />
+
+      {faq ? (
+        <section id="faq" aria-label={faq.heading} className="container-x scroll-mt-28">
+          <JsonLd data={faqSchema(faq.items)} />
+          <div className="border-t border-line py-16 md:py-24">
+            <div className="max-w-[760px]">
+              <Pill>{faq.eyebrow}</Pill>
+              <Display text={faq.heading} className="mt-6 text-[32px] leading-[1.12] md:text-[48px]" statementClassName="md:text-[42px]!" />
+            </div>
+            <div className="mt-10 grid gap-x-16 md:mt-14 lg:grid-cols-2">
+              <FaqAccordion items={faq.items.slice(0, Math.ceil(faq.items.length / 2))} />
+              {faq.items.length > 1 ? (
+                <div className="[&>ul]:border-t-0 lg:[&>ul]:border-t">
+                  <FaqAccordion items={faq.items.slice(Math.ceil(faq.items.length / 2))} firstOpen={false} />
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <CtaBand band={ctaBand} photo={photo} />
+    </>
+  );
+}
+
+/** Split hero: the H1 and two buttons beside the page's photo, large; under them a strip of figures the site already states. */
+function ServiceHero({ t, photo, settings, shared }: { t: Treatment; photo?: Img; settings: SiteSettings; shared: SharedSections }) {
+  const ratio = photo?.width && photo?.height ? Math.max(0.8, Math.min(1.25, photo.width / photo.height)) : 1;
+  const stats = whyStats(shared.whyChooseUs);
+  const trust = [
+    ...(settings.googleRating ? [{ value: settings.googleRating.toFixed(1), label: settings.reviewCount ? `Google rating, ${settings.reviewCount} reviews` : "Google rating", star: true }] : []),
+    ...stats.map((s) => ({ ...s, star: false })),
+  ];
+  return (
+    <section aria-label={t.hero.heading} className="container-x pb-12 pt-6 md:pb-16 md:pt-12">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 xl:gap-20">
+        <div>
+          <Pill>{t.hero.eyebrow}</Pill>
+          <Display as="h1" text={t.hero.heading} className="mt-6 text-[38px] leading-[1.06] md:text-[58px] lg:text-[54px] xl:text-[64px] xl:leading-[1.03]" statementClassName="md:text-[48px]!" />
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            {t.hero.cta ? (
+              <Button href={t.hero.cta.href} className="w-full sm:w-auto">
+                {t.hero.cta.label}
+              </Button>
+            ) : null}
+            <Button href={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} variant="ghost" arrow={false} className="w-full sm:w-auto">
+              {settings.phone}
+            </Button>
+          </div>
+        </div>
+        {photo ? (
+          <div className="photo-frame relative w-full overflow-hidden rounded-[var(--radius-panel)]" style={{ aspectRatio: String(ratio) }}>
+            <Image src={photo.src} alt={photo.alt || t.hero.heading} fill priority fetchPriority="high" sizes="(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
+          </div>
+        ) : null}
+      </div>
+      {trust.length ? (
+        <dl className="mt-12 grid grid-cols-2 border-y border-line md:mt-16 md:grid-cols-4">
+          {trust.map((s, i) => (
+            <div key={s.label} className={`flex flex-col px-1 py-5 md:px-6 md:py-6 ${i % 2 ? "border-l border-line pl-4" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
+              <dt className="order-2 mt-2 text-[10.5px] font-bold uppercase leading-snug tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
+              <dd className="order-1 flex items-center gap-2 font-display text-[30px] font-light leading-none text-teal md:text-[40px]">
+                {s.value}
+                {s.star ? <Star className="h-5 w-5 text-[#e2a93b]" fill="currentColor" strokeWidth={0} aria-hidden="true" /> : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+    </section>
+  );
+}
+
+/** One detail topic: photo and text side by side, the photo on alternating sides; a text row on a soft panel when there is no photo. */
+function DetailRow({ item, id, photo, pair, n, flip }: { item: DetailItem; id: string; photo?: Img; pair?: boolean; n: number; flip: boolean }) {
+  const num = (
+    <span aria-hidden="true" className="font-display text-[20px] italic text-teal before:content-[attr(data-n)] md:text-[24px]" data-n={String(n).padStart(2, "0")} />
+  );
+  const text = (
+    <div>
+      {num}
+      <h2 className="mt-3 text-[28px] leading-[1.15] md:text-[38px]">{item.heading}</h2>
+      <span aria-hidden="true" className="mt-6 block h-px w-14 bg-sand" />
+      <ReadMore fold={richLength(item.body) > 520} height={190} className="mt-6">
+        <RichText value={item.body} className="text-[15px] leading-[1.8] md:text-[16px] [&_p]:mb-4" />
+      </ReadMore>
+    </div>
+  );
+  if (!photo) {
+    return (
+      <section id={id} aria-label={item.heading} className="scroll-mt-28 border-t border-line py-12 md:py-16">
+        <div className="max-w-[780px]">{text}</div>
+      </section>
+    );
+  }
+  const portrait = (photo.height ?? 0) > (photo.width ?? 0);
+  return (
+    <section id={id} aria-label={item.heading} className="grid scroll-mt-28 items-center gap-8 border-t border-line py-12 md:grid-cols-2 md:gap-12 md:py-16 xl:gap-16">
+      <div className={`${flip ? "md:order-2" : ""}`}>
+        <figure className={`photo-frame relative mx-auto w-full overflow-hidden rounded-[var(--radius-card)] ${portrait ? "max-w-[320px] md:max-w-[420px]" : ""}`} style={{ aspectRatio: photo.width && photo.height ? `${photo.width} / ${photo.height}` : "4 / 3" }}>
+          <Image src={photo.src} alt={photo.alt || item.heading} fill sizes="(min-width: 1340px) 460px, (min-width: 768px) 40vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
+          {pair ? (
+            // A before and after pair (before on top): the same labelled band across the seam as the home gallery.
+            <figcaption className="absolute inset-x-0 top-[44.5%] flex h-[11%] items-center justify-between bg-ivory/95 px-4 text-[11px] font-bold uppercase tracking-[0.18em] text-teal md:px-5">
+              <span>↑ Before</span>
+              <span>After ↓</span>
+            </figcaption>
+          ) : null}
+        </figure>
+      </div>
+      <div className={flip ? "md:order-1" : ""}>{text}</div>
+    </section>
+  );
+}
+
+/** Closing call: the home page's closing words and buttons on the deep teal, beside the page's own photo. */
+function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img }) {
+  return (
+    <section aria-label={band.heading} className="py-12 md:py-20">
+      <div className="container-x">
+        <div className="on-dark teal-base grid overflow-hidden rounded-[var(--radius-panel)] text-ivory lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+          {photo ? (
+            <div className="relative aspect-[16/10] overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[460px]">
+              <Image src={photo.src} alt={photo.alt || band.heading} fill sizes="(min-width: 1340px) 560px, (min-width: 1024px) 45vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
+            </div>
+          ) : null}
+          <div className="flex flex-col items-start justify-center px-6 py-12 md:px-12 md:py-14 lg:order-1 lg:min-h-[460px] lg:px-16 lg:py-16">
+            <Display text={band.heading} className="text-[30px] leading-[1.12] md:text-[40px] lg:text-[46px] lg:leading-[1.08]" />
+            {band.text ? <p className="mt-5 max-w-[520px] text-[15px] leading-[1.8] text-ivory md:mt-6 md:text-[16px]">{band.text}</p> : null}
+            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
+              {band.ctas.map((c, i) => (
+                <Button key={c.label} href={c.href} variant={i ? "light" : "white"} arrow={!i} bold className="w-full sm:w-auto">
+                  {c.label}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

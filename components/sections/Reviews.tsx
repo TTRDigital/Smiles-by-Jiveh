@@ -29,7 +29,7 @@ export function ReviewsWidget({
 
   useEffect(() => {
     if (!widgetId || !ref.current) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setLoad(true), { rootMargin: "1600px 0px" });
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setLoad(true), { rootMargin: "400px 0px" });
     io.observe(ref.current);
     return () => io.disconnect();
   }, [widgetId]);

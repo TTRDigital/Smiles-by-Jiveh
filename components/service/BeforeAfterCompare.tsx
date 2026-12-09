@@ -1,0 +1,90 @@
+"use client";
+
+import Image from "next/image";
+import { useId, useState } from "react";
+import type { Img } from "@/lib/types";
+
+/**
+ * Dr. Jiveh's own before and after photos (the live home page's gallery), large, one case at a time with a drag
+ * slider. Each photo file is a pair: the before on its top half, the after on its bottom half. The slider shows the
+ * after half and uncovers the before half from the left as the handle moves. The handle is a real range input, so it
+ * works with a keyboard and screen readers. The thumbnails switch cases.
+ */
+export function BeforeAfterCompare({ images, label }: { images: Img[]; label: string }) {
+  const [i, setI] = useState(0);
+  const [pos, setPos] = useState(50);
+  const id = useId();
+  const img = images[i];
+  if (!img) return null;
+  // Both halves come from the same file. The seam sits between 47% and 52% of the height in these photos, so each view
+  // is an equal 47% window: the before from the top (0-47%), the after from 52% down (52-99%).
+  const half = (which: "before" | "after", priority = false) => (
+    <Image
+      src={img.src}
+      alt={which === "before" ? `Before: ${img.alt}` : `After: ${img.alt}`}
+      width={img.width ?? 1080}
+      height={img.height ?? 1350}
+      sizes="(min-width: 1340px) 1100px, 92vw"
+      priority={priority}
+      draggable={false}
+      className={`absolute left-0 h-[212.77%] w-full max-w-none select-none object-cover ${which === "before" ? "top-0" : "-top-[110.64%]"}`}
+    />
+  );
+  return (
+    <div>
+      <div className="photo-frame relative mx-auto aspect-[1080/635] w-full max-w-[1100px] overflow-hidden rounded-[var(--radius-panel)] bg-ink">
+        {half("after")}
+        <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+          {half("before")}
+        </div>
+        {/* Handle: a hairline with a round grip. Decorative; the range input below does the work. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-px bg-ivory" style={{ left: `${pos}%` }}>
+          <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ivory text-teal shadow-[0_12px_30px_-10px_rgb(0_0_0/0.5)]">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
+            </svg>
+          </span>
+        </div>
+        <span aria-hidden="true" className="pointer-events-none absolute left-4 top-4 rounded-full bg-ink/55 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-ivory backdrop-blur md:left-6 md:top-6">
+          Before
+        </span>
+        <span aria-hidden="true" className="pointer-events-none absolute right-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-teal backdrop-blur md:right-6 md:top-6">
+          After
+        </span>
+        <label htmlFor={id} className="sr-only">
+          {`${label}: drag to compare before and after`}
+        </label>
+        <input
+          id={id}
+          type="range"
+          min={0}
+          max={100}
+          value={pos}
+          onChange={(e) => setPos(Number(e.target.value))}
+          className="ba-range absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+        />
+      </div>
+      {images.length > 1 ? (
+        <ul aria-label={`${label}: cases`} className="mx-auto mt-6 flex max-w-[1100px] justify-center gap-3 md:mt-8 md:gap-4">
+          {images.map((im, n) => (
+            <li key={im.src}>
+              <button
+                type="button"
+                aria-pressed={n === i}
+                aria-label={`Case ${n + 1}`}
+                onClick={() => {
+                  setI(n);
+                  setPos(50);
+                }}
+                className={`relative block h-14 w-20 overflow-hidden rounded-xl ring-offset-2 ring-offset-mist transition md:h-16 md:w-24 ${n === i ? "ring-2 ring-teal" : "opacity-60 hover:opacity-100"}`}
+              >
+                {/* The after half as the thumbnail. */}
+                <Image src={im.src} alt="" width={im.width ?? 1080} height={im.height ?? 1350} sizes="96px" className="absolute -top-[110.64%] left-0 h-[212.77%] w-full max-w-none object-cover" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
