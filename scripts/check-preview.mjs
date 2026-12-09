@@ -59,7 +59,10 @@ async function main() {
         page.on("pageerror", (e) => failures.push(`${current} @${w}: page error: ${String(e.message).slice(0, 200)}`));
         page.on("console", (m) => {
           if (m.type() !== "error") return;
-          // ANY console error fails, the site's own and third parties' alike (Kia: "I shouldn't catch that from you").
+          // ANY console error fails, the site's own and third parties' alike (Kia: "I shouldn't catch that from you"),
+          // except exactly one that isn't the site: Vercel injects its own toolbar script (vercel.live) into every
+          // preview deployment, and the site's CSP blocks it. Preview deployments only; never on the live site.
+          if (/vercel\.live\/_next-live\/feedback/.test(m.text()) && /Content Security Policy/.test(m.text())) return;
           const from = m.location()?.url || "";
           failures.push(`${current} @${w}: console error${from ? ` (${new URL(from).host})` : ""}: ${m.text().slice(0, 240)}`);
         });
