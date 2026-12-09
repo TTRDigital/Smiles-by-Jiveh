@@ -81,7 +81,9 @@ async function pageImages(page, url) {
     await page.waitForTimeout(60);
     if (done) break;
   }
-  await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+  // Never wait for the network to go quiet: the booking form's iframe on /appointment/ polls for ever. The page is
+  // loaded ("load"); the images are awaited one by one just below.
+  await page.waitForTimeout(500);
   await page
     .evaluate(() =>
       Promise.race([
