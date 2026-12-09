@@ -16,6 +16,9 @@ export function normalise(raw) {
   }
   if (u.pathname.startsWith("/_next/image") && u.searchParams.get("url")) return normalise(u.searchParams.get("url"));
   if (u.hostname === "cdn.sanity.io") {
+    // The seed keeps a photo's local path in its Sanity file name, and the site adds it to the URL (?f=images__team__x.jpg).
+    const f = u.searchParams.get("f");
+    if (f && /^images__/.test(f)) return normalise("/" + f.replace(/__/g, "/"));
     const m = u.pathname.match(/\/images\/[^/]+\/[^/]+\/([a-f0-9]+)-\d+x\d+\.\w+/);
     return m ? `sanity:${m[1]}` : u.pathname;
   }
