@@ -39,6 +39,226 @@
       "statusCode": 301
     },
     {
+      "source": "/dental-veneers.html",
+      "destination": "/dental-veneers/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-veneers.html/",
+      "destination": "/dental-veneers/",
+      "permanent": true
+    },
+    {
+      "source": "/cosmetic-dentistry.html",
+      "destination": "/cosmetic-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/cosmetic-dentistry.html/",
+      "destination": "/cosmetic-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-implants.html",
+      "destination": "/dental-implants/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-implants.html/",
+      "destination": "/dental-implants/",
+      "permanent": true
+    },
+    {
+      "source": "/general-dentistry.html",
+      "destination": "/general-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/general-dentistry.html/",
+      "destination": "/general-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-crowns.html",
+      "destination": "/dental-crowns/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-crowns.html/",
+      "destination": "/dental-crowns/",
+      "permanent": true
+    },
+    {
+      "source": "/all-on-4-teeth-in-a-day.html",
+      "destination": "/all-on-x-full-arch-restoration/",
+      "permanent": true
+    },
+    {
+      "source": "/all-on-4-teeth-in-a-day.html/",
+      "destination": "/all-on-x-full-arch-restoration/",
+      "permanent": true
+    },
+    {
+      "source": "/reconstructive-dentistry.html",
+      "destination": "/reconstructive-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/reconstructive-dentistry.html/",
+      "destination": "/reconstructive-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-bridges.html",
+      "destination": "/dental-bridges/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-bridges.html/",
+      "destination": "/dental-bridges/",
+      "permanent": true
+    },
+    {
+      "source": "/invisalign.html",
+      "destination": "/invisalign/",
+      "permanent": true
+    },
+    {
+      "source": "/invisalign.html/",
+      "destination": "/invisalign/",
+      "permanent": true
+    },
+    {
+      "source": "/teeth-whitening.html",
+      "destination": "/teeth-whitening-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/teeth-whitening.html/",
+      "destination": "/teeth-whitening-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/dentures.html",
+      "destination": "/dentures/",
+      "permanent": true
+    },
+    {
+      "source": "/dentures.html/",
+      "destination": "/dentures/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/appointment/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html/",
+      "destination": "/appointment/",
+      "permanent": true
+    },
+    {
+      "source": "/full-mouth-reconstruction.html",
+      "destination": "/full-mouth-reconstruction/",
+      "permanent": true
+    },
+    {
+      "source": "/full-mouth-reconstruction.html/",
+      "destination": "/full-mouth-reconstruction/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-cleanings.html",
+      "destination": "/dental-cleanings/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-cleanings.html/",
+      "destination": "/dental-cleanings/",
+      "permanent": true
+    },
+    {
+      "source": "/tmj-treatment.html",
+      "destination": "/tmj-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/tmj-treatment.html/",
+      "destination": "/tmj-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/tooth-color-filling.html",
+      "destination": "/tooth-color-fillings/",
+      "permanent": true
+    },
+    {
+      "source": "/tooth-color-filling.html/",
+      "destination": "/tooth-color-fillings/",
+      "permanent": true
+    },
+    {
+      "source": "/sedation-dentistry.html",
+      "destination": "/sedation-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/sedation-dentistry.html/",
+      "destination": "/sedation-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/worn-teeth-rehabilitation.html",
+      "destination": "/worn-teeth-rehabilitation/",
+      "permanent": true
+    },
+    {
+      "source": "/worn-teeth-rehabilitation.html/",
+      "destination": "/worn-teeth-rehabilitation/",
+      "permanent": true
+    },
+    {
+      "source": "/oral-surgery.html",
+      "destination": "/oral-surgery/",
+      "permanent": true
+    },
+    {
+      "source": "/oral-surgery.html/",
+      "destination": "/oral-surgery/",
+      "permanent": true
+    },
+    {
+      "source": "/laser-dental-treatment.html",
+      "destination": "/laser-dental-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/laser-dental-treatment.html/",
+      "destination": "/laser-dental-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/gum-therapy.html",
+      "destination": "/gum-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/gum-therapy.html/",
+      "destination": "/gum-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/sleep-apnea-treatment.html",
+      "destination": "/sleep-apnea-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/sleep-apnea-treatment.html/",
+      "destination": "/sleep-apnea-treatment/",
+      "permanent": true
+    },
+    {
       "source": "/clear-aligners.html",
       "destination": "/clear-aligners/",
       "permanent": true
