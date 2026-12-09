@@ -57,6 +57,16 @@
       "source": "/root-canal.html/",
       "destination": "/root-canal-treatment/",
       "permanent": true
+    },
+    {
+      "source": "/physicians/dr-farokh-jiveh/index.html",
+      "destination": "/meet-dr-jiveh/",
+      "permanent": true
+    },
+    {
+      "source": "/physicians/dr-farokh-jiveh/index.html/",
+      "destination": "/meet-dr-jiveh/",
+      "permanent": true
     }
   ],
   "headers": [
