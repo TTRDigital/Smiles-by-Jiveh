@@ -48,9 +48,11 @@ export function BeforeAfterCompare({ images, label }: { images: Img[]; label: st
         {/* Handle: a hairline with a round grip. Decorative; the range input below does the work. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-px bg-ivory" style={{ left: `${pos}%` }}>
           <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ivory text-teal shadow-[0_12px_30px_-10px_rgb(0_0_0/0.5)]">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
-            </svg>
+            {/* Two chevrons drawn with CSS borders: no icon image. */}
+            <span className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rotate-45 border-b-[1.5px] border-l-[1.5px] border-current" />
+              <span className="h-2 w-2 -rotate-45 border-b-[1.5px] border-r-[1.5px] border-current" />
+            </span>
           </span>
         </div>
         <span aria-hidden="true" className="pointer-events-none absolute left-4 top-4 rounded-full bg-ink/55 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-ivory backdrop-blur md:left-6 md:top-6">

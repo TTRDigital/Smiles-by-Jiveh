@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { Star } from "lucide-react";
 import type { DetailItem, FaqBlock, HomeContent, Img, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
 import { slugify } from "@/lib/text";
 import { richLength } from "@/lib/rich";
 import { focal } from "@/lib/data/focal";
+import { images } from "@/lib/data/images";
 import { faqSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/Button";
 import { Display } from "@/components/ui/Display";
@@ -24,9 +24,13 @@ import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
  * beside them on desktop -> Dr. Jiveh's before and after photos with a compare slider -> Why Choose (numbered, with a
  * photo) -> the process as a timeline -> Google reviews (loaded only when scrolled near) -> the questions in two
  * columns -> a closing call band with the page photo.
- * Photos: the page's own (hero and topic photos); topics without one borrow, in turn, the page's other photos and
- * then the before and after photos the page already shows. scripts/compare-live-images.mjs checks the result.
+ * Photos: only images that are on the live site (Kia, Dec 9). Topics without their own photo take the page's live
+ * photo, then real practice photos from the live site; before and after photos appear only in their own section.
+ * scripts/compare-live-images.mjs checks every staging image against the live site's whole image set.
  */
+
+/** Why Choose shows Dr. Jiveh's own portrait (a live site photo) on every service page. */
+export const WHY_PHOTO = images.drJiveh;
 
 type Props = {
   t: Treatment;
@@ -46,11 +50,14 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, cta
   const hasProcess = rest.some((b) => b._type === "sharedBlock" && b.kind === "process");
   const baImages = beforeAfter?.images ?? [];
 
-  // Photos for topics that have none of their own: the page's other photos, then its before and after photos.
-  const pool: Img[] = [...t.hero.images.slice(1), ...baImages].filter((im) => !details.some((d) => d.image?.src === im.src));
+  // Photos for topics without their own: the page's live photo first, then real practice photos from the live site.
+  // Before and after photos appear only in the before and after section, never repeated here (Ben, Dec 9).
+  const practice = [images.homeConsultation, images.heroVideoPoster, images.teamCollage, images.drJivehTreating, images.teamGroup];
+  const gallery = (src: string) => src.includes("/before-after/smile-") || src.includes("/before-after/veneers-mobile-");
+  const seen = new Set([...details.flatMap((d) => (d.image ? [d.image.src] : [])), ...baImages.map((b) => b.src), WHY_PHOTO.src]);
+  const pool = [...t.hero.images, ...practice].filter((im) => !gallery(im.src) && !seen.has(im.src) && (seen.add(im.src), true));
   let next = 0;
   const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? pool[next++] }));
-  const isPair = (im?: Img) => !!im && baImages.some((b) => b.src === im.src);
 
   const nav = [
     { id: "overview", label: t.hero.eyebrow || t.title },
@@ -97,7 +104,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, cta
 
             <div className="mt-14 md:mt-20">
               {rows.map((r, i) => (
-                <DetailRow key={r.id} item={r} id={r.id} photo={r.photo} pair={isPair(r.photo)} n={i + 1} flip={i % 2 === 1} />
+                <DetailRow key={r.id} item={r} id={r.id} photo={r.photo} n={i + 1} flip={i % 2 === 1} />
               ))}
             </div>
           </div>
@@ -120,7 +127,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, cta
 
       {rest.map((b, i) => {
         const key = b._key ?? `${b._type}-${i}`;
-        if (b._type === "sharedBlock" && b.kind === "whyChooseUs") return <WhyChooseUs key={key} id="why-choose" data={shared.whyChooseUs} photo={photo} />;
+        if (b._type === "sharedBlock" && b.kind === "whyChooseUs") return <WhyChooseUs key={key} id="why-choose" data={shared.whyChooseUs} photo={WHY_PHOTO} />;
         if (b._type === "sharedBlock" && b.kind === "process") return <ProcessTimeline key={key} id="process" data={shared.process} showCtas={!b.hideButtons} />;
         if (b._type === "cardsBlock") return <CardsSection key={key} block={b} />;
         if (b._type === "splitBlock") return <SplitSection key={key} block={b} />;
@@ -149,7 +156,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, cta
         </section>
       ) : null}
 
-      <CtaBand band={ctaBand} photo={photo} />
+      <CtaBand band={ctaBand} photo={ctaBand.image ?? photo} />
     </>
   );
 }
@@ -159,8 +166,8 @@ function ServiceHero({ t, photo, settings, shared }: { t: Treatment; photo?: Img
   const ratio = photo?.width && photo?.height ? Math.max(0.8, Math.min(1.25, photo.width / photo.height)) : 1;
   const stats = whyStats(shared.whyChooseUs);
   const trust = [
-    ...(settings.googleRating ? [{ value: settings.googleRating.toFixed(1), label: settings.reviewCount ? `Google rating, ${settings.reviewCount} reviews` : "Google rating", star: true }] : []),
-    ...stats.map((s) => ({ ...s, star: false })),
+    ...(settings.googleRating ? [{ value: settings.googleRating.toFixed(1), label: settings.reviewCount ? `Google rating, ${settings.reviewCount} reviews` : "Google rating" }] : []),
+    ...stats,
   ];
   return (
     <section aria-label={t.hero.heading} className="container-x pb-12 pt-6 md:pb-16 md:pt-12">
@@ -192,7 +199,6 @@ function ServiceHero({ t, photo, settings, shared }: { t: Treatment; photo?: Img
               <dt className="order-2 mt-2 text-[10.5px] font-bold uppercase leading-snug tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
               <dd className="order-1 flex items-center gap-2 font-display text-[30px] font-light leading-none text-teal md:text-[40px]">
                 {s.value}
-                {s.star ? <Star className="h-5 w-5 text-[#e2a93b]" fill="currentColor" strokeWidth={0} aria-hidden="true" /> : null}
               </dd>
             </div>
           ))}
@@ -203,7 +209,7 @@ function ServiceHero({ t, photo, settings, shared }: { t: Treatment; photo?: Img
 }
 
 /** One detail topic: photo and text side by side, the photo on alternating sides; a text row on a soft panel when there is no photo. */
-function DetailRow({ item, id, photo, pair, n, flip }: { item: DetailItem; id: string; photo?: Img; pair?: boolean; n: number; flip: boolean }) {
+function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string; photo?: Img; n: number; flip: boolean }) {
   const num = (
     <span aria-hidden="true" className="font-display text-[20px] italic text-teal before:content-[attr(data-n)] md:text-[24px]" data-n={String(n).padStart(2, "0")} />
   );
@@ -230,13 +236,6 @@ function DetailRow({ item, id, photo, pair, n, flip }: { item: DetailItem; id: s
       <div className={`${flip ? "md:order-2" : ""}`}>
         <figure className={`photo-frame relative mx-auto w-full overflow-hidden rounded-[var(--radius-card)] ${portrait ? "max-w-[320px] md:max-w-[420px]" : ""}`} style={{ aspectRatio: photo.width && photo.height ? `${photo.width} / ${photo.height}` : "4 / 3" }}>
           <Image src={photo.src} alt={photo.alt || item.heading} fill sizes="(min-width: 1340px) 460px, (min-width: 768px) 40vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
-          {pair ? (
-            // A before and after pair (before on top): the same labelled band across the seam as the home gallery.
-            <figcaption className="absolute inset-x-0 top-[40.5%] flex h-[12.5%] items-center justify-between bg-ivory/95 px-4 text-[11px] font-bold uppercase tracking-[0.18em] text-teal md:px-5">
-              <span>↑ Before</span>
-              <span>After ↓</span>
-            </figcaption>
-          ) : null}
         </figure>
       </div>
       <div className={flip ? "md:order-1" : ""}>{text}</div>
@@ -244,7 +243,7 @@ function DetailRow({ item, id, photo, pair, n, flip }: { item: DetailItem; id: s
   );
 }
 
-/** Closing call: the home page's closing words and buttons on the deep teal, beside the page's own photo. */
+/** Closing call: the home page's closing band (its words, buttons and its own live photo) on the deep teal. */
 function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img }) {
   return (
     <section aria-label={band.heading} className="py-12 md:py-20">

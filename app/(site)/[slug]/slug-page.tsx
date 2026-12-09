@@ -8,7 +8,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Blocks } from "@/components/sections/Blocks";
 import { ContentPageArticle } from "@/components/pages/ContentPageArticle";
 import { HomeBeforeAfter } from "@/components/home/HomeSections";
-import { ServiceTemplate } from "@/components/service/ServiceTemplate";
+import { ServiceTemplate, WHY_PHOTO } from "@/components/service/ServiceTemplate";
 import type { Block } from "@/lib/types";
 
 /*
@@ -79,7 +79,8 @@ export default async function SlugPage(props: Props) {
     );
   }
   const blocks = withReviews(t.blocks);
-  const photo = t.hero.images[0];
+  // Why Choose: Dr. Jiveh's portrait, as on the new template.
+  const photo = WHY_PHOTO;
   const split = ba ? blocks.findIndex((b) => b._type === "detailsBlock") + 1 : blocks.length;
   const path = `/${slug}/`;
   const crumbs =
