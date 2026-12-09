@@ -165,8 +165,9 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, cta
 function ServiceHero({ t, photo, settings, shared }: { t: Treatment; photo?: Img; settings: SiteSettings; shared: SharedSections }) {
   const ratio = photo?.width && photo?.height ? Math.max(0.8, Math.min(1.25, photo.width / photo.height)) : 1;
   const stats = whyStats(shared.whyChooseUs);
+  // No review count: a typed-in number goes stale against Google (Ben, Dec 9).
   const trust = [
-    ...(settings.googleRating ? [{ value: settings.googleRating.toFixed(1), label: settings.reviewCount ? `Google rating, ${settings.reviewCount} reviews` : "Google rating" }] : []),
+    ...(settings.googleRating ? [{ value: settings.googleRating.toFixed(1), label: "on Google" }] : []),
     ...stats,
   ];
   return (
