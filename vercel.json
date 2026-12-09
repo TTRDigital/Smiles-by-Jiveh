@@ -47,6 +47,16 @@
       "source": "/clear-aligners.html/",
       "destination": "/clear-aligners/",
       "permanent": true
+    },
+    {
+      "source": "/root-canal.html",
+      "destination": "/root-canal-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/root-canal.html/",
+      "destination": "/root-canal-treatment/",
+      "permanent": true
     }
   ],
   "headers": [
