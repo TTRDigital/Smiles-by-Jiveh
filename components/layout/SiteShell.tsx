@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ChatWidget } from "@/components/layout/ChatWidget";
 import { Analytics } from "@/components/layout/Analytics";
 import { ReviewBar } from "@/components/layout/ReviewBar";
+import { DeferredScript } from "@/components/layout/DeferredScript";
 import { HydrationSignal } from "@/components/layout/HydrationSignal";
 import { AttributionCapture } from "@/components/forms/AttributionCapture";
 
@@ -36,7 +37,8 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <Footer settings={s} />
       <ChatWidget />
       {/* TTR OS edit bar (TTR-3855): does nothing unless the client opened their private edit link (its token is in the page's address). */}
-      <script src="https://portal.ttrdigitalmarketing.com/api/site/edit/bar" async />
+      {/* Loaded after hydration (React #418 otherwise, when the bar is active). */}
+      <DeferredScript src="https://portal.ttrdigitalmarketing.com/api/site/edit/bar" />
       <AttributionCapture />
       <HydrationSignal />
       <Analytics />

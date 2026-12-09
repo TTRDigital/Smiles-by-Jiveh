@@ -49,7 +49,7 @@ async function main() {
   const browser = await chromium.launch();
   const failures = [];
   for (const w of WIDTHS) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: w < 800 ? 812 : 900 } });
+    const ctx = await browser.newContext({ extraHTTPHeaders: { "x-vercel-skip-toolbar": "1" }, viewport: { width: w, height: w < 800 ? 812 : 900 } });
     await enablePreview(ctx, STAGING);
     let next = 0;
     await Promise.all(
