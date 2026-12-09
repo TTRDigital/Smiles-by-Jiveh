@@ -31,7 +31,7 @@ export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChoo
   const stats = whyStats(data);
   return (
     <section id={id} aria-label={data.heading} className="container-x scroll-mt-28">
-      <div className={`grid gap-12 border-t border-line py-16 md:py-24 ${photo ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20" : ""}`}>
+      <div className={`grid gap-10 border-t border-line py-10 md:py-12 ${photo ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20" : ""}`}>
         {photo ? (
           <div className="lg:self-stretch">
             {/* At the photo's own shape, never cropped (Kia, Dec 9); it stays in view beside the list on desktop. */}
@@ -45,7 +45,7 @@ export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChoo
           <Display text={data.heading} className="mt-6 text-[32px] leading-[1.12] md:text-[48px]" statementClassName="md:text-[42px]!" />
           {data.text ? <p className="mt-6 max-w-[620px] text-[15px] leading-[1.8] md:text-base">{data.text}</p> : null}
           {stats.length ? (
-            <dl className="mt-10 grid grid-cols-3 border-y border-line">
+            <dl className="mt-8 grid grid-cols-3 border-y border-line">
               {stats.map((s, i) => (
                 <div key={s.label} className={`flex flex-col py-5 ${i ? "border-l border-line pl-4 md:pl-6" : "pr-4"}`}>
                   <dt className="order-2 mt-1 text-[10.5px] font-bold uppercase leading-snug tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
@@ -56,7 +56,7 @@ export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChoo
           ) : null}
           <ol className={`${stats.length ? "mt-4" : "mt-10 border-t border-line"}`}>
             {data.cards.map((c, i) => (
-              <li key={c.title} className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-4 border-b border-line py-7 md:grid-cols-[64px_minmax(0,1fr)] md:py-8">
+              <li key={c.title} className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-4 border-b border-line py-5 md:grid-cols-[64px_minmax(0,1fr)] md:py-6">
                 <span aria-hidden="true" className="font-display text-[22px] italic leading-none text-teal before:content-[attr(data-n)] md:text-[28px]" data-n={String(i + 1).padStart(2, "0")} />
                 <div>
                   <h3 className="text-[22px] leading-[1.22] md:text-[27px]">{c.title}</h3>
@@ -77,14 +77,14 @@ export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChoo
  */
 export function ProcessTimeline({ data, showCtas = true, id }: { data: SharedSections["process"]; showCtas?: boolean; id?: string }) {
   return (
-    <section id={id} aria-label={data.heading} className="scroll-mt-28 bg-mist py-20 md:py-28">
+    <section id={id} aria-label={data.heading} className="scroll-mt-28 bg-mist py-12 md:py-14">
       <div className="container-x">
         <div className="max-w-[820px]">
           <Pill>{data.eyebrow}</Pill>
           <Display text={data.heading} className="mt-6 text-[32px] leading-[1.12] md:text-[48px]" statementClassName="md:text-[42px]!" />
           {data.text ? <p className="mt-6 max-w-[640px] text-[15px] leading-[1.8] md:text-base">{data.text}</p> : null}
         </div>
-        <ol className="relative mt-12 grid gap-10 border-l border-teal/30 pl-8 md:mt-16 lg:grid-cols-3 lg:gap-12 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-12">
+        <ol className="relative mt-8 grid gap-8 border-l border-teal/30 pl-8 md:mt-10 lg:grid-cols-3 lg:gap-12 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-10">
           {data.steps.map((s, i) => (
             <li key={s.title} className="relative">
               <span aria-hidden="true" className="absolute -left-[41px] top-0 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-teal bg-mist lg:-top-[57px] lg:left-0">
@@ -96,7 +96,7 @@ export function ProcessTimeline({ data, showCtas = true, id }: { data: SharedSec
             </li>
           ))}
         </ol>
-        {showCtas && data.ctas.length ? <CtaPair ctas={data.ctas} className="mt-12 md:mt-16" /> : null}
+        {showCtas && data.ctas.length ? <CtaPair ctas={data.ctas} className="mt-8 md:mt-10" /> : null}
       </div>
     </section>
   );
@@ -142,14 +142,14 @@ export function Process({ data, showCtas = true }: { data: SharedSections["proce
 export function ReviewsCard({ data, settings, reviews, id }: { data: SharedSections["testimonials"]; settings: SiteSettings; reviews: Testimonial[]; id?: string }) {
   return (
     // data-live-images-ignore: the widget's reviewer photos are Google's, not the page's (scripts/compare-live-images.mjs).
-    <section id={id} aria-label={data.heading} data-live-images-ignore="" className="container-x scroll-mt-28 py-16 md:py-24">
+    <section id={id} aria-label={data.heading} data-live-images-ignore="" className="container-x scroll-mt-28 py-10 md:py-12">
       <div>
         <div className="mx-auto max-w-[760px] text-center">
           <Pill centered>{data.eyebrow}</Pill>
           <Display text={data.heading} className="mt-6 text-[30px] leading-[1.15] md:text-[46px]" statementClassName="md:text-[42px]!" />
         </div>
         {/* Google's widget is white: it sits in a white panel on the ivory ground. */}
-        <div className="mt-10 rounded-[var(--radius-panel)] bg-white p-3 shadow-[0_40px_80px_-60px_rgb(36_56_61/0.5)] sm:p-6 md:mt-12 md:p-10">
+        <div className="mt-8 rounded-[var(--radius-panel)] bg-white p-3 shadow-[0_40px_80px_-60px_rgb(36_56_61/0.5)] sm:p-6 md:mt-10 md:p-8">
           <ReviewsWidget
             widgetId={settings.reviewsWidgetId}
             reviews={reviews}

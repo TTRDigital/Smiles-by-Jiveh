@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export function CardSection({ children, className = "", id, label }: { children: ReactNode; className?: string; id?: string; label?: string }) {
   return (
     <section id={id} aria-label={label} className="container-x">
-      <div className={`border-t border-line py-16 md:py-24 ${className}`}>{children}</div>
+      <div className={`border-t border-line py-10 md:py-12 ${className}`}>{children}</div>
     </section>
   );
 }

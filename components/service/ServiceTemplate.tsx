@@ -102,7 +102,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
       <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} settings={settings} shared={shared} />
 
       <div className="container-x">
-        <div className="grid gap-10 border-t border-line pt-14 md:pt-20 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+        <div className="grid gap-8 border-t border-line pt-8 md:pt-12 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16 xl:gap-24">
           <nav aria-label="On this page" className="hidden lg:block">
             <div className="sticky top-28">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">On this page</p>
@@ -128,7 +128,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
               ) : null}
             </section>
 
-            <div className="mt-14 md:mt-20">
+            <div className="mt-6 md:mt-8">
               {rows.map((r, i) => (
                 <DetailRow key={r.id} item={r} id={r.id} photo={r.photo} n={i + 1} flip={i % 2 === 1} />
               ))}
@@ -138,13 +138,13 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
       </div>
 
       {baImages.length && beforeAfter ? (
-        <section id="before-after" aria-label={beforeAfter.heading} className="mt-16 scroll-mt-24 bg-mist py-20 md:mt-24 md:py-28">
+        <section id="before-after" aria-label={beforeAfter.heading} className="mt-8 scroll-mt-24 bg-mist py-12 md:mt-10 md:py-14">
           <div className="container-x">
             <div className="mx-auto max-w-[760px] text-center">
               <Pill centered>{beforeAfter.eyebrow}</Pill>
               <Display text={beforeAfter.heading} className="mt-6 text-[34px] leading-[1.1] md:text-[52px]" statementClassName="md:text-[46px]!" />
             </div>
-            <div className="mt-10 md:mt-14">
+            <div className="mt-8 md:mt-10">
               <BeforeAfterCompare images={baImages} label={beforeAfter.heading} />
             </div>
           </div>
@@ -165,12 +165,12 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
       {faq ? (
         <section id="faq" aria-label={faq.heading} className="container-x scroll-mt-28">
           <JsonLd data={faqSchema(faq.items)} />
-          <div className="border-t border-line py-16 md:py-24">
+          <div className="border-t border-line py-10 md:py-12">
             <div className="max-w-[760px]">
               <Pill>{faq.eyebrow}</Pill>
               <Display text={faq.heading} className="mt-6 text-[32px] leading-[1.12] md:text-[48px]" statementClassName="md:text-[42px]!" />
             </div>
-            <div className="mt-10 grid gap-x-16 md:mt-14 lg:grid-cols-2">
+            <div className="mt-6 grid gap-x-16 md:mt-8 lg:grid-cols-2">
               <FaqAccordion items={faq.items.slice(0, Math.ceil(faq.items.length / 2))} />
               {faq.items.length > 1 ? (
                 <div className="[&>ul]:border-t-0 lg:[&>ul]:border-t">
@@ -213,14 +213,14 @@ function ServiceHero({
     ...stats,
   ];
   return (
-    <section aria-label={t.hero.heading} className="container-x pb-12 pt-6 md:pb-16 md:pt-12">
-      <div className={`grid grid-cols-[minmax(0,1fr)] gap-10 ${wide ? "lg:gap-12" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 xl:gap-20"}`}>
+    <section aria-label={t.hero.heading} className="container-x pb-8 pt-4 md:pb-10 md:pt-6">
+      <div className={`grid grid-cols-[minmax(0,1fr)] gap-10 ${wide ? "lg:gap-8" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 xl:gap-20"}`}>
         <div className={wide ? "lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16" : ""}>
           <div>
           <Pill>{t.hero.eyebrow}</Pill>
           <Display as="h1" text={t.hero.heading} className="mt-6 text-[38px] leading-[1.06] md:text-[58px] lg:text-[54px] xl:text-[64px] xl:leading-[1.03]" statementClassName="md:text-[48px]!" />
           </div>
-          <div className={`mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 ${wide ? "lg:mt-0" : ""}`}>
+          <div className={`mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 ${wide ? "lg:mt-0" : ""}`}>
             {t.hero.cta ? (
               <Button href={t.hero.cta.href} className="w-full sm:w-auto">
                 {t.hero.cta.label}
@@ -238,9 +238,9 @@ function ServiceHero({
         ) : null}
       </div>
       {trust.length ? (
-        <dl className="mt-12 grid grid-cols-2 border-y border-line md:mt-16 md:grid-cols-4">
+        <dl className="mt-8 grid grid-cols-2 border-y border-line md:mt-10 md:grid-cols-4">
           {trust.map((s, i) => (
-            <div key={s.label} className={`flex flex-col px-1 py-5 md:px-6 md:py-6 ${i % 2 ? "border-l border-line pl-4" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
+            <div key={s.label} className={`flex flex-col px-1 py-4 md:px-6 md:py-5 ${i % 2 ? "border-l border-line pl-4" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
               <dt className="order-2 mt-2 text-[10.5px] font-bold uppercase leading-snug tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
               <dd className="order-1 flex items-center gap-2 font-display text-[30px] font-light leading-none text-teal md:text-[40px]">
                 {s.value}
@@ -270,13 +270,13 @@ function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string;
   );
   if (!photo) {
     return (
-      <section id={id} aria-label={item.heading} className="scroll-mt-28 border-t border-line py-12 md:py-16">
+      <section id={id} aria-label={item.heading} className="scroll-mt-28 border-t border-line py-8 md:py-10">
         <div className="max-w-[780px]">{text}</div>
       </section>
     );
   }
   return (
-    <section id={id} aria-label={item.heading} className="grid scroll-mt-28 items-center gap-8 border-t border-line py-12 md:grid-cols-2 md:gap-12 md:py-16 xl:gap-16">
+    <section id={id} aria-label={item.heading} className="grid scroll-mt-28 items-center gap-6 border-t border-line py-8 md:grid-cols-2 md:gap-12 md:py-10 xl:gap-16">
       <div className={`${flip ? "md:order-2" : ""}`}>
         <FramedPhoto img={photo} alt={photo.alt || item.heading} cap="min(560px, 65vh)" radius="var(--radius-card)" sizes="(min-width: 1340px) 460px, (min-width: 768px) 40vw, 100vw" />
       </div>
@@ -288,7 +288,7 @@ function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string;
 /** Closing call: the home page's closing words and buttons on the deep teal, beside a real practice photo. */
 function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img }) {
   return (
-    <section aria-label={band.heading} className="py-12 md:py-20">
+    <section aria-label={band.heading} className="py-8 md:py-12">
       <div className="container-x">
         <div className="on-dark teal-base grid overflow-hidden rounded-[var(--radius-panel)] text-ivory lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
           {photo ? (
@@ -297,7 +297,7 @@ function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img })
               <FramedPhoto img={photo} alt={photo.alt || band.heading} cap="min(440px, 60vh)" radius="var(--radius-card)" sizes="(min-width: 1340px) 560px, (min-width: 1024px) 45vw, 100vw" />
             </div>
           ) : null}
-          <div className="flex flex-col items-start justify-center px-6 py-12 md:px-12 md:py-14 lg:order-1 lg:min-h-[460px] lg:px-16 lg:py-16">
+          <div className="flex flex-col items-start justify-center px-6 py-10 md:px-12 md:py-12 lg:order-1 lg:px-16 lg:py-12">
             <Display text={band.heading} className="text-[30px] leading-[1.12] md:text-[40px] lg:text-[46px] lg:leading-[1.08]" />
             {band.text ? <p className="mt-5 max-w-[520px] text-[15px] leading-[1.8] text-ivory md:mt-6 md:text-[16px]">{band.text}</p> : null}
             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">

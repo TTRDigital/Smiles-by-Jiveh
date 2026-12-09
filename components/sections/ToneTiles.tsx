@@ -22,14 +22,14 @@ export function ToneTiles({ cards, columns = 3, label }: { cards: Card[]; column
     <ul
       tabIndex={0}
       aria-label={label}
-      className={`no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6 ${cols[n]} ${n > 2 ? "lg:pb-12" : ""}`}
+      className={`no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6 ${cols[n]} ${n > 2 ? "lg:pb-8" : ""}`}
     >
       {cards.map((c, i) => {
         const t = tones[i % tones.length];
         return (
           <li
             key={c.title}
-            className={`flex min-h-[300px] w-[82%] shrink-0 snap-center flex-col rounded-[var(--radius-card)] p-7 md:w-auto md:min-h-[340px] md:p-9 ${t.tile} ${n > 2 && i % 2 ? "lg:translate-y-12" : ""}`}
+            className={`flex min-h-[300px] w-[82%] shrink-0 snap-center flex-col rounded-[var(--radius-card)] p-7 md:w-auto md:min-h-[340px] md:p-9 ${t.tile} ${n > 2 && i % 2 ? "lg:translate-y-8" : ""}`}
           >
             <div className="flex items-center justify-between">
               <span aria-hidden="true" className={`font-display text-[20px] italic before:content-[attr(data-n)] ${t.num}`} data-n={String(i + 1).padStart(2, "0")} />
