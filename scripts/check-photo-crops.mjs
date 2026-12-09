@@ -102,7 +102,7 @@ async function main() {
   const list = await paths();
   const flags = [];
   for (const w of WIDTHS) {
-    const ctx = await browser.newContext({ extraHTTPHeaders: { "x-vercel-skip-toolbar": "1" }, viewport: { width: w, height: w < 800 ? 812 : 900 } });
+    const ctx = await browser.newContext({ viewport: { width: w, height: w < 800 ? 812 : 900 } });
     if (args.preview) await enablePreview(ctx, STAGING);
     let next = 0;
     await Promise.all(
