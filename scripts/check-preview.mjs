@@ -24,6 +24,32 @@ const LIVE = String(args.live || process.env.LIVE_URL || "https://smilesbyjiveh.
 const STAGING = String(args.staging || process.env.STAGING_URL || "https://smiles-by-jiveh-git-claude-redesign-staging-ttr15.vercel.app").replace(/\/$/, "");
 const WIDTHS = String(args.widths || "1440,375").split(",").map(Number);
 
+/** In the page: the first element that differs between the server's HTML and the live page (scripts and widgets aside). */
+function firstDifference(html) {
+  const server = new DOMParser().parseFromString(html, "text/html").body;
+  const skip = (n) => n.nodeType !== 1 || /^(SCRIPT|STYLE|LINK|NOSCRIPT|IFRAME|TEMPLATE)$/.test(n.tagName) || /elfsight|eapps|ttr-/i.test(n.className + " " + (n.id || "")) || n.hasAttribute("data-ttr-note-bar");
+  const kids = (n) => [...n.childNodes].filter((c) => !skip(c));
+  const label = (n) => (n ? `<${n.tagName.toLowerCase()}${n.id ? `#${n.id}` : ""}${n.className && typeof n.className === "string" ? `.${n.className.trim().split(/\s+/).slice(0, 3).join(".")}` : ""}>` : "(nothing)");
+  const where = (n) => {
+    const out = [];
+    for (let e = n; e && e.tagName !== "BODY" && out.length < 5; e = e.parentElement) out.unshift(label(e));
+    return out.join(" > ");
+  };
+  const walk = (a, b) => {
+    const A = kids(a);
+    const B = kids(b);
+    for (let i = 0; i < Math.max(A.length, B.length); i++) {
+      if (!A[i] || !B[i] || A[i].tagName !== B[i].tagName) {
+        return `inside ${where(b)}: server has ${label(A[i])} ${A[i] ? `"${A[i].textContent.trim().slice(0, 60)}"` : ""}, browser has ${label(B[i])} ${B[i] ? `"${B[i].textContent.trim().slice(0, 60)}"` : ""}`;
+      }
+      const d = walk(A[i], B[i]);
+      if (d) return d;
+    }
+    return null;
+  };
+  return walk(server, document.body) || "no structural difference in <body> (look at <head> or text)";
+}
+
 function loadPlaywright() {
   const req = createRequire(import.meta.url);
   try {
@@ -71,6 +97,13 @@ async function main() {
           const res = await page.goto(STAGING + current, { waitUntil: "load", timeout: 90000 }).catch((e) => ({ status: () => `error ${e.message.slice(0, 80)}` }));
           if (res?.status() !== 200) failures.push(`${current} @${w}: HTTP ${res?.status()}`);
           await page.waitForTimeout(1500); // hydration
+          // A hydration error on this page: after one, React has rendered the page again in the browser, so the first
+          // structural difference between the server's HTML and the page now is where the mismatch is.
+          if (failures.some((f) => f.startsWith(`${current} @${w}`) && /418|ydrat/.test(f))) {
+            const html = await (await page.request.get(STAGING + current)).text();
+            const diff = await page.evaluate(firstDifference, html).catch((e) => `diff failed: ${e.message}`);
+            failures.push(`${current} @${w}:   first difference, server HTML vs browser: ${diff}`);
+          }
         }
         await page.close();
       }),
