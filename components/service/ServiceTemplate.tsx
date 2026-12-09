@@ -69,6 +69,11 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   let next = 0;
   const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? pool[next++] }));
 
+  // Closing band: a real practice photo from the live site that this page does not already show (the home band's own
+  // image is a tinted graphic with shapes over it, not a photo).
+  const used = new Set([photo?.src, ...rows.map((r) => r.photo?.src), ...shown, WHY_PHOTO.src]);
+  const ctaPhoto = [images.teamGroup, images.teamCollage, images.heroVideoPoster, images.drJivehTreating, images.homeConsultation].find((im) => !used.has(im.src)) ?? photo;
+
   const nav = [
     { id: "overview", label: t.hero.eyebrow || t.title },
     ...rows.map((r) => ({ id: r.id, label: r.heading })),
@@ -166,7 +171,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         </section>
       ) : null}
 
-      <CtaBand band={ctaBand} photo={ctaBand.image ?? photo} />
+      <CtaBand band={ctaBand} photo={ctaPhoto} />
     </>
   );
 }
@@ -270,7 +275,7 @@ function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string;
   );
 }
 
-/** Closing call: the home page's closing band (its words, buttons and its own live photo) on the deep teal. */
+/** Closing call: the home page's closing words and buttons on the deep teal, beside a real practice photo. */
 function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img }) {
   return (
     <section aria-label={band.heading} className="py-12 md:py-20">
