@@ -13,7 +13,8 @@
  *      that path when the asset's originalFilename can be read; see sanityNames below)
  *
  * A page fails when its set of images differs from live: an image live has that staging lacks, or
- * an image staging shows that live does not. A different hero is also a failure. Intentional
+ * an image staging shows that live does not. A different hero is also a failure. Anything inside an element
+ * marked data-live-images-ignore (the Google reviews widget) is not counted. Intentional
  * exceptions go in scripts/live-images-allowlist.json:
  *   { "/path/": { "allowExtra": ["team/team-group"], "allowMissing": ["treatments/x"], "reason": "..." } }
  *
@@ -105,7 +106,8 @@ async function pageImages(page, url) {
     const out = [];
     const els = document.querySelectorAll("img, video, picture source, [style*='background-image']");
     for (const el of els) {
-      if (el.closest("header, footer, nav, [role='dialog'], [aria-hidden='true'] [aria-hidden='true']")) continue;
+      // Site chrome, and third-party widgets (the Google reviews carousel's avatars): not the page's own photos.
+      if (el.closest("header, footer, nav, [role='dialog'], [data-live-images-ignore], [class*='elfsight'], [class*='eapps-']")) continue;
       if (el.tagName === "SOURCE") continue; // the <img> inside the <picture> carries currentSrc
       const r = el.getBoundingClientRect();
       const box = el.tagName === "IMG" ? { w: el.naturalWidth || r.width, h: el.naturalHeight || r.height } : { w: r.width, h: r.height };
@@ -151,6 +153,7 @@ function orderedUnique(list) {
 
 async function main() {
   const allow = existsSync(ALLOWLIST_FILE) ? JSON.parse(readFileSync(ALLOWLIST_FILE, "utf8")) : {};
+  delete allow._note;
   const paths = (ONLY || (await sitemapPaths())).filter((p) => !p.endsWith(".xml"));
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch();
