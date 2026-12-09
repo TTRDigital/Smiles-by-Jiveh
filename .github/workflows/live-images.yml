@@ -25,7 +25,10 @@ jobs:
        github.event.deployment.environment != 'Production' &&
        github.event.deployment.ref == 'claude/redesign-staging')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    # At job level so the preview step's `if:` can see whether the secret exists.
+    env:
+      PREVIEW_SECRET: ${{ secrets.PREVIEW_SECRET }}
     steps:
       - uses: actions/checkout@v4
 
@@ -55,7 +58,6 @@ jobs:
       - name: Preview mode (drafts) - every page loads, images and crops
         if: always() && env.PREVIEW_SECRET != ''
         env:
-          PREVIEW_SECRET: ${{ secrets.PREVIEW_SECRET }}
           STAGING_URL: ${{ github.event.deployment_status.target_url || github.event.deployment_status.environment_url || inputs.staging_url }}
         run: npm run check:preview
 
