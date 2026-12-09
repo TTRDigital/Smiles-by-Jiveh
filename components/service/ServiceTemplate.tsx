@@ -212,7 +212,7 @@ function ServiceHero({
           </div>
         </div>
         {pairs ? (
-          <BeforeAfterCompare images={pairs} label={pairsLabel} />
+          <BeforeAfterCompare images={pairs} label={pairsLabel} priority />
         ) : photo ? (
           <div className="photo-frame relative w-full overflow-hidden rounded-[var(--radius-panel)]" style={{ aspectRatio: String(ratio) }}>
             <Image src={photo.src} alt={photo.alt || t.hero.heading} fill priority fetchPriority="high" sizes="(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />

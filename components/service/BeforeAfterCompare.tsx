@@ -16,7 +16,7 @@ const AFTER_FROM = 0.53;
 const BEFORE = { height: `${100 / WINDOW}%`, top: 0 };
 const AFTER = { height: `${100 / WINDOW}%`, top: `${(-100 * AFTER_FROM) / WINDOW}%` };
 
-export function BeforeAfterCompare({ images, label }: { images: Img[]; label: string }) {
+export function BeforeAfterCompare({ images, label, priority = false }: { images: Img[]; label: string; /** In the page banner: load the photo first. */ priority?: boolean }) {
   const [i, setI] = useState(0);
   const [pos, setPos] = useState(50);
   const id = useId();
@@ -25,14 +25,15 @@ export function BeforeAfterCompare({ images, label }: { images: Img[]; label: st
   // Both halves come from the same file. The seam sits between 47% and 52% of the height in these photos, and one has
   // a watermark just above it, so each view is an equal 42% window: the before from the top (0-42%), the after from
   // 53% down (53-95%).
-  const half = (which: "before" | "after", priority = false) => (
+  const half = (which: "before" | "after") => (
     <Image
       src={img.src}
       alt={which === "before" ? `Before: ${img.alt}` : `After: ${img.alt}`}
       width={img.width ?? 1080}
       height={img.height ?? 1350}
-      sizes="(min-width: 1340px) 1100px, 92vw"
+      sizes={priority ? "(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 92vw" : "(min-width: 1340px) 1100px, 92vw"}
       priority={priority}
+      fetchPriority={priority ? "high" : undefined}
       draggable={false}
       className="absolute left-0 w-full max-w-none select-none object-cover"
       style={which === "before" ? BEFORE : AFTER}
