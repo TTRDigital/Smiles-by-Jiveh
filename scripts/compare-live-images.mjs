@@ -6,7 +6,9 @@
  * 1. Renders every page in the LIVE sitemap at 1440 wide, scrolls to the bottom so lazy images load, and collects
  *    the live site's whole image set (img, video poster, SVG image, CSS background images; header and footer too).
  * 2. Renders every page in the live sitemap and in the staging sitemap on staging the same way.
- * 3. Fails if ANY image on ANY staging page is not in the live set.
+ * 3. Fails if ANY image on ANY staging page is not in the live set,
+ * 4. or if any page shows the same photo more than once (Ben, Dec 9). The logo and the reviews widget don't count;
+ *    a before and after slider (data-image-group) counts once, though it draws its photo as two halves and a thumbnail.
  *
  * Identity: the file, past our image pipeline and Next/Image/Sanity URL params
  *   /_img/images/treatments/teeth-whitening-640.webp   -> treatments/teeth-whitening
@@ -119,7 +121,11 @@ async function pageImages(page, url) {
       else if (el.tagName.toLowerCase() === "image") srcs.push(el.href?.baseVal);
       const bg = getComputedStyle(el).backgroundImage;
       if (bg && bg !== "none") for (const m of bg.matchAll(/url\(["']?([^"')]+)["']?\)/g)) srcs.push(m[1]);
-      for (const src of srcs) if (src) out.push({ src: new URL(src, location.href).href, top: Math.round(el.getBoundingClientRect().top + window.scrollY) });
+      const r = el.getBoundingClientRect();
+      // One image shown as one thing: a before and after slider shows one photo as two halves and a thumbnail.
+      const group = el.closest("[data-image-group]");
+      const groupId = group ? [...document.querySelectorAll("[data-image-group]")].indexOf(group) : -1;
+      for (const src of srcs) if (src) out.push({ src: new URL(src, location.href).href, top: Math.round(r.top + window.scrollY), visible: r.width > 0 && r.height > 0, group: groupId });
     }
     return out.sort((a, b) => a.top - b.top);
   });
@@ -243,7 +249,20 @@ async function main() {
     const S = orderedUnique(r.images.map((i) => name(i.src)));
     const notOnLive = S.filter((n) => !onLive(n) && !(n in exceptions));
     const excepted = S.filter((n) => !onLive(n) && n in exceptions);
-    return { path: r.path, status: r.status, live: liveByPath[r.path] ?? null, staging: S, notOnLive, excepted, ok: r.status === 200 && !notOnLive.length };
+    // Rule 2 (Ben, Dec 9): no photo appears more than once on the same page (the logo aside). A use is a visible image,
+    // or one slider (data-image-group) however many times it draws the photo.
+    const uses = {};
+    const counted = new Set();
+    for (const i of r.images) {
+      const n = name(i.src);
+      if (!n || !i.visible || /(^|\/)brand\//.test(n)) continue;
+      const key = i.group >= 0 ? `${n}#g${i.group}` : `${n}#${i.top}#${uses[n] ?? 0}`;
+      if (counted.has(key)) continue;
+      counted.add(key);
+      uses[n] = (uses[n] ?? 0) + 1;
+    }
+    const repeats = Object.entries(uses).filter(([, c]) => c > 1).map(([n, c]) => `${n} x${c}`);
+    return { path: r.path, status: r.status, live: liveByPath[r.path] ?? null, staging: S, notOnLive, excepted, repeats, ok: r.status === 200 && !notOnLive.length && !repeats.length };
   });
   const bad = report.filter((r) => !r.ok);
   const unusedExceptions = Object.keys(exceptions).filter((n) => onLive(n) || !report.some((r) => r.staging.includes(n)));
@@ -252,9 +271,9 @@ async function main() {
   const md = [
     `Live site image set: ${liveSet.size} images on ${live.length} pages. Staging pages checked: ${report.length}.`,
     "",
-    `| Page | Live page images | Staging page images | Not on live site |`,
-    `|---|---|---|---|`,
-    ...report.map((r) => `| ${r.path} | ${r.live ? fmt(r.live) : "(not a live page)"} | ${fmt(r.staging)} | ${r.notOnLive.length ? fmt(r.notOnLive) : "none"} |`),
+    `| Page | Live page images | Staging page images | Not on live site | Repeated |`,
+    `|---|---|---|---|---|`,
+    ...report.map((r) => `| ${r.path} | ${r.live ? fmt(r.live) : "(not a live page)"} | ${fmt(r.staging)} | ${r.notOnLive.length ? fmt(r.notOnLive) : "none"} | ${r.repeats.length ? fmt(r.repeats) : "none"} |`),
   ].join("\n");
   if (args.json) writeFileSync(String(args.json), JSON.stringify({ liveSet: [...liveSet.keys()], sameAs, report }, null, 2));
   if (args.md) writeFileSync(String(args.md), md + "\n");
@@ -264,11 +283,12 @@ async function main() {
     else {
       console.log(`FAIL  ${r.path}  status ${r.status}`);
       if (r.notOnLive.length) console.log(`        not on the live site: ${fmt(r.notOnLive)}`);
+      if (r.repeats.length) console.log(`        shown more than once: ${fmt(r.repeats)}`);
     }
   }
   for (const [n, l] of Object.entries(sameAs)) console.log(`note  ${n} is the live image ${l} under another name`);
   for (const n of unusedExceptions) console.log(`note  exception ${n} is not needed any more; remove it from scripts/live-images-exceptions.json`);
-  console.log(`\n${report.length - bad.length}/${report.length} staging pages use only images from the live site (${liveSet.size} live images; ${STAGING} vs ${LIVE}).`);
+  console.log(`\n${report.length - bad.length}/${report.length} staging pages use only images from the live site and show no photo twice (${liveSet.size} live images; ${STAGING} vs ${LIVE}).`);
   if (bad.length) process.exitCode = 1;
 }
 

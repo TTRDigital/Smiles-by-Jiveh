@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { DetailItem, FaqBlock, HomeContent, Img, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
+import type { Block, DetailItem, FaqBlock, HomeContent, Img, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
 import { slugify } from "@/lib/text";
 import { richLength } from "@/lib/rich";
 import { focal } from "@/lib/data/focal";
@@ -57,22 +57,36 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   const hasProcess = rest.some((b) => b._type === "sharedBlock" && b.kind === "process");
   const baImages = heroPairs ? [] : (beforeAfter?.images ?? []);
 
-  // Photos for topics without their own: the page's live photo first, then real practice photos from the live site.
-  // Before and after photos appear only in the before and after section, never repeated here (Ben, Dec 9).
-  const practice = [images.homeConsultation, images.heroVideoPoster, images.teamCollage, images.drJivehTreating, images.teamGroup];
-  // Photos shown elsewhere on the page are not repeated in the rows (topic photos, split sections, the gallery, Why Choose).
-  const shown = t.blocks.flatMap((b) => (b._type === "splitBlock" ? [b.image.src] : b._type === "detailsBlock" ? b.items.flatMap((d) => (d.image ? [d.image.src] : [])) : []));
-  const seen = new Set([...shown, ...baImages.map((b) => b.src), WHY_PHOTO.src]);
-  // The page's other banner photos first; the banner photo itself only when it is the page's one photo.
-  const own = t.hero.images.length > 1 ? t.hero.images.slice(1) : t.hero.images;
-  const pool = [...own, ...practice].filter((im) => !isGallery(im.src) && !seen.has(im.src) && (seen.add(im.src), true));
-  let next = 0;
-  const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? pool[next++] }));
-
-  // Closing band: a real practice photo from the live site that this page does not already show (the home band's own
-  // image is a tinted graphic with shapes over it, not a photo).
-  const used = new Set([photo?.src, ...rows.map((r) => r.photo?.src), ...shown, WHY_PHOTO.src]);
-  const ctaPhoto = [images.teamGroup, images.teamCollage, images.heroVideoPoster, images.drJivehTreating, images.homeConsultation].find((im) => !used.has(im.src)) ?? photo;
+  // Photos: only live site images, and no photo twice on one page (Ben, Dec 9). Fixed first: the banner, the topics'
+  // own photos, Why Choose (Dr. Jiveh's portrait) and the before and after photos (their own section only). Then split
+  // sections keep their photo unless it is already shown, the closing band takes one, and topic rows take the rest
+  // (a topic becomes a text row when none are left).
+  const used = new Set<string>([
+    WHY_PHOTO.src,
+    ...t.hero.images.slice(0, 1).map((im) => im.src),
+    ...(heroPairs ?? []).map((im) => im.src),
+    ...baImages.map((im) => im.src),
+    ...details.flatMap((d) => (d.image ? [d.image.src] : [])),
+  ]);
+  const spare = [...t.hero.images.slice(1), images.homeConsultation, images.heroVideoPoster, images.teamCollage, images.drJivehTreating, images.hygienistTreating, images.teamGroup].filter(
+    (im) => !isGallery(im.src),
+  );
+  const take = () => {
+    const im = spare.find((x) => !used.has(x.src));
+    if (im) used.add(im.src);
+    return im;
+  };
+  const splitPhoto = new Map<Block, Img>();
+  for (const b of t.blocks) {
+    if (b._type !== "splitBlock") continue;
+    if (!used.has(b.image.src)) used.add(b.image.src);
+    else {
+      const im = take();
+      if (im) splitPhoto.set(b, im);
+    }
+  }
+  const ctaPhoto = take();
+  const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? take() }));
 
   const nav = [
     { id: "overview", label: t.hero.eyebrow || t.title },
@@ -145,7 +159,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         if (b._type === "sharedBlock" && b.kind === "whyChooseUs") return <WhyChooseUs key={key} id="why-choose" data={shared.whyChooseUs} photo={WHY_PHOTO} />;
         if (b._type === "sharedBlock" && b.kind === "process") return <ProcessTimeline key={key} id="process" data={shared.process} showCtas={!b.hideButtons} />;
         if (b._type === "cardsBlock") return <CardsSection key={key} block={b} />;
-        if (b._type === "splitBlock") return <SplitSection key={key} block={b} />;
+        if (b._type === "splitBlock") return <SplitSection key={key} block={splitPhoto.has(b) ? { ...b, image: splitPhoto.get(b)! } : b} />;
         return null;
       })}
 
