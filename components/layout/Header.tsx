@@ -9,7 +9,13 @@ import type { Cta, Img, NavItem } from "@/lib/types";
 
 type Props = { nav: NavItem[]; cta: Cta; phone: string; phoneHref: string; address: string; mapsUrl?: string; logo: Img };
 
-const isActive = (item: NavItem, path: string) => (item.href === "/" ? path === "/" : item.href === path || !!item.children?.some((c) => c.href === path));
+/** One form for every path: no trailing slash, no /index ("" for home). The server can see /dental-implants and the
+    browser /dental-implants/ (Vercel's on-demand render in preview mode); compared raw, the menu disagreed (React #418). */
+const norm = (p: string | null | undefined) => (p ?? "/").split(/[?#]/)[0].replace(/\/index$/, "").replace(/\/+$/, "");
+const isActive = (item: NavItem, path: string) => {
+  const here = norm(path);
+  return norm(item.href) === here || !!item.children?.some((c) => norm(c.href) === here);
+};
 
 /**
  * Slim spruce top bar (address, phone), then the ivory header row that stays
@@ -138,11 +144,12 @@ function DesktopItem({ item, active, path }: { item: NavItem; active: boolean; p
   const link = (
     <Link
       href={item.href}
-      aria-current={item.href === path ? "page" : undefined}
+      aria-current={norm(item.href) === norm(path) ? "page" : undefined}
       className={`relative flex h-full items-center whitespace-nowrap px-[2px] text-[12px] font-bold uppercase tracking-[0.06em] text-nav transition-colors hover:text-teal-deep 2xl:px-[3px] 2xl:tracking-[0.14em] ${active ? "text-teal-deep" : ""}`}
     >
       {item.label}
-      {active ? <span aria-hidden="true" className="absolute inset-x-0 bottom-[24px] h-px bg-teal-soft" /> : null}
+      {/* Always rendered and only shown when active, so the menu's HTML is the same on the server and in the browser. */}
+      <span aria-hidden="true" className={`absolute inset-x-0 bottom-[24px] h-px bg-teal-soft ${active ? "" : "opacity-0"}`} />
     </Link>
   );
 
@@ -171,8 +178,8 @@ function DesktopItem({ item, active, path }: { item: NavItem; active: boolean; p
           <li key={c.href + c.label}>
             <Link
               href={c.href}
-              aria-current={c.href === path ? "page" : undefined}
-              className={`block rounded-xl px-4 py-2.5 text-[14px] leading-snug transition-colors hover:bg-cream hover:text-teal-deep ${c.href === path ? "bg-cream text-teal-deep" : "text-ink"}`}
+              aria-current={norm(c.href) === norm(path) ? "page" : undefined}
+              className={`block rounded-xl px-4 py-2.5 text-[14px] leading-snug transition-colors hover:bg-cream hover:text-teal-deep ${norm(c.href) === norm(path) ? "bg-cream text-teal-deep" : "text-ink"}`}
             >
               {c.label}
             </Link>
@@ -253,8 +260,8 @@ function MobileMenu({
                         <ul className="min-h-0 pb-3">
                           {item.children.map((c) => (
                             <li key={c.href + c.label}>
-                              <Link href={c.href} className={`flex items-center gap-3 py-2 pl-1 text-[15px] font-medium ${c.href === path ? "text-teal-deep" : "text-body"}`}>
-                                <span aria-hidden="true" className={`h-px shrink-0 bg-teal-soft ${c.href === path ? "w-6" : "w-3"}`} />
+                              <Link href={c.href} className={`flex items-center gap-3 py-2 pl-1 text-[15px] font-medium ${norm(c.href) === norm(path) ? "text-teal-deep" : "text-body"}`}>
+                                <span aria-hidden="true" className={`h-px shrink-0 bg-teal-soft ${norm(c.href) === norm(path) ? "w-6" : "w-3"}`} />
                                 {c.label}
                               </Link>
                             </li>
