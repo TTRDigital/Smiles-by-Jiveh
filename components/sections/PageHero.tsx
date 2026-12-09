@@ -43,7 +43,7 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
       </Slider>
     ) : imgs[0] ? (
       // The photo at its own shape, never cropped (Kia, Dec 9: no face is ever cut off).
-      <FramedPhoto img={imgs[0]} alt={imgs[0].alt || hero.heading} priority cap="clamp(420px, 60vh, 680px)" className={cls} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" />
+      <FramedPhoto img={imgs[0]} alt={imgs[0].alt || hero.heading} priority cap="clamp(380px, 50vh, 560px)" className={cls} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" />
     ) : null;
 
   return (

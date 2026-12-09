@@ -16,7 +16,7 @@ export function SplitSection({ block }: { block: SplitBlock }) {
   // Portrait photos get the narrower column so they are never stretched past their own resolution.
   const portrait = (block.image.height ?? 0) > (block.image.width ?? 0);
   return (
-    <section aria-label={block.heading} className="container-x py-6 md:py-10">
+    <section aria-label={block.heading} className="container-x py-4 md:py-6">
       <div className={`grid items-center overflow-hidden rounded-[var(--radius-panel)] bg-mist ${portrait ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"}`}>
         {/* The photo at its own shape, never cropped (Kia, Dec 9: no face is ever cut off). */}
         <div className="p-4 md:p-6">

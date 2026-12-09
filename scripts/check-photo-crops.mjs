@@ -6,8 +6,8 @@
  * every clipping parent). Two rules:
  *  1. People photos (lib/data/people-photos.json): the photo's keep box (every face with hair and chin, set by eye;
  *     the whole photo when it has none) must be fully visible. Cropping background outside the box is fine.
- *  2. No photo taller than 70% of the screen (--tall=0.7). The full-screen home banner (data-full-bleed) is meant to
- *     fill the screen and only has to keep its faces.
+ *  2. No photo taller than 70% of the screen (--tall=0.7), measured on the img element cut to what shows, after load
+ *     plus 2 seconds. The full-screen home banner (data-full-bleed): no taller than 85%.
  * The before and after slider shows halves of one pair file by design: its height counts, its crop doesn't.
  * Not checked: the Google reviews widget, the header, footer and nav.
  *
@@ -120,6 +120,8 @@ async function main() {
         while (next < list.length) {
           const path = list[next++];
           await page.goto(STAGING + path, { waitUntil: "load", timeout: 60000 }).catch(() => {});
+          // As a reviewer sees it: after load and 2 seconds (fonts, client components, late layout).
+          await page.waitForTimeout(2000);
           for (let i = 0; i < 80; i++) {
             const done = await page.evaluate(() => (window.scrollBy(0, 700), window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2));
             await page.waitForTimeout(50);
@@ -138,9 +140,11 @@ async function main() {
               const miss = [k[0] < m.seen[0] - tol && "left", k[1] < m.seen[1] - tol && "top", k[2] > m.seen[2] + tol && "right", k[3] > m.seen[3] + tol && "bottom"].filter(Boolean);
               if (miss.length) flags.push({ path, width: w, name, rule: `keep box cut at the ${miss.join(", ")} (shows ${m.seen.map((v) => v.toFixed(2)).join(",")}, keep ${k.join(",")})`, where });
             }
-            // Rule 2: no photo taller than 70% of the screen (the full-screen home banner excepted).
-            const limit = TALL * (VIEWPORT_H[w] ?? 900);
-            if (!m.fullBleed && m.shownHeight > limit) flags.push({ path, width: w, name, rule: `${Math.round(m.shownHeight)}px tall, over ${Math.round(limit)}px (${TALL * 100}% of the screen)`, where });
+            // Rule 2: no photo taller than 70% of the screen; the full-screen home banner no more than 85%. Measured on the
+            // img element itself, cut to what its clipping parents let show (not on its frame).
+            const share = m.fullBleed ? 0.85 : TALL;
+            const limit = share * (VIEWPORT_H[w] ?? 900);
+            if (m.shownHeight > limit + 1) flags.push({ path, width: w, name, rule: `${Math.round(m.shownHeight)}px tall, over ${Math.round(limit)}px (${Math.round(share * 100)}% of the screen)`, where });
           }
         }
         await page.close();

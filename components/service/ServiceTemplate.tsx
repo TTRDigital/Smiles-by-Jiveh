@@ -234,7 +234,7 @@ function ServiceHero({
         {pairs ? (
           <BeforeAfterCompare images={pairs} label={pairsLabel} priority />
         ) : photo ? (
-          <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority cap="clamp(420px, 60vh, 680px)" sizes={wide ? "(min-width: 1340px) 1296px, 100vw" : "(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw"} />
+          <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority cap="clamp(380px, 50vh, 560px)" minRatio={wide ? 16 / 7 : undefined} sizes={wide ? "(min-width: 1340px) 1296px, 100vw" : "(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw"} />
         ) : null}
       </div>
       {trust.length ? (
@@ -288,7 +288,7 @@ function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string;
 /** Closing call: the home page's closing words and buttons on the deep teal, beside a real practice photo. */
 function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img }) {
   return (
-    <section aria-label={band.heading} className="py-8 md:py-12">
+    <section aria-label={band.heading} className="py-6 md:py-8">
       <div className="container-x">
         <div className="on-dark teal-base grid overflow-hidden rounded-[var(--radius-panel)] text-ivory lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
           {photo ? (

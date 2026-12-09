@@ -464,7 +464,8 @@
 .hero {
   display: flex;
   align-items: flex-end;
-  height: calc(100svh - 68px);
+  /* At most 85% of the screen, so the headline and the next section show (TTR-4036). */
+  height: min(calc(100svh - 68px), 85svh);
   min-height: 540px;
   max-height: 960px;
 }
@@ -565,7 +566,7 @@
 }
 @media (min-width: 1280px) and (orientation: landscape) {
   .hero {
-    height: calc(100svh - 122px);
+    height: min(calc(100svh - 122px), 85svh);
   }
 }
 
@@ -575,7 +576,8 @@
 .framed {
   --cap: 70svh;
   aspect-ratio: var(--r);
-  width: min(100%, calc(var(--cap) * var(--r) / var(--fh)));
+  /* Narrow enough that the keep box (a fraction --fh of the photo's height, at the photo's own shape --ro) fits the cap. */
+  width: min(100%, calc(var(--cap) * var(--ro, var(--r)) / var(--fh)));
   max-height: var(--cap);
 }
 @media (min-width: 1024px) {

@@ -23,6 +23,7 @@ export function FramedPhoto({
   cap = "70svh",
   priority = false,
   radius = "var(--radius-panel)",
+  minRatio,
   className = "",
 }: {
   img: Img;
@@ -32,13 +33,18 @@ export function FramedPhoto({
   cap?: string;
   priority?: boolean;
   radius?: string;
+  /** A frame at least this wide for its height (e.g. 16 / 7 for a group photo in a banner): crops above and below the keep box. */
+  minRatio?: number;
   className?: string;
 }) {
-  const ratio = img.width && img.height ? img.width / img.height : 4 / 3;
+  const own = img.width && img.height ? img.width / img.height : 4 / 3;
   const box = keepBoxes[photoKey(img.src)] ?? [0, 0, 1, 1];
   const [x0, y0, x1, y1] = box;
   const fw = Math.max(0.01, x1 - x0);
   const fh = Math.max(0.01, y1 - y0);
+  // A wider frame shows own/ratio of the photo's height: never less than the keep box needs.
+  // (minRatio applies to wide photos only, a group in a banner: 1.9:1 and wider. A 4% margin keeps the box clear of the frame edge.)
+  const ratio = minRatio && own >= 1.9 && minRatio > own ? Math.max(own, Math.min(minRatio, own / Math.min(1, fh + 0.04))) : own;
   const pos = (start: number, size: number) => (size >= 0.999 ? 50 : (start / (1 - size)) * 100);
   return (
     <div
@@ -46,6 +52,7 @@ export function FramedPhoto({
       style={
         {
           "--r": String(ratio),
+          "--ro": String(own),
           "--fh": String(fh),
           "--cap-lg": cap,
           borderRadius: radius,

@@ -142,7 +142,7 @@ export function Process({ data, showCtas = true }: { data: SharedSections["proce
 export function ReviewsCard({ data, settings, reviews, id }: { data: SharedSections["testimonials"]; settings: SiteSettings; reviews: Testimonial[]; id?: string }) {
   return (
     // data-live-images-ignore: the widget's reviewer photos are Google's, not the page's (scripts/compare-live-images.mjs).
-    <section id={id} aria-label={data.heading} data-live-images-ignore="" className="container-x scroll-mt-28 py-10 md:py-12">
+    <section id={id} aria-label={data.heading} data-live-images-ignore="" className="container-x scroll-mt-28 py-8 md:py-8">
       <div>
         <div className="mx-auto max-w-[760px] text-center">
           <Pill centered>{data.eyebrow}</Pill>
