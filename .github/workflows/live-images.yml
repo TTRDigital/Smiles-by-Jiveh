@@ -1,7 +1,7 @@
-# TTR-4016 (Kia, Dec 9): every redesigned page must use the same images as the same page on the live
-# site (smilesbyjiveh.com). When Vercel finishes a preview deployment of the redesign branch, this
-# renders every page in the live sitemap on both sites and fails if a page's images differ.
-# Intentional exceptions: scripts/live-images-allowlist.json. Run it by hand from
+# TTR-4016 (Kia, Dec 9): no image may appear on the redesign unless it already exists somewhere on the
+# live site (smilesbyjiveh.com). When Vercel finishes a preview deployment of the redesign branch, this
+# collects every image on every live page, then fails if any page on the preview shows an image that is
+# not among them. Exceptions (kept empty): scripts/live-images-exceptions.json. Run it by hand from
 # Actions > "Live images check" > Run workflow (any preview URL).
 name: Live images check
 
@@ -32,9 +32,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - run: npm ci
 
       - name: Install Playwright (Chromium)
-        run: npm install --no-save --no-package-lock playwright@1.49.1 && npx playwright install --with-deps chromium
+        run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
 
       - name: Compare images with live
         env:
