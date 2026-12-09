@@ -23,10 +23,30 @@
     },
     {
       "source": "/((?!api/).*)",
-      "has": [{ "type": "host", "value": "smiles-by-jiveh.vercel.app" }],
-      "missing": [{ "type": "cookie", "key": "__prerender_bypass" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "smiles-by-jiveh.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "__prerender_bypass"
+        }
+      ],
       "destination": "https://smilesbyjiveh.com/$1",
       "statusCode": 301
+    },
+    {
+      "source": "/clear-aligners.html",
+      "destination": "/clear-aligners/",
+      "permanent": true
+    },
+    {
+      "source": "/clear-aligners.html/",
+      "destination": "/clear-aligners/",
+      "permanent": true
     }
   ],
   "headers": [
@@ -58,8 +78,14 @@
     {
       "source": "/(.*)",
       "missing": [
-        { "type": "host", "value": "smilesbyjiveh.com" },
-        { "type": "cookie", "key": "__prerender_bypass" }
+        {
+          "type": "host",
+          "value": "smilesbyjiveh.com"
+        },
+        {
+          "type": "cookie",
+          "key": "__prerender_bypass"
+        }
       ],
       "headers": [
         {
