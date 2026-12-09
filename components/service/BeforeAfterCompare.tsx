@@ -10,14 +10,21 @@ import type { Img } from "@/lib/types";
  * after half and uncovers the before half from the left as the handle moves. The handle is a real range input, so it
  * works with a keyboard and screen readers. The thumbnails switch cases.
  */
+/* Each view is WINDOW of the photo's height: the before from the top, the after from AFTER_FROM down (see below). */
+const WINDOW = 0.42;
+const AFTER_FROM = 0.53;
+const BEFORE = { height: `${100 / WINDOW}%`, top: 0 };
+const AFTER = { height: `${100 / WINDOW}%`, top: `${(-100 * AFTER_FROM) / WINDOW}%` };
+
 export function BeforeAfterCompare({ images, label }: { images: Img[]; label: string }) {
   const [i, setI] = useState(0);
   const [pos, setPos] = useState(50);
   const id = useId();
   const img = images[i];
   if (!img) return null;
-  // Both halves come from the same file. The seam sits between 47% and 52% of the height in these photos, so each view
-  // is an equal 47% window: the before from the top (0-47%), the after from 52% down (52-99%).
+  // Both halves come from the same file. The seam sits between 47% and 52% of the height in these photos, and one has
+  // a watermark just above it, so each view is an equal 42% window: the before from the top (0-42%), the after from
+  // 53% down (53-95%).
   const half = (which: "before" | "after", priority = false) => (
     <Image
       src={img.src}
@@ -27,12 +34,13 @@ export function BeforeAfterCompare({ images, label }: { images: Img[]; label: st
       sizes="(min-width: 1340px) 1100px, 92vw"
       priority={priority}
       draggable={false}
-      className={`absolute left-0 h-[212.77%] w-full max-w-none select-none object-cover ${which === "before" ? "top-0" : "-top-[110.64%]"}`}
+      className="absolute left-0 w-full max-w-none select-none object-cover"
+      style={which === "before" ? BEFORE : AFTER}
     />
   );
   return (
     <div>
-      <div className="photo-frame relative mx-auto aspect-[1080/635] w-full max-w-[1100px] overflow-hidden rounded-[var(--radius-panel)] bg-ink">
+      <div className="photo-frame relative mx-auto w-full max-w-[1100px] overflow-hidden rounded-[var(--radius-panel)] bg-ink" style={{ aspectRatio: `1080 / ${1350 * WINDOW}` }}>
         {half("after")}
         <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           {half("before")}
@@ -79,7 +87,7 @@ export function BeforeAfterCompare({ images, label }: { images: Img[]; label: st
                 className={`relative block h-14 w-20 overflow-hidden rounded-xl ring-offset-2 ring-offset-mist transition md:h-16 md:w-24 ${n === i ? "ring-2 ring-teal" : "opacity-60 hover:opacity-100"}`}
               >
                 {/* The after half as the thumbnail. */}
-                <Image src={im.src} alt="" width={im.width ?? 1080} height={im.height ?? 1350} sizes="96px" className="absolute -top-[110.64%] left-0 h-[212.77%] w-full max-w-none object-cover" />
+                <Image src={im.src} alt="" width={im.width ?? 1080} height={im.height ?? 1350} sizes="96px" className="absolute left-0 w-full max-w-none object-cover" style={AFTER} />
               </button>
             </li>
           ))}

@@ -232,7 +232,7 @@ function DetailRow({ item, id, photo, pair, n, flip }: { item: DetailItem; id: s
           <Image src={photo.src} alt={photo.alt || item.heading} fill sizes="(min-width: 1340px) 460px, (min-width: 768px) 40vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
           {pair ? (
             // A before and after pair (before on top): the same labelled band across the seam as the home gallery.
-            <figcaption className="absolute inset-x-0 top-[44.5%] flex h-[11%] items-center justify-between bg-ivory/95 px-4 text-[11px] font-bold uppercase tracking-[0.18em] text-teal md:px-5">
+            <figcaption className="absolute inset-x-0 top-[40.5%] flex h-[12.5%] items-center justify-between bg-ivory/95 px-4 text-[11px] font-bold uppercase tracking-[0.18em] text-teal md:px-5">
               <span>↑ Before</span>
               <span>After ↓</span>
             </figcaption>
