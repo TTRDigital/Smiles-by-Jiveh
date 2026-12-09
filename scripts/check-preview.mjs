@@ -3,8 +3,8 @@
  * TTR-4016 (Dec 9): the client reviews the redesign in preview mode, which reads Sanity DRAFTS, and a draft once
  * crashed a page there (Dental Cleanings, HTTP 500). This turns preview mode on the way the client's private link does
  * (scripts/preview-mode.mjs), loads every page of the live sitemap and of the staging sitemap at 1440 and 375, and
- * fails on any response other than 200, any uncaught page error, and any console error from the site itself
- * (third-party widgets' console noise is listed but doesn't fail).
+ * fails on any response other than 200, any uncaught page error, and ANY console error (third-party ones too).
+ * Without PREVIEW_SECRET (or PREVIEW_LINK) it says so and skips without failing.
  *
  * Usage: PREVIEW_LINK=<signed /api/preview link> node scripts/check-preview.mjs [--staging=https://...]
  *        PREVIEW_SECRET=... npm run check:preview
@@ -12,7 +12,7 @@
  */
 import { createRequire } from "node:module";
 import { execSync } from "node:child_process";
-import { enablePreview } from "./preview-mode.mjs";
+import { enablePreview, skipWithoutPreview } from "./preview-mode.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -43,12 +43,11 @@ async function sitemap(base) {
 }
 
 async function main() {
+  if (skipWithoutPreview("the page check")) return;
   const paths = args.only ? String(args.only).split(",") : [...new Set([...(await sitemap(LIVE)), ...(await sitemap(STAGING))])];
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch();
-  const own = new URL(STAGING).host;
   const failures = [];
-  const noise = [];
   for (const w of WIDTHS) {
     const ctx = await browser.newContext({ viewport: { width: w, height: w < 800 ? 812 : 900 } });
     await enablePreview(ctx, STAGING);
@@ -60,11 +59,9 @@ async function main() {
         page.on("pageerror", (e) => failures.push(`${current} @${w}: page error: ${String(e.message).slice(0, 200)}`));
         page.on("console", (m) => {
           if (m.type() !== "error") return;
+          // ANY console error fails, the site's own and third parties' alike (Kia: "I shouldn't catch that from you").
           const from = m.location()?.url || "";
-          const text = m.text().slice(0, 200);
-          // React's minified errors (#418 hydration, #441, ...) and errors from the site's own scripts fail the check.
-          if (!from || from.includes(own) || /Minified React error|Hydration/i.test(text)) failures.push(`${current} @${w}: console error: ${text}`);
-          else noise.push(`${current} @${w}: ${new URL(from).host}: ${text}`);
+          failures.push(`${current} @${w}: console error${from ? ` (${new URL(from).host})` : ""}: ${m.text().slice(0, 240)}`);
         });
         while (next < paths.length) {
           current = paths[next++];
@@ -78,7 +75,6 @@ async function main() {
     await ctx.close();
   }
   await browser.close();
-  for (const n of noise) console.log(`note  ${n}`);
   for (const f of failures) console.log(`FAIL  ${f}`);
   const bad = new Set(failures.map((f) => f.split(" @")[0]));
   console.log(`\n${paths.length - bad.size}/${paths.length} pages load in preview mode with HTTP 200 and no errors at ${WIDTHS.join(", ")} (${STAGING}).`);

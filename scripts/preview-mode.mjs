@@ -17,6 +17,16 @@ export function previewLink(base) {
   return `${base}/api/preview?path=${encodeURIComponent(path)}&exp=${exp}&sig=${sig}`;
 }
 
+/** True when preview mode can be turned on here (a link or the secret is set). */
+export const previewAvailable = () => !!(process.env.PREVIEW_LINK || process.env.PREVIEW_SECRET);
+
+/** For --preview runs without a secret: say so plainly and stop without failing (CI before the secret is added). */
+export function skipWithoutPreview(what) {
+  if (previewAvailable()) return false;
+  console.log(`SKIPPED ${what} in preview mode: PREVIEW_SECRET is not set (GitHub: Settings > Secrets and variables > Actions; TTR-4029).`);
+  return true;
+}
+
 /** Turns draft mode on in a browser context. Throws when the link is refused or sets no draft cookie. */
 export async function enablePreview(ctx, base) {
   const link = previewLink(base);

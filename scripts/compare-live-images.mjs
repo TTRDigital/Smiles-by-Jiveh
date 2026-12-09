@@ -33,7 +33,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { normalise } from "./image-names.mjs";
-import { enablePreview } from "./preview-mode.mjs";
+import { enablePreview, skipWithoutPreview } from "./preview-mode.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -180,6 +180,7 @@ function orderedUnique(list) {
 }
 
 async function main() {
+  if (args.preview && skipWithoutPreview("the live images check")) return;
   const exceptions = existsSync(EXCEPTIONS_FILE) ? JSON.parse(readFileSync(EXCEPTIONS_FILE, "utf8")).images || {} : {};
   const livePaths = await sitemapPaths(LIVE);
   const stagingPaths = ONLY || orderedUnique([...livePaths, ...(await sitemapPaths(STAGING))]);

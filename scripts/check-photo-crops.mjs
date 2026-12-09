@@ -17,7 +17,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { normalise } from "./image-names.mjs";
-import { enablePreview } from "./preview-mode.mjs";
+import { enablePreview, skipWithoutPreview } from "./preview-mode.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -96,6 +96,7 @@ function measure() {
 }
 
 async function main() {
+  if (args.preview && skipWithoutPreview("the crop check")) return;
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch();
   const list = await paths();
