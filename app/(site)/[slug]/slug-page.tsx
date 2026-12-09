@@ -30,23 +30,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 /* Service pages that also show the home page's Before and After gallery (same photos, heading and labels), placed
-   right after the page's main treatment content (its first details section): the cosmetic and reconstructive pages.
-   Not Dental Veneers, whose banner already shows these same photos, nor the general dentistry pages. */
-const beforeAfterPages = new Set([
-  "cosmetic-dentistry",
-  "teeth-whitening-treatment",
-  "smile-makeovers",
-  "invisalign",
-  "clear-aligners",
-  "reconstructive-dentistry",
-  "dental-implants",
-  "all-on-x-full-arch-restoration",
-  "dental-crowns",
-  "dental-bridges",
-  "dentures",
-  "full-mouth-reconstruction",
-  "worn-teeth-rehabilitation",
-]);
+   right after the page's main treatment content (its first details section).
+   Empty since Dec 9 (Kia, TTR-4016): each page uses only the images the same page has on the live site, and no live
+   service page shows this gallery. Add a slug back only with its photos in scripts/live-images-allowlist.json. */
+const beforeAfterPages = new Set<string>([]);
 
 const hubs = { general: "/general-dentistry/", cosmetic: "/cosmetic-dentistry/", restorative: "/reconstructive-dentistry/" } as const;
 const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry", restorative: "Reconstructive Dentistry" } as const;
