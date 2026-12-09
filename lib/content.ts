@@ -1,3 +1,4 @@
+import { safeTreatment } from "@/lib/safe-content";
 import "server-only";
 import { cache } from "react";
 import { sanityFetch } from "@/lib/sanity/fetch";
@@ -103,7 +104,8 @@ export const getTreatments = cache(async (): Promise<Treatment[]> => {
     return base ? merge(base, c) : merge({ ...fallbackTreatments[0], blocks: [], slug: c.slug ?? "" }, c);
   });
   const missing = fallbackTreatments.filter((f) => !cms.some((c) => c.slug === f.slug));
-  return [...merged, ...missing].sort((a, b) => a.order - b.order);
+  // Half-filled content (drafts above all) is made safe to render: no page may crash on it (Dental Cleanings, Dec 9).
+  return [...merged, ...missing].map(safeTreatment).sort((a, b) => a.order - b.order);
 });
 
 export async function getTreatment(slug: string) {

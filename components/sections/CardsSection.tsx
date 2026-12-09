@@ -18,7 +18,7 @@ export function CardsSection({ block }: { block: CardsBlock }) {
         </ReadMore>
         {block.subheading ? <h3 className="mt-8 text-[24px] italic text-teal md:text-[28px]">{block.subheading}</h3> : null}
       </div>
-      {block.cards.length ? (
+      {block.cards?.length ? (
         block.layout === "list" ? (
           <ul className="mx-auto mt-12 grid max-w-[1150px] gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
             {block.cards.map((c) => (

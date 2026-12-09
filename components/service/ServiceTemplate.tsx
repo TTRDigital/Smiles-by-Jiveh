@@ -4,6 +4,7 @@ import { slugify } from "@/lib/text";
 import { richLength } from "@/lib/rich";
 import { focal } from "@/lib/data/focal";
 import { images } from "@/lib/data/images";
+import { photoKey } from "@/lib/safe-content";
 import { faqSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/Button";
 import { Display } from "@/components/ui/Display";
@@ -45,7 +46,7 @@ type Props = {
 };
 
 /** Dr. Jiveh's before and after pairs from the live home gallery (and Dental Veneers' banner). */
-const isGallery = (src: string) => src.includes("/before-after/smile-") || src.includes("/before-after/veneers-mobile-");
+const isGallery = (src: string) => /^before-after\/(smile|veneers-mobile)-/.test(photoKey(src));
 
 export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand }: Props) {
   // Dental Veneers: its live banner is the before and after pairs, so its hero is the compare slider (no second gallery).
@@ -62,25 +63,22 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   // own photos, Why Choose (Dr. Jiveh's portrait) and the before and after photos (their own section only). Then split
   // sections keep their photo unless it is already shown, the closing band takes one, and topic rows take the rest
   // (a topic becomes a text row when none are left).
-  const used = new Set<string>([
-    WHY_PHOTO.src,
-    ...t.hero.images.slice(0, 1).map((im) => im.src),
-    ...(heroPairs ?? []).map((im) => im.src),
-    ...baImages.map((im) => im.src),
-    ...details.flatMap((d) => (d.image ? [d.image.src] : [])),
-  ]);
+  // Keyed by photo file, so the local and the Sanity copy of one photo count as the same photo (preview mode).
+  const used = new Set<string>(
+    [WHY_PHOTO, ...t.hero.images.slice(0, 1), ...(heroPairs ?? []), ...baImages, ...details.flatMap((d) => (d.image ? [d.image] : []))].map((im) => photoKey(im.src)),
+  );
   const spare = [...t.hero.images.slice(1), images.homeConsultation, images.heroVideoPoster, images.teamCollage, images.drJivehTreating, images.hygienistTreating, images.teamGroup].filter(
     (im) => !isGallery(im.src),
   );
   const take = () => {
-    const im = spare.find((x) => !used.has(x.src));
-    if (im) used.add(im.src);
+    const im = spare.find((x) => !used.has(photoKey(x.src)));
+    if (im) used.add(photoKey(im.src));
     return im;
   };
   const splitPhoto = new Map<Block, Img>();
   for (const b of t.blocks) {
     if (b._type !== "splitBlock") continue;
-    if (!used.has(b.image.src)) used.add(b.image.src);
+    if (!used.has(photoKey(b.image.src))) used.add(photoKey(b.image.src));
     else {
       const im = take();
       if (im) splitPhoto.set(b, im);
