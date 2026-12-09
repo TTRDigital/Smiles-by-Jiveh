@@ -50,6 +50,15 @@ jobs:
           STAGING_URL: ${{ github.event.deployment_status.target_url || github.event.deployment_status.environment_url || inputs.staging_url }}
         run: node scripts/check-photo-crops.mjs
 
+      # Preview (draft) mode, as the client reviews it. Runs once PREVIEW_SECRET (the site's preview secret, the same
+      # value as in Vercel) is added under Settings > Secrets and variables > Actions; skipped until then.
+      - name: Preview mode (drafts) - every page loads, images and crops
+        if: always() && env.PREVIEW_SECRET != ''
+        env:
+          PREVIEW_SECRET: ${{ secrets.PREVIEW_SECRET }}
+          STAGING_URL: ${{ github.event.deployment_status.target_url || github.event.deployment_status.environment_url || inputs.staging_url }}
+        run: npm run check:preview
+
       - name: Report
         if: always()
         run: test -f live-images.md && cat live-images.md >> "$GITHUB_STEP_SUMMARY" || true

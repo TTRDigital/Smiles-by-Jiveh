@@ -9,13 +9,15 @@
  * one pair file by design, and its thumbnails; the Google reviews widget. No face detection: the people list says
  * which photos have people, and the crop is measured on the whole photo.
  *
- * Usage: node scripts/check-photo-crops.mjs [--staging=https://...] [--only=/a/,/b/] [--widths=375,390,1440]
+ * Usage: node scripts/check-photo-crops.mjs [--staging=https://...] [--only=/a/,/b/] [--widths=375,390,1440] [--preview]
+ *        (--preview: in preview/draft mode; needs PREVIEW_LINK or PREVIEW_SECRET, see scripts/preview-mode.mjs)
  *        npm run check:photo-crops
  */
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { normalise } from "./image-names.mjs";
+import { enablePreview } from "./preview-mode.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -100,6 +102,7 @@ async function main() {
   const flags = [];
   for (const w of WIDTHS) {
     const ctx = await browser.newContext({ viewport: { width: w, height: w < 800 ? 812 : 900 } });
+    if (args.preview) await enablePreview(ctx, STAGING);
     let next = 0;
     await Promise.all(
       Array.from({ length: Number(args.concurrency || 5) }, async () => {

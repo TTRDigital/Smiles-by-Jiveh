@@ -24,7 +24,8 @@
  *
  * Usage:
  *   node scripts/compare-live-images.mjs [--staging=https://...] [--live=https://smilesbyjiveh.com]
- *        [--only=/a/,/b/] [--json=report.json] [--md=report.md] [--concurrency=6]
+ *        [--only=/a/,/b/] [--json=report.json] [--md=report.md] [--concurrency=6] [--preview]
+ *   --preview: staging in preview (draft) mode; needs PREVIEW_LINK or PREVIEW_SECRET (scripts/preview-mode.mjs).
  *   npm run check:live-images        (exits 1 when any staging image is not on live)
  * Env: STAGING_URL, LIVE_URL work in place of the flags.
  */
@@ -32,6 +33,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { normalise } from "./image-names.mjs";
+import { enablePreview } from "./preview-mode.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -184,6 +186,8 @@ async function main() {
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  // --preview: staging in draft (preview) mode, as the client sees it (the cookie only applies to the staging host).
+  if (args.preview) await enablePreview(ctx, STAGING);
   const live = await renderAll(ctx, LIVE, livePaths, "live");
   const staging = await renderAll(ctx, STAGING, stagingPaths, "staging");
   await browser.close();
