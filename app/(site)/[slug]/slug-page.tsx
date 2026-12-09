@@ -4,12 +4,8 @@ import { getContentPage, getContentPages, getHome, getShared, getSiteSettings, g
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, treatmentSchema } from "@/lib/schema";
 import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
-import { PageHero } from "@/components/sections/PageHero";
-import { Blocks } from "@/components/sections/Blocks";
 import { ContentPageArticle } from "@/components/pages/ContentPageArticle";
-import { HomeBeforeAfter } from "@/components/home/HomeSections";
-import { ServiceTemplate, WHY_PHOTO } from "@/components/service/ServiceTemplate";
-import type { Block } from "@/lib/types";
+import { ServiceTemplate } from "@/components/service/ServiceTemplate";
 
 /*
  * Every treatment page lives at the site root (/dental-implants/), as on the old WordPress site.
@@ -50,13 +46,6 @@ const beforeAfterPages = new Set([
   "worn-teeth-rehabilitation",
 ]);
 
-/* The new service page template (TTR-4016 part 4), on these pages first for Ben's and Kia's review; then every service page. */
-const newTemplatePages = new Set(["reconstructive-dentistry", "teeth-whitening-treatment"]);
-
-/* Every service page shows the Google reviews (TTR-4016 part 3): added at the end when the page has none. */
-const withReviews = (blocks: Block[]): Block[] =>
-  blocks.some((b) => b._type === "sharedBlock" && b.kind === "testimonials") ? blocks : [...blocks, { _type: "sharedBlock", kind: "testimonials" }];
-
 const hubs = { general: "/general-dentistry/", cosmetic: "/cosmetic-dentistry/", restorative: "/reconstructive-dentistry/" } as const;
 const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry", restorative: "Reconstructive Dentistry" } as const;
 
@@ -68,20 +57,8 @@ export default async function SlugPage(props: Props) {
     if (!page) notFound();
     return <ContentPageArticle page={page} />;
   }
+  // Every service page uses the new template (TTR-4016 part 4; Ben's go, Dec 9). The Google reviews are part of it.
   const ba = beforeAfterPages.has(slug) && home.beforeAfter.images.length ? home.beforeAfter : null;
-  if (newTemplatePages.has(slug)) {
-    return (
-      <>
-        <SeoSchema seo={t.seo} fallback={treatmentSchema(t, `/${slug}/`)} />
-        <JsonLd data={breadcrumbSchema(hubs[t.category] === `/${slug}/` ? [{ name: t.title, path: `/${slug}/` }] : [{ name: hubNames[t.category], path: hubs[t.category] }, { name: t.title, path: `/${slug}/` }])} />
-        <ServiceTemplate t={t} shared={shared} settings={settings} reviews={reviews} beforeAfter={ba} ctaBand={home.ctaBand} />
-      </>
-    );
-  }
-  const blocks = withReviews(t.blocks);
-  // Why Choose: Dr. Jiveh's portrait, as on the new template.
-  const photo = WHY_PHOTO;
-  const split = ba ? blocks.findIndex((b) => b._type === "detailsBlock") + 1 : blocks.length;
   const path = `/${slug}/`;
   const crumbs =
     hubs[t.category] === path
@@ -94,10 +71,7 @@ export default async function SlugPage(props: Props) {
     <>
       <SeoSchema seo={t.seo} fallback={treatmentSchema(t, path)} />
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <PageHero hero={t.hero} />
-      <Blocks blocks={blocks.slice(0, split)} shared={shared} settings={settings} reviews={reviews} photo={photo} />
-      {ba ? <HomeBeforeAfter data={ba} /> : null}
-      {split < blocks.length ? <Blocks blocks={blocks.slice(split)} shared={shared} settings={settings} reviews={reviews} photo={photo} /> : null}
+      <ServiceTemplate t={t} shared={shared} settings={settings} reviews={reviews} beforeAfter={ba} galleryText={home.beforeAfter} ctaBand={home.ctaBand} />
     </>
   );
 }

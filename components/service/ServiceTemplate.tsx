@@ -38,24 +38,34 @@ type Props = {
   settings: SiteSettings;
   reviews: Testimonial[];
   beforeAfter: HomeContent["beforeAfter"] | null;
+  /** The home gallery's heading and eyebrow, for a page whose own banner is Dr. Jiveh's before and after photos. */
+  galleryText: HomeContent["beforeAfter"];
   ctaBand: HomeContent["ctaBand"];
 };
 
-export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, ctaBand }: Props) {
-  const photo = t.hero.images[0];
+/** Dr. Jiveh's before and after pairs from the live home gallery (and Dental Veneers' banner). */
+const isGallery = (src: string) => src.includes("/before-after/smile-") || src.includes("/before-after/veneers-mobile-");
+
+export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand }: Props) {
+  // Dental Veneers: its live banner is the before and after pairs, so its hero is the compare slider (no second gallery).
+  const heroPairs = t.hero.images.length > 0 && t.hero.images.every((im) => isGallery(im.src)) ? t.hero.images : null;
+  const photo = heroPairs ? undefined : t.hero.images[0];
   const details = t.blocks.flatMap((b) => (b._type === "detailsBlock" ? b.items : []));
   const faq = t.blocks.find((b): b is FaqBlock => b._type === "faqBlock" && b.items.length > 0);
   const rest = t.blocks.filter((b) => b._type !== "detailsBlock" && b._type !== "faqBlock" && !(b._type === "sharedBlock" && b.kind === "testimonials"));
   const hasWhy = rest.some((b) => b._type === "sharedBlock" && b.kind === "whyChooseUs");
   const hasProcess = rest.some((b) => b._type === "sharedBlock" && b.kind === "process");
-  const baImages = beforeAfter?.images ?? [];
+  const baImages = heroPairs ? [] : (beforeAfter?.images ?? []);
 
   // Photos for topics without their own: the page's live photo first, then real practice photos from the live site.
   // Before and after photos appear only in the before and after section, never repeated here (Ben, Dec 9).
   const practice = [images.homeConsultation, images.heroVideoPoster, images.teamCollage, images.drJivehTreating, images.teamGroup];
-  const gallery = (src: string) => src.includes("/before-after/smile-") || src.includes("/before-after/veneers-mobile-");
-  const seen = new Set([...details.flatMap((d) => (d.image ? [d.image.src] : [])), ...baImages.map((b) => b.src), WHY_PHOTO.src]);
-  const pool = [...t.hero.images, ...practice].filter((im) => !gallery(im.src) && !seen.has(im.src) && (seen.add(im.src), true));
+  // Photos shown elsewhere on the page are not repeated in the rows (topic photos, split sections, the gallery, Why Choose).
+  const shown = t.blocks.flatMap((b) => (b._type === "splitBlock" ? [b.image.src] : b._type === "detailsBlock" ? b.items.flatMap((d) => (d.image ? [d.image.src] : [])) : []));
+  const seen = new Set([...shown, ...baImages.map((b) => b.src), WHY_PHOTO.src]);
+  // The page's other banner photos first; the banner photo itself only when it is the page's one photo.
+  const own = t.hero.images.length > 1 ? t.hero.images.slice(1) : t.hero.images;
+  const pool = [...own, ...practice].filter((im) => !isGallery(im.src) && !seen.has(im.src) && (seen.add(im.src), true));
   let next = 0;
   const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? pool[next++] }));
 
@@ -73,7 +83,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, cta
 
   return (
     <>
-      <ServiceHero t={t} photo={photo} settings={settings} shared={shared} />
+      <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} settings={settings} shared={shared} />
 
       <div className="container-x">
         <div className="grid gap-10 border-t border-line pt-14 md:pt-20 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16 xl:gap-24">
@@ -162,7 +172,21 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, cta
 }
 
 /** Split hero: the H1 and two buttons beside the page's photo, large; under them a strip of figures the site already states. */
-function ServiceHero({ t, photo, settings, shared }: { t: Treatment; photo?: Img; settings: SiteSettings; shared: SharedSections }) {
+function ServiceHero({
+  t,
+  photo,
+  pairs,
+  pairsLabel,
+  settings,
+  shared,
+}: {
+  t: Treatment;
+  photo?: Img;
+  pairs: Img[] | null;
+  pairsLabel: string;
+  settings: SiteSettings;
+  shared: SharedSections;
+}) {
   const ratio = photo?.width && photo?.height ? Math.max(0.8, Math.min(1.25, photo.width / photo.height)) : 1;
   const stats = whyStats(shared.whyChooseUs);
   // No review count: a typed-in number goes stale against Google (Ben, Dec 9).
@@ -172,7 +196,7 @@ function ServiceHero({ t, photo, settings, shared }: { t: Treatment; photo?: Img
   ];
   return (
     <section aria-label={t.hero.heading} className="container-x pb-12 pt-6 md:pb-16 md:pt-12">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 xl:gap-20">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 xl:gap-20">
         <div>
           <Pill>{t.hero.eyebrow}</Pill>
           <Display as="h1" text={t.hero.heading} className="mt-6 text-[38px] leading-[1.06] md:text-[58px] lg:text-[54px] xl:text-[64px] xl:leading-[1.03]" statementClassName="md:text-[48px]!" />
@@ -187,7 +211,9 @@ function ServiceHero({ t, photo, settings, shared }: { t: Treatment; photo?: Img
             </Button>
           </div>
         </div>
-        {photo ? (
+        {pairs ? (
+          <BeforeAfterCompare images={pairs} label={pairsLabel} />
+        ) : photo ? (
           <div className="photo-frame relative w-full overflow-hidden rounded-[var(--radius-panel)]" style={{ aspectRatio: String(ratio) }}>
             <Image src={photo.src} alt={photo.alt || t.hero.heading} fill priority fetchPriority="high" sizes="(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw" className="object-cover" style={{ objectPosition: focal(photo.src) }} />
           </div>

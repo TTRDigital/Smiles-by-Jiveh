@@ -75,7 +75,7 @@ export function BeforeAfterCompare({ images, label }: { images: Img[]; label: st
         />
       </div>
       {images.length > 1 ? (
-        <ul aria-label={`${label}: cases`} className="mx-auto mt-6 flex max-w-[1100px] justify-center gap-3 md:mt-8 md:gap-4">
+        <ul aria-label={`${label}: cases`} className="mx-auto mt-6 flex max-w-[1100px] flex-wrap justify-center gap-3 md:mt-8 md:gap-4">
           {images.map((im, n) => (
             <li key={im.src}>
               <button
@@ -86,7 +86,7 @@ export function BeforeAfterCompare({ images, label }: { images: Img[]; label: st
                   setI(n);
                   setPos(50);
                 }}
-                className={`relative block h-14 w-20 overflow-hidden rounded-xl ring-offset-2 ring-offset-mist transition md:h-16 md:w-24 ${n === i ? "ring-2 ring-teal" : "opacity-60 hover:opacity-100"}`}
+                className={`relative block h-12 w-16 overflow-hidden rounded-xl ring-offset-2 ring-offset-mist transition sm:h-14 sm:w-20 md:h-16 md:w-24 ${n === i ? "ring-2 ring-teal" : "opacity-60 hover:opacity-100"}`}
               >
                 {/* The after half as the thumbnail. */}
                 <Image src={im.src} alt="" width={im.width ?? 1080} height={im.height ?? 1350} sizes="96px" className="absolute left-0 w-full max-w-none object-cover" style={AFTER} />
