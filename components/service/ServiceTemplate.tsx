@@ -96,10 +96,11 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   ];
 
   const [lead, ...more] = t.hero.text;
+  const { intro, rest: leadRest } = splitLead(lead);
 
   return (
     <>
-      <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} settings={settings} shared={shared} />
+      <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} intro={intro} settings={settings} shared={shared} />
 
       <div className="container-x">
         <div className="grid gap-8 border-t border-line pt-8 md:pt-12 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16 xl:gap-24">
@@ -120,7 +121,12 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
 
           <div className="min-w-0">
             <section id="overview" aria-label={t.hero.eyebrow || t.title} className="scroll-mt-28">
-              {lead ? <RichText value={[lead]} className="max-w-[860px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]" /> : null}
+              {/* The lead's first sentence is the hero's intro line; the rest of it continues here (never shown twice). */}
+              {intro !== undefined ? (
+                leadRest ? <p className="max-w-[860px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]">{leadRest}</p> : null
+              ) : lead ? (
+                <RichText value={[lead]} className="max-w-[860px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]" />
+              ) : null}
               {more.length ? (
                 <ReadMore fold={richLength(more) > 200} height={120} className="mt-6 max-w-[760px]">
                   <RichText value={more} className="text-[15px] leading-[1.8] md:text-[16px] [&_p]:mb-4" />
@@ -188,11 +194,28 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
 }
 
 /** Split hero: the H1 and two buttons beside the page's photo, large; under them a strip of figures the site already states. */
+/**
+ * The lead's first sentence as the hero's intro line, and the rest of the lead for the overview below, so no sentence
+ * shows twice. Only when the lead is one plain paragraph (no links or styled words); otherwise no intro line.
+ */
+export function splitLead(lead: Treatment["hero"]["text"][number] | undefined): { intro?: string; rest?: string } {
+  const b = lead as { _type?: string; style?: string; children?: { text?: string; marks?: string[] }[] } | undefined;
+  if (!b || b._type !== "block" || (b.style && b.style !== "normal") || !b.children?.length) return {};
+  if (b.children.some((c) => (c.marks ?? []).length)) return {};
+  const text = b.children.map((c) => c.text ?? "").join("").trim();
+  const m = text.match(/^(.+?(?<!\b(?:Dr|Mr|Mrs|Ms|St))[.!?])\s+(\S[\s\S]*)$/);
+  return m ? { intro: m[1], rest: m[2] } : { intro: text, rest: "" };
+}
+
+/** Which hero design (TTR-4036 options for Ben): "A" warm split, "B" inset band with the photo to the screen edge. */
+const HERO_VARIANT = process.env.HERO_VARIANT === "B" ? "B" : "A";
+
 function ServiceHero({
   t,
   photo,
   pairs,
   pairsLabel,
+  intro,
   settings,
   shared,
 }: {
@@ -200,55 +223,72 @@ function ServiceHero({
   photo?: Img;
   pairs: Img[] | null;
   pairsLabel: string;
+  intro?: string;
   settings: SiteSettings;
   shared: SharedSections;
 }) {
-  // A wide photo (a group, a banner) runs the full width under the headline at its own shape; others sit beside it.
-  const ratio = photo?.width && photo?.height ? photo.width / photo.height : 1;
-  const wide = !pairs && ratio > 1.45;
   const stats = whyStats(shared.whyChooseUs);
   // No review count: a typed-in number goes stale against Google (Ben, Dec 9).
   const trust = [
     ...(settings.googleRating ? [{ value: settings.googleRating.toFixed(1), label: "on Google" }] : []),
     ...stats,
   ];
-  return (
-    <section aria-label={t.hero.heading} className="container-x pb-8 pt-4 md:pb-10 md:pt-6">
-      <div className={`grid grid-cols-[minmax(0,1fr)] gap-10 ${wide ? "lg:gap-8" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 xl:gap-20"}`}>
-        <div className={wide ? "lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16" : ""}>
-          <div>
-          <Pill>{t.hero.eyebrow}</Pill>
-          <Display as="h1" text={t.hero.heading} className="mt-6 text-[38px] leading-[1.06] md:text-[58px] lg:text-[54px] xl:text-[64px] xl:leading-[1.03]" statementClassName="md:text-[48px]!" />
-          </div>
-          <div className={`mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 ${wide ? "lg:mt-0" : ""}`}>
-            {t.hero.cta ? (
-              <Button href={t.hero.cta.href} className="w-full sm:w-auto">
-                {t.hero.cta.label}
-              </Button>
-            ) : null}
-            <Button href={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} variant="ghost" arrow={false} className="w-full sm:w-auto">
-              {settings.phone}
-            </Button>
+  const text = (
+    <div>
+      <Pill>{t.hero.eyebrow}</Pill>
+      <Display as="h1" text={t.hero.heading} className="mt-5 text-[36px] leading-[1.06] md:text-[52px] lg:text-[50px] xl:text-[58px] xl:leading-[1.04]" statementClassName="md:text-[46px]!" />
+      {intro ? <p className="mt-5 max-w-[540px] text-[16px] leading-[1.7] text-body md:text-[18px]">{intro}</p> : null}
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+        {t.hero.cta ? (
+          <Button href={t.hero.cta.href} className="w-full sm:w-auto">
+            {t.hero.cta.label}
+          </Button>
+        ) : null}
+        <Button href={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} variant="ghost" arrow={false} className="w-full sm:w-auto">
+          {settings.phone}
+        </Button>
+      </div>
+    </div>
+  );
+  // The figures, light: one row of number and label pairs, no boxes.
+  const figures = trust.length ? (
+    <dl className="flex flex-wrap gap-x-8 gap-y-3 md:gap-x-12">
+      {trust.map((s) => (
+        <div key={s.label} className="flex items-baseline gap-2.5">
+          <dd className="font-display text-[24px] font-light leading-none text-teal md:text-[28px]">{s.value}</dd>
+          <dt className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
+        </div>
+      ))}
+    </dl>
+  ) : null;
+  const media = (radius: string, frameRatio: number) =>
+    pairs ? (
+      <BeforeAfterCompare images={pairs} label={pairsLabel} priority />
+    ) : photo ? (
+      // The photo itself, no white frame: cropped to a set shape around its faces (keep boxes), 4:3 on phones.
+      <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority bare radius={radius} frameRatio={frameRatio} mobileRatio={4 / 3} cap="clamp(380px, 56vh, 560px)" sizes="(min-width: 1340px) 680px, (min-width: 1024px) 50vw, 100vw" />
+    ) : null;
+
+  if (HERO_VARIANT === "B") {
+    return (
+      <section aria-label={t.hero.heading}>
+        <div className="overflow-hidden bg-mist">
+          <div className="container-x grid gap-8 pb-0 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14 lg:py-0">
+            <div className="lg:py-14">{text}</div>
+            <div className="bleed-right lg:self-stretch">{media("var(--radius-panel) 0 0 var(--radius-panel)", 1.3)}</div>
           </div>
         </div>
-        {pairs ? (
-          <BeforeAfterCompare images={pairs} label={pairsLabel} priority />
-        ) : photo ? (
-          <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority cap="clamp(380px, 50vh, 560px)" minRatio={wide ? 16 / 7 : undefined} sizes={wide ? "(min-width: 1340px) 1296px, 100vw" : "(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 100vw"} />
-        ) : null}
+        {figures ? <div className="container-x border-b border-line py-5 md:py-6">{figures}</div> : null}
+      </section>
+    );
+  }
+  return (
+    <section aria-label={t.hero.heading} className="bg-cream">
+      <div className="container-x grid gap-8 pb-6 pt-6 md:pt-10 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:items-center lg:gap-14 lg:pb-8 lg:pt-12">
+        {text}
+        {media("28px", 1.1)}
       </div>
-      {trust.length ? (
-        <dl className="mt-8 grid grid-cols-2 border-y border-line md:mt-10 md:grid-cols-4">
-          {trust.map((s, i) => (
-            <div key={s.label} className={`flex flex-col px-1 py-4 md:px-6 md:py-5 ${i % 2 ? "border-l border-line pl-4" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
-              <dt className="order-2 mt-2 text-[10.5px] font-bold uppercase leading-snug tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
-              <dd className="order-1 flex items-center gap-2 font-display text-[30px] font-light leading-none text-teal md:text-[40px]">
-                {s.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
+      {figures ? <div className="container-x border-t border-ink/10 py-5 md:py-6">{figures}</div> : null}
     </section>
   );
 }

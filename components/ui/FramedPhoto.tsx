@@ -24,6 +24,9 @@ export function FramedPhoto({
   priority = false,
   radius = "var(--radius-panel)",
   minRatio,
+  frameRatio,
+  mobileRatio,
+  bare = false,
   className = "",
 }: {
   img: Img;
@@ -35,6 +38,12 @@ export function FramedPhoto({
   radius?: string;
   /** A frame at least this wide for its height (e.g. 16 / 7 for a group photo in a banner): crops above and below the keep box. */
   minRatio?: number;
+  /** A set frame shape from 1024px (width / height), e.g. 1.15 beside a headline. Clamped so the keep box always fits. */
+  frameRatio?: number;
+  /** A set frame shape below 1024px, e.g. 4 / 3 on phones. Clamped the same way. */
+  mobileRatio?: number;
+  /** No white border and shadow: the photo itself, rounded (a hero on a colour band). */
+  bare?: boolean;
   className?: string;
 }) {
   const own = img.width && img.height ? img.width / img.height : 4 / 3;
@@ -46,12 +55,18 @@ export function FramedPhoto({
   // (minRatio applies to wide photos only, a group in a banner: 1.9:1 and wider. A 4% margin keeps the box clear of the frame edge.)
   const ratio = minRatio && own >= 1.9 && minRatio > own ? Math.max(own, Math.min(minRatio, own / Math.min(1, fh + 0.04))) : own;
   const pos = (start: number, size: number) => (size >= 0.999 ? 50 : (start / (1 - size)) * 100);
+  // A set shape crops the sides (narrower than the photo) or top and bottom (wider): never into the keep box, 4% margin.
+  const fit = (r?: number) => (r ? Math.min(Math.max(r, own * Math.min(1, fw + 0.04)), own / Math.min(1, fh + 0.04)) : undefined);
+  const rLg = fit(frameRatio);
+  const rSm = fit(mobileRatio);
   return (
     <div
-      className={`framed photo-frame relative mx-auto overflow-hidden ${className}`}
+      className={`framed ${bare ? "" : "photo-frame"} relative mx-auto overflow-hidden ${className}`}
       style={
         {
           "--r": String(ratio),
+          ...(rLg ? { "--r-lg": String(rLg) } : {}),
+          ...(rSm ? { "--r-sm": String(rSm) } : {}),
           "--ro": String(own),
           "--fh": String(fh),
           "--cap-lg": cap,

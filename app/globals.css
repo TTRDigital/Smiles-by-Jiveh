@@ -575,7 +575,7 @@
    itself would be taller than the cap at full width, the frame narrows instead (Kia, Dec 9; TTR-4036). */
 .framed {
   --cap: 70svh;
-  aspect-ratio: var(--r);
+  aspect-ratio: var(--r-sm, var(--r));
   /* Narrow enough that the keep box (a fraction --fh of the photo's height, at the photo's own shape --ro) fits the cap. */
   width: min(100%, calc(var(--cap) * var(--ro, var(--r)) / var(--fh)));
   max-height: var(--cap);
@@ -583,5 +583,13 @@
 @media (min-width: 1024px) {
   .framed {
     --cap: var(--cap-lg, 70svh);
+    aspect-ratio: var(--r-lg, var(--r));
+  }
+}
+
+/* A hero photo that runs to the right edge of the screen past the page container (TTR-4036 option B). */
+@media (min-width: 1024px) {
+  .bleed-right {
+    margin-right: calc((min(1296px, 100vw - 40px) - 100vw) / 2);
   }
 }
