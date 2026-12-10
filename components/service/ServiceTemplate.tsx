@@ -54,8 +54,6 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   const details = t.blocks.flatMap((b) => (b._type === "detailsBlock" ? b.items : []));
   const faq = t.blocks.find((b): b is FaqBlock => b._type === "faqBlock" && b.items.length > 0);
   const rest = t.blocks.filter((b) => b._type !== "detailsBlock" && b._type !== "faqBlock" && !(b._type === "sharedBlock" && b.kind === "testimonials"));
-  const hasWhy = rest.some((b) => b._type === "sharedBlock" && b.kind === "whyChooseUs");
-  const hasProcess = rest.some((b) => b._type === "sharedBlock" && b.kind === "process");
   const baImages = heroPairs ? [] : (beforeAfter?.images ?? []);
 
   // Photos: only live site images, and no photo twice on one page (Ben, Dec 9). Fixed first: the banner, the topics'
@@ -86,16 +84,6 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   const ctaPhoto = take();
   const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? take() }));
 
-  const nav = [
-    { id: "overview", label: t.hero.eyebrow || t.title },
-    ...rows.map((r) => ({ id: r.id, label: r.heading })),
-    ...(baImages.length && beforeAfter ? [{ id: "before-after", label: beforeAfter.heading }] : []),
-    ...(hasWhy ? [{ id: "why-choose", label: shared.whyChooseUs.heading }] : []),
-    ...(hasProcess ? [{ id: "process", label: shared.process.heading }] : []),
-    { id: "reviews", label: shared.testimonials.eyebrow || shared.testimonials.heading },
-    ...(faq ? [{ id: "faq", label: faq.heading }] : []),
-  ];
-
   const [lead, ...more] = t.hero.text;
   const { intro, rest: leadRest } = splitLead(lead);
 
@@ -103,43 +91,26 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
     <>
       <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} intro={intro} settings={settings} shared={shared} />
 
-      {/* The intro beside an "on this page" card; then the topics as full-width rows, photo and text in turn. */}
+      {/* The intro in one centred column (no "on this page" list, Kia, Dec 10); then the topics, photo and text in turn. */}
       <div className="container-x">
-        <div className="grid gap-8 pt-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:gap-24">
-          <section id="overview" aria-label={t.hero.eyebrow || t.title} className="min-w-0 scroll-mt-28">
-            {/* The lead's first sentence is the hero's intro line; the rest of it continues here (never shown twice). */}
-            {intro !== undefined ? (
-              leadRest ? <p className="max-w-[820px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]">{leadRest}</p> : null
-            ) : lead ? (
-              <RichText value={[lead]} className="max-w-[820px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]" />
-            ) : null}
-            {more.length ? (
-              <ReadMore fold={richLength(more) > 200} height={120} className="mt-6 max-w-[760px]">
-                <RichText value={more} className="text-[15px] leading-[1.8] md:text-[16px] [&_p]:mb-4" />
-              </ReadMore>
-            ) : null}
-          </section>
-          <nav aria-label="On this page" className="hidden self-start rounded-[var(--radius-card)] bg-paper p-7 ring-1 ring-line lg:block">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">On this page</p>
-            <ol className="mt-4 text-[14px] leading-[1.45]">
-              {nav.map((n, i) => (
-                <li key={n.id} className="border-t border-line first:border-t-0">
-                  <a href={`#${n.id}`} className="flex gap-3 py-2.5 text-body transition-colors hover:text-teal-deep">
-                    <span aria-hidden="true" className="w-5 shrink-0 font-display italic text-teal">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {n.label}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </div>
+        <section id="overview" aria-label={t.hero.eyebrow || t.title} className="mx-auto max-w-[760px] scroll-mt-28 pb-8 pt-8 md:pb-12 md:pt-12">
+          {/* The lead's first sentence is the hero's intro line; the rest of it continues here (never shown twice). */}
+          {intro !== undefined ? (
+            leadRest ? <p className="text-center font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]">{leadRest}</p> : null
+          ) : lead ? (
+            <RichText value={[lead]} className="text-center font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]" />
+          ) : null}
+          {more.length ? (
+            <ReadMore fold={richLength(more) > 200} height={120} className="mt-6">
+              <RichText value={more} className="text-[15px] leading-[1.8] md:text-[16px] [&_p]:mb-4" />
+            </ReadMore>
+          ) : null}
+        </section>
 
         {rows.length ? (
           // Phones: the topics as cards that stack over one another as you scroll (the home page's card stack, Kia and
           // Ben, Dec 10). From 768px: full-width rows, photo and text in turn, exactly as before.
-          <StackCards phoneOnly label={t.hero.eyebrow || t.title} className="mt-8 md:mt-14">
+          <StackCards phoneOnly label={t.hero.eyebrow || t.title}>
             {rows.map((r, i) => (
               <DetailRow key={r.id} item={r} id={r.id} photo={r.photo} n={i + 1} flip={i % 2 === 1} />
             ))}
