@@ -8,28 +8,14 @@ import { RichText } from "@/components/ui/RichText";
 import { CardSection } from "@/components/sections/Card";
 import { DetailItem } from "@/components/sections/DetailItem";
 
-/** Table of contents on the left (desktop), then each topic as a soft card: heading and text, or a photo beside the text. On phones the topics open on tap. */
+/** Each topic as a soft card (no "on this page" list, Kia, Dec 10): heading and text, or a photo beside the text. On phones the topics open on tap. */
 export function DetailsSection({ block }: { block: DetailsBlock }) {
   const items = block.items.map((it) => ({ ...it, id: slugify(it.heading) }));
   // Many short text-only topics read better as two columns on wide screens.
   const twoCols = items.length >= 5 && items.every((it) => !it.image);
   return (
     <CardSection label={block.eyebrow ?? "Details"}>
-      <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-20">
-        <nav aria-label="On this page" className="hidden lg:block">
-          <ol className="sticky top-32 border-t border-line text-[13.5px] leading-[1.5] [counter-reset:toc]">
-            {items.map((it) => (
-              <li key={it.id} className="border-b border-line [counter-increment:toc]">
-                <a
-                  href={`#${it.id}`}
-                  className="flex gap-4 py-3 text-body transition-colors before:w-6 before:shrink-0 before:font-display before:italic before:text-teal before:content-[counter(toc,decimal-leading-zero)] hover:text-teal-deep"
-                >
-                  {it.heading}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+      <div>
         <div>
           <Pill>{block.eyebrow}</Pill>
           <div className={`mt-8 grid gap-3 md:gap-5 ${twoCols ? "xl:grid-cols-2" : ""}`}>

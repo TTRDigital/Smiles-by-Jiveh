@@ -13,7 +13,7 @@ import type { V2Page } from "./types";
  * Direction A, "service page": a TTR OS page is built like the site's treatment pages, in the site's design
  * (ivory grounds, light serif headings, small-caps labels, white-framed photos, soft teal panels):
  *   1. Title beside the photo: label, H1, the opening answer, Dr. Jiveh's byline, Book and Call.
- *   2. The page's sections, with "On this page" and a booking card beside them (desktop).
+ *   2. The page's sections in one centred column.
  *   3. Before and after, only when the matching service page shows them.
  *   4. Dr. Jiveh: his portrait and the site's own words about him.
  *   5. The Smiles By Jiveh Experience (English pages), the questions, related services.
@@ -58,41 +58,10 @@ export function Design({ page }: { page: V2Page }) {
         </div>
       </section>
 
-      {/* 2. The page's own sections, with the list of them and a booking card on the left (desktop). */}
+      {/* 2. The page's own sections in one centred column (no "on this page" list, Kia, Dec 10). */}
       <section aria-label={page.title} className="container-x pb-16 md:pb-24">
-        <div className="grid gap-10 border-t border-line pt-14 md:pt-20 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16">
-          <nav aria-label={t.toc} className="hidden lg:block">
-            <div className="sticky top-32">
-              <ol className="border-t border-line">
-                {page.sections.map((s, i) => (
-                  <li key={s.id} className="border-b border-line">
-                    <a href={`#${s.id}`} className="flex gap-3 py-3 text-[14px] leading-[1.5] text-ink transition-colors hover:text-teal">
-                      <span aria-hidden="true" className="font-display italic text-teal before:content-[attr(data-n)]" data-n={String(i + 1).padStart(2, "0")} />
-                      {s.heading}
-                    </a>
-                  </li>
-                ))}
-                {page.faq ? (
-                  <li className="border-b border-line">
-                    <a href={`#${page.faq.id}`} className="flex gap-3 py-3 text-[14px] leading-[1.5] text-ink transition-colors hover:text-teal">
-                      <span aria-hidden="true" className="font-display italic text-teal before:content-[attr(data-n)]" data-n={String(page.sections.length + 1).padStart(2, "0")} />
-                      {page.faq.heading}
-                    </a>
-                  </li>
-                ) : null}
-              </ol>
-              <div className="mt-8 rounded-[var(--radius-card)] bg-mist p-6">
-                <p className="font-display text-[22px] font-light leading-[1.25] text-heading">{t.book}</p>
-                <a href={page.settings.phoneHref} data-track="click_to_call" className="mt-2 block text-[15px] font-semibold text-teal hover:underline">
-                  {page.settings.phone}
-                </a>
-                <Button href="/appointment/" className="mt-5 w-full" bold>
-                  {t.book}
-                </Button>
-              </div>
-            </div>
-          </nav>
-          <div className="min-w-0 max-w-[820px]">
+        <div className="border-t border-line pt-14 md:pt-20">
+          <div className="mx-auto min-w-0 max-w-[820px]">
             {rest.length ? <RichText value={rest} className="mb-12 text-[15px] leading-[1.85] md:text-[17px]" /> : null}
             {page.sections.map((s, i) => (
               <div key={s.id} id={s.id} className={`scroll-mt-28 ${i || rest.length ? "mt-12 border-t border-line pt-12 md:mt-14 md:pt-14" : ""}`}>
