@@ -1,5 +1,6 @@
 import type { HomeContent, Img, Rich, Treatment } from "@/lib/types";
 import { images } from "@/lib/data/images";
+import { localPath } from "@/lib/data/focal";
 
 /*
  * What the smiles-v2 content template (pages and posts written in Sanity, by
@@ -114,14 +115,14 @@ export function closestTreatment(slug: string, treatments: Treatment[]): Treatme
 
 /* ---------- Photos ---------- */
 
-const isBeforeAfter = (img: Img) => /before-after/.test(img.src);
+const isBeforeAfter = (img: Img) => /before-after/.test(localPath(img.src));
 
 /**
  * Photos a TTR OS page or post never shows, in its hero or its cards: the teeth whitening lamp photo
  * (a device shot, not a smile; TTR-3791). The live treatment pages still show their own photos.
  */
 export const EXCLUDED_PHOTOS = ["/images/treatments/teeth-whitening.webp"];
-const allowed = (img: Img | undefined): img is Img => !!img && !EXCLUDED_PHOTOS.includes(img.src);
+const allowed = (img: Img | undefined): img is Img => !!img && !EXCLUDED_PHOTOS.includes(localPath(img.src));
 
 /** Every photo a treatment page shows, in page order. */
 function photosOf(t: Treatment): Img[] {
@@ -130,7 +131,7 @@ function photosOf(t: Treatment): Img[] {
     if (Array.isArray(v)) return v.forEach(walk);
     if (!v || typeof v !== "object") return;
     const o = v as Record<string, unknown>;
-    if (typeof o.src === "string" && typeof o.alt === "string" && o.src.startsWith("/images/")) found.push(o as unknown as Img);
+    if (typeof o.src === "string" && typeof o.alt === "string" && localPath(o.src).startsWith("/images/")) found.push(o as unknown as Img);
     else Object.values(o).forEach(walk);
   };
   walk(t.hero.images);

@@ -2,12 +2,14 @@ import type { ReactNode } from "react";
 import { getSiteSettings } from "@/lib/content";
 import { businessSchema } from "@/lib/schema";
 import { revealScript } from "@/lib/reveal-script";
+import { accentScript } from "@/lib/accent-script";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ChatWidget } from "@/components/layout/ChatWidget";
 import { Analytics } from "@/components/layout/Analytics";
 import { ReviewBar } from "@/components/layout/ReviewBar";
+import { DeferredScript } from "@/components/layout/DeferredScript";
 import { HydrationSignal } from "@/components/layout/HydrationSignal";
 import { AttributionCapture } from "@/components/forms/AttributionCapture";
 
@@ -34,11 +36,15 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       </main>
       <Footer settings={s} />
       <ChatWidget />
+      {/* TTR OS edit bar (TTR-3855): does nothing unless the client opened their private edit link (its token is in the page's address). */}
+      {/* Loaded after hydration (React #418 otherwise, when the bar is active). */}
+      <DeferredScript src="https://portal.ttrdigitalmarketing.com/api/site/edit/bar" />
       <AttributionCapture />
       <HydrationSignal />
       <Analytics />
       <ReviewBar />
       <script dangerouslySetInnerHTML={{ __html: revealScript }} />
+      <script dangerouslySetInnerHTML={{ __html: accentScript }} />
     </>
   );
 }

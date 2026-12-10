@@ -828,7 +828,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Teeth Whitening Treatment",
       heading: "Brighten Your Smile with Professional Whitening Solutions",
       text: rich(
-        "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Smiles By Jiveh, we offer professional whitening solutions to safely brighten your smile, including in-office Zoom whitening, custom take-home whitening trays, and Opalescence Go for a simple, effective, low-sensitivity option. Each treatment is designed to deliver natural-looking, confident results.",
+        "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Smiles By Jiveh, we offer professional whitening solutions to safely brighten your smile, including KöR whitening, custom take-home whitening trays, and Opalescence Go for a simple, effective, low-sensitivity option. Each treatment is designed to deliver natural-looking, confident results.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.whiteningHero],
@@ -841,7 +841,7 @@ export const fallbackTreatments: Treatment[] = [
           {
             heading: "A Personalized, Professional Approach to Whitening Your Smile",
             body: rich(
-              "At Smiles By Jiveh, we offer several whitening options tailored to your lifestyle, goals, and level of sensitivity. Whether you choose in-office Zoom whitening for immediate results, custom-designed whitening trays created from a digital scan of your smile, or convenient Opalescence Go disposable trays for at-home use, our goal is to help you achieve a brighter, more refreshed smile comfortably and safely.",
+              "At Smiles By Jiveh, we offer several whitening options tailored to your lifestyle, goals, and level of sensitivity. Whether you choose KöR whitening, custom-designed whitening trays created from a digital scan of your smile, or convenient Opalescence Go disposable trays for at-home use, our goal is to help you achieve a brighter, more refreshed smile comfortably and safely.",
             ),
           },
           {

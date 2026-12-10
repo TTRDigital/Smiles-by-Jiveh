@@ -1,36 +1,54 @@
-import Image from "next/image";
 import type { SplitBlock } from "@/lib/types";
+import { richLength } from "@/lib/rich";
 import { CtaPair } from "@/components/ui/Button";
+import { Display } from "@/components/ui/Display";
 import { Icon } from "@/components/ui/Icon";
+import { FramedPhoto } from "@/components/ui/FramedPhoto";
+import { ReadMore } from "@/components/ui/ReadMore";
 import { RichText } from "@/components/ui/RichText";
 
-/** Text card beside a photo card ("Healthy smiles begin with exceptional preventive care", "Why Patients Choose ..."). */
+/**
+ * Photo panel beside a soft teal text panel ("Healthy smiles begin with
+ * exceptional preventive care", "Why Patients Choose ..."). Nothing is laid
+ * over the photo, so faces stay clear. On phones the photo sits on top.
+ */
 export function SplitSection({ block }: { block: SplitBlock }) {
+  // Portrait photos get the narrower column so they are never stretched past their own resolution.
+  const portrait = (block.image.height ?? 0) > (block.image.width ?? 0);
   return (
-    <section aria-label={block.heading} className="container-x mb-[25px]">
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className="card flex flex-col justify-center px-5 py-8 md:p-10">
-          <h2 className="text-[1.375rem] leading-[1.3] md:text-[2rem] md:leading-[1.25]">{block.heading}</h2>
-          <RichText value={block.text} className="mt-5 text-[15px]" />
+    <section aria-label={block.heading} className="container-x py-4 md:py-6">
+      <div className={`grid items-center overflow-hidden rounded-[var(--radius-panel)] bg-mist ${portrait ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"}`}>
+        {/* The photo at its own shape, never cropped (Kia, Dec 9: no face is ever cut off). */}
+        <div className="p-4 md:p-6">
+          <FramedPhoto
+            img={block.image}
+            alt={block.image.alt || block.heading}
+            cap="min(560px, 65vh)"
+            radius="var(--radius-card)"
+            sizes={portrait ? "(min-width: 1340px) 540px, (min-width: 1024px) 42vw, 100vw" : "(min-width: 1340px) 760px, (min-width: 1024px) 58vw, 100vw"}
+          />
+        </div>
+        <div className="flex flex-col justify-center px-6 py-10 md:px-12 md:py-14">
+          <Display text={block.heading} className="text-[28px] leading-[1.15] md:text-[38px]" statementClassName="md:text-[34px]!" />
+          <ReadMore fold={richLength(block.text) > 360} height={165} className="mt-5">
+            <RichText value={block.text} className="text-[15px] leading-[1.8]" />
+          </ReadMore>
           {block.items?.length ? (
-            <ul className="mt-6 grid gap-5">
+            <ul className="mt-7 grid gap-3">
               {block.items.map((c) => (
-                <li key={c.title} className="flex gap-4">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal text-white">
-                    <Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} />
+                <li key={c.title} className="flex gap-4 rounded-[18px] bg-white px-5 py-4">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal text-ivory">
+                    <Icon name="check" className="h-3 w-3" strokeWidth={2.5} />
                   </span>
                   <span>
-                    <span className="block text-base font-semibold">{c.title}</span>
-                    {c.text ? <span className="mt-1 block text-sm leading-[1.65]">{c.text}</span> : null}
+                    <span className="block text-[15px] font-semibold text-ink">{c.title}</span>
+                    {c.text ? <span className="mt-1 block text-sm leading-[1.7]">{c.text}</span> : null}
                   </span>
                 </li>
               ))}
             </ul>
           ) : null}
-          {block.ctas?.length ? <CtaPair ctas={block.ctas} className="mt-7" /> : null}
-        </div>
-        <div className="relative min-h-[300px] overflow-hidden rounded-[var(--radius-card)] md:min-h-[420px]">
-          <Image src={block.image.src} alt={block.image.alt || block.heading} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
+          {block.ctas?.length ? <CtaPair ctas={block.ctas} second="ghost" className="mt-8" /> : null}
         </div>
       </div>
     </section>
