@@ -52,6 +52,7 @@ export function FramedPhoto({
   frameRatio,
   mobileRatio,
   hero = false,
+  mobileCap,
   className = "",
 }: {
   img: Img;
@@ -67,6 +68,8 @@ export function FramedPhoto({
   frameRatio?: number;
   /** A set frame shape below 1024px, e.g. 4 / 3 on phones. Clamped the same way. */
   mobileRatio?: number;
+  /** The tallest the frame may be below 1024px wide, as CSS (default 70svh). */
+  mobileCap?: string;
   /** The page's main photo: the edge check (scripts/check-photo-crops.mjs) looks for a light strip around it. */
   hero?: boolean;
   className?: string;
@@ -97,6 +100,7 @@ export function FramedPhoto({
           "--ro": String(own),
           "--fh": String(fh),
           "--cap-lg": cap,
+          ...(mobileCap ? { "--cap-sm": mobileCap } : {}),
           borderRadius: radius,
         } as CSSProperties
       }

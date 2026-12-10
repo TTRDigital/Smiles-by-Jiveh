@@ -21,10 +21,10 @@ export function CardsSection({ block }: { block: CardsBlock }) {
       {block.cards?.length ? (
         block.layout === "list" ? (
           // Benefits as cards: an icon in a soft circle and the line beside it (TTR-4036).
-          <ul className="mx-auto mt-8 grid max-w-[1150px] gap-3 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-3">
+          <ul className="mx-auto mt-6 grid max-w-[1150px] gap-2.5 sm:grid-cols-2 sm:gap-3 md:mt-10 md:gap-4 lg:grid-cols-3">
             {block.cards.map((c) => (
-              <li key={c.title} className="flex items-center gap-4 rounded-[var(--radius-card)] bg-paper p-5 text-left text-[15px] leading-snug text-ink ring-1 ring-line md:p-6">
-                <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mist text-teal">
+              <li key={c.title} className="flex items-center gap-4 rounded-[var(--radius-card)] bg-paper p-4 text-left text-[15px] leading-snug text-ink ring-1 ring-line md:p-6">
+                <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mist text-teal md:h-11 md:w-11">
                   <Icon name={c.icon && c.icon !== "hand-point-right" ? c.icon : "check"} className="h-5 w-5" strokeWidth={1.6} />
                 </span>
                 {c.title}

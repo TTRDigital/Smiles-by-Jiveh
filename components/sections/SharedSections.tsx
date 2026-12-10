@@ -31,12 +31,12 @@ export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChoo
   const stats = whyStats(data);
   return (
     <section id={id} aria-label={data.heading} className="container-x scroll-mt-28">
-      <div className={`grid gap-10 border-t border-line py-10 md:py-12 ${photo ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20" : ""}`}>
+      <div className={`grid grid-cols-[minmax(0,1fr)] gap-10 border-t border-line py-10 md:py-12 ${photo ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20" : ""}`}>
         {photo ? (
           <div className="lg:self-stretch">
             {/* At the photo's own shape, never cropped (Kia, Dec 9); it stays in view beside the list on desktop. */}
             <div className="lg:sticky lg:top-28">
-              <FramedPhoto img={photo} alt={photo.alt || data.heading} cap="min(620px, 70vh)" sizes="(min-width: 1340px) 560px, (min-width: 1024px) 42vw, 100vw" />
+              <FramedPhoto img={photo} alt={photo.alt || data.heading} cap="min(620px, 70vh)" mobileCap="40svh" sizes="(min-width: 1340px) 560px, (min-width: 1024px) 42vw, 100vw" />
             </div>
           </div>
         ) : null}
@@ -54,12 +54,20 @@ export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChoo
               ))}
             </dl>
           ) : null}
-          <ol className={`${stats.length ? "mt-4" : "mt-10 border-t border-line"}`}>
+          {/* Phones: the reasons as compact cards in a row you swipe (TTR-4036). From 768px: the numbered list, as before. */}
+          <ol
+            tabIndex={0}
+            aria-label={data.heading}
+            className={`no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0 ${stats.length ? "md:mt-4" : "md:mt-10 md:border-t md:border-line"}`}
+          >
             {data.cards.map((c, i) => (
-              <li key={c.title} className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-4 border-b border-line py-5 md:grid-cols-[64px_minmax(0,1fr)] md:py-6">
-                <span aria-hidden="true" className="font-display text-[22px] italic leading-none text-teal before:content-[attr(data-n)] md:text-[28px]" data-n={String(i + 1).padStart(2, "0")} />
+              <li
+                key={c.title}
+                className="block w-[80%] shrink-0 snap-center rounded-[var(--radius-card)] bg-paper p-5 shadow-[0_24px_48px_-34px_rgb(36_56_61/0.45)] ring-1 ring-black/5 md:grid md:w-auto md:grid-cols-[64px_minmax(0,1fr)] md:gap-x-4 md:rounded-none md:border-b md:border-line md:bg-transparent md:px-0 md:py-6 md:shadow-none md:ring-0"
+              >
+                <span aria-hidden="true" className="block font-display text-[20px] italic leading-none text-teal before:content-[attr(data-n)] md:text-[28px]" data-n={String(i + 1).padStart(2, "0")} />
                 <div>
-                  <h3 className="text-[22px] leading-[1.22] md:text-[27px]">{c.title}</h3>
+                  <h3 className="mt-3 text-[22px] leading-[1.22] md:mt-0 md:text-[27px]">{c.title}</h3>
                   {c.text ? <p className="mt-3 text-[14.5px] leading-[1.75] text-body md:text-[15.5px]">{c.text}</p> : null}
                 </div>
               </li>

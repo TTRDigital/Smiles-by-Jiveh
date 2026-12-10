@@ -16,6 +16,7 @@ import { SplitSection } from "@/components/sections/SplitSection";
 import { ProcessTimeline, ReviewsCard, WhyChooseUs, whyStats } from "@/components/sections/SharedSections";
 import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
+import { StackCards } from "@/components/ui/StackCards";
 
 /*
  * The service page template (TTR-4016 part 4). Same words and the live page's own photos; only layout and design are
@@ -104,7 +105,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
 
       {/* The intro beside an "on this page" card; then the topics as full-width rows, photo and text in turn. */}
       <div className="container-x">
-        <div className="grid gap-8 pt-10 md:pt-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:gap-24">
+        <div className="grid gap-8 pt-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:gap-24">
           <section id="overview" aria-label={t.hero.eyebrow || t.title} className="min-w-0 scroll-mt-28">
             {/* The lead's first sentence is the hero's intro line; the rest of it continues here (never shown twice). */}
             {intro !== undefined ? (
@@ -136,11 +137,13 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         </div>
 
         {rows.length ? (
-          <div className="mt-10 md:mt-14">
+          // Phones: the topics as cards that stack over one another as you scroll (the home page's card stack, Kia and
+          // Ben, Dec 10). From 768px: full-width rows, photo and text in turn, exactly as before.
+          <StackCards phoneOnly label={t.hero.eyebrow || t.title} className="mt-8 md:mt-14">
             {rows.map((r, i) => (
               <DetailRow key={r.id} item={r} id={r.id} photo={r.photo} n={i + 1} flip={i % 2 === 1} />
             ))}
-          </div>
+          </StackCards>
         ) : null}
       </div>
 
@@ -173,7 +176,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         // Questions: the heading and the phone button on the left (sticky on desktop), one list of answers on the right.
         <section id="faq" aria-label={faq.heading} className="container-x scroll-mt-28">
           <JsonLd data={faqSchema(faq.items)} />
-          <div className="grid gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div className="grid gap-8 border-t border-line py-10 md:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Pill>{faq.eyebrow}</Pill>
               <Display text={faq.heading} className="mt-6 text-[32px] leading-[1.12] md:text-[44px]" statementClassName="md:text-[40px]!" />
@@ -272,13 +275,17 @@ function ServiceHero({
   );
 }
 
+/** A topic as a card on phones: rounded, soft shadow, on white (TTR-4036). Nothing from 768px. */
+const CARD_SM =
+  "max-md:rounded-[var(--radius-card)] max-md:bg-paper max-md:p-5 max-md:shadow-[0_30px_60px_-34px_rgb(36_56_61/0.45)] max-md:ring-1 max-md:ring-black/5";
+
 /** One detail topic, full width: photo and text side by side, the photo on alternating sides; text only when there is no photo. */
 function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string; photo?: Img; n: number; flip: boolean }) {
   const text = (
     <div>
       <span aria-hidden="true" className="font-display text-[20px] italic text-teal before:content-[attr(data-n)] md:text-[22px]" data-n={String(n).padStart(2, "0")} />
-      <h2 className="mt-3 text-[28px] leading-[1.15] md:text-[38px]">{item.heading}</h2>
-      <span aria-hidden="true" className="mt-5 block h-px w-14 bg-sand" />
+      <h2 className="mt-2 text-[25px] leading-[1.15] md:mt-3 md:text-[38px]">{item.heading}</h2>
+      <span aria-hidden="true" className="mt-4 block h-px w-14 bg-sand md:mt-5" />
       <ReadMore fold={richLength(item.body) > 520} height={190} className="mt-5">
         <RichText value={item.body} className="text-[15px] leading-[1.8] md:text-[16px] [&_p]:mb-4" />
       </ReadMore>
@@ -286,15 +293,15 @@ function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string;
   );
   if (!photo) {
     return (
-      <section id={id} aria-label={item.heading} className="scroll-mt-28 border-t border-line py-10 md:py-14">
+      <section id={id} aria-label={item.heading} className={`scroll-mt-28 ${CARD_SM} md:border-t md:border-line md:py-14`}>
         <div className="max-w-[820px]">{text}</div>
       </section>
     );
   }
   return (
-    <section id={id} aria-label={item.heading} className="grid scroll-mt-28 items-center gap-7 border-t border-line py-10 md:grid-cols-2 md:gap-14 md:py-14 xl:gap-20">
+    <section id={id} aria-label={item.heading} className={`grid scroll-mt-28 items-center gap-5 ${CARD_SM} md:grid-cols-2 md:gap-14 md:border-t md:border-line md:py-14 xl:gap-20`}>
       <div className={flip ? "md:order-2" : ""}>
-        <FramedPhoto img={photo} alt={photo.alt || item.heading} cap="min(520px, 62vh)" radius="var(--radius-card)" sizes="(min-width: 1340px) 620px, (min-width: 768px) 48vw, 100vw" />
+        <FramedPhoto img={photo} alt={photo.alt || item.heading} cap="min(520px, 62vh)" mobileRatio={16 / 10} mobileCap="34svh" radius="var(--radius-card)" sizes="(min-width: 1340px) 620px, (min-width: 768px) 48vw, 100vw" />
       </div>
       <div className={`max-w-[580px] ${flip ? "md:order-1" : ""}`}>{text}</div>
     </section>
@@ -304,7 +311,7 @@ function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string;
 /** Closing call: the home page's closing words and buttons on the deep teal, beside a real practice photo. */
 function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img }) {
   return (
-    <section aria-label={band.heading} className="py-10 md:py-14">
+    <section aria-label={band.heading} className="py-8 md:py-14">
       <div className="container-x">
         <div className="on-dark teal-base grid overflow-hidden rounded-[var(--radius-panel)] text-ivory lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
           {photo ? (

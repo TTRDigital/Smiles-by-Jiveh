@@ -420,7 +420,7 @@
 }
 .stack-card {
   position: sticky;
-  top: calc(var(--stack-top) + var(--i) * 14px);
+  top: var(--top, calc(var(--stack-top) + var(--i) * 14px));
 }
 .stack-inner {
   transform-origin: 50% 0;
@@ -438,6 +438,39 @@
     position: static;
   }
   .stack-inner {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* The same stack on phones only (StackCards phoneOnly, TTR-4036: treatment page topics and service cards). From 768px
+   nothing here applies and the caller's own layout shows. A shorter pause than the home page: these cards hold more. */
+@media (max-width: 767.98px) {
+  .stack-sm {
+    --stack-top: 80px;
+    display: grid;
+    gap: 4.5rem;
+  }
+  .stack-sm-card {
+    position: sticky;
+    top: var(--top, calc(var(--stack-top) + var(--i) * 12px));
+  }
+  .stack-sm-inner {
+    transform-origin: 50% 0;
+    transform: scale(calc(1 - var(--p, 0) * 0.05));
+    filter: brightness(calc(1 - var(--p, 0) * 0.1));
+    transition: transform 0.12s linear;
+    will-change: transform;
+  }
+}
+@media (max-width: 767.98px) and (max-height: 600px) {
+  .stack-sm {
+    gap: 1rem;
+  }
+  .stack-sm-card {
+    position: static;
+  }
+  .stack-sm-inner {
     transform: none;
     filter: none;
   }
@@ -574,7 +607,7 @@
    component's own cap from 1024px. Past the cap the frame crops outside the photo's keep box (faces); when the keep box
    itself would be taller than the cap at full width, the frame narrows instead (Kia, Dec 9; TTR-4036). */
 .framed {
-  --cap: 70svh;
+  --cap: var(--cap-sm, 70svh);
   aspect-ratio: var(--r-sm, var(--r));
   /* Narrow enough that the keep box (a fraction --fh of the photo's height, at the photo's own shape --ro) fits the cap. */
   width: min(100%, calc(var(--cap) * var(--ro, var(--r)) / var(--fh)));
