@@ -586,10 +586,3 @@
     aspect-ratio: var(--r-lg, var(--r));
   }
 }
-
-/* A hero photo that runs to the right edge of the screen past the page container (TTR-4036 option B). */
-@media (min-width: 1024px) {
-  .bleed-right {
-    margin-right: calc((min(1296px, 100vw - 40px) - 100vw) / 2);
-  }
-}

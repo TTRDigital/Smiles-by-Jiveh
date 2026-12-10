@@ -42,7 +42,7 @@ export function BeforeAfterCompare({ images, label, priority = false }: { images
   return (
     // data-image-group: one photo shown as one slider (two halves and a thumbnail), counted once by the image check.
     <div data-image-group="">
-      <div className="photo-frame relative mx-auto w-full max-w-[1100px] overflow-hidden rounded-[var(--radius-panel)] bg-ink" style={{ aspectRatio: `1080 / ${1350 * WINDOW}` }}>
+      <div {...(priority ? { "data-hero-photo": "" } : {})} className="relative mx-auto w-full max-w-[1100px] overflow-hidden rounded-[var(--radius-panel)] bg-ink" style={{ aspectRatio: `1080 / ${1350 * WINDOW}` }}>
         {half("after")}
         <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           {half("before")}

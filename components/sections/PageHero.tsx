@@ -23,7 +23,7 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
       <div className={`grid gap-3 ${cls}`}>
         {imgs.map((img, i) => (
           // Each photo keeps its own shape: these are before/after photos with labels printed on them.
-          <div key={img.src} className="photo-frame relative overflow-hidden rounded-[var(--radius-card)]" style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : "3 / 2" }}>
+          <div key={img.src} data-hero-photo="" className="relative overflow-hidden rounded-[var(--radius-card)]" style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : "3 / 2" }}>
             <Image src={img.src} alt={img.alt || hero.heading} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className="object-cover" style={{ objectPosition: focal(img.src) }} />
           </div>
         ))}
@@ -34,7 +34,8 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
           // The slider takes the shape of its first photo; other photos fit inside it uncropped.
           <div
             key={img.src}
-            className="photo-frame relative w-full overflow-hidden rounded-[var(--radius-panel)] bg-paper"
+            {...(i === 0 ? { "data-hero-photo": "" } : {})}
+            className="relative w-full overflow-hidden rounded-[var(--radius-panel)] bg-paper"
             style={{ aspectRatio: imgs[0].width && imgs[0].height ? `${imgs[0].width} / ${imgs[0].height}` : "4 / 5" }}
           >
             <Image src={img.src} alt={img.alt || hero.heading} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className={i === 0 ? "object-cover" : "object-contain"} style={i === 0 ? { objectPosition: focal(img.src) } : undefined} />
@@ -43,7 +44,7 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
       </Slider>
     ) : imgs[0] ? (
       // The photo at its own shape, never cropped (Kia, Dec 9: no face is ever cut off).
-      <FramedPhoto img={imgs[0]} alt={imgs[0].alt || hero.heading} priority cap="clamp(380px, 50vh, 560px)" className={cls} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" />
+      <FramedPhoto img={imgs[0]} alt={imgs[0].alt || hero.heading} priority hero cap="clamp(380px, 50vh, 560px)" className={cls} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" />
     ) : null;
 
   return (

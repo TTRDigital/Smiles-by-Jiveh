@@ -102,45 +102,46 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
     <>
       <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} intro={intro} settings={settings} shared={shared} />
 
+      {/* The intro beside an "on this page" card; then the topics as full-width rows, photo and text in turn. */}
       <div className="container-x">
-        <div className="grid gap-8 border-t border-line pt-8 md:pt-12 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16 xl:gap-24">
-          <nav aria-label="On this page" className="hidden lg:block">
-            <div className="sticky top-28">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">On this page</p>
-              <ol className="mt-5 border-l border-line text-[13.5px] leading-[1.45]">
-                {nav.map((n) => (
-                  <li key={n.id}>
-                    <a href={`#${n.id}`} className="-ml-px block border-l border-transparent py-2 pl-4 text-body transition-colors hover:border-teal hover:text-teal-deep">
-                      {n.label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </nav>
-
-          <div className="min-w-0">
-            <section id="overview" aria-label={t.hero.eyebrow || t.title} className="scroll-mt-28">
-              {/* The lead's first sentence is the hero's intro line; the rest of it continues here (never shown twice). */}
-              {intro !== undefined ? (
-                leadRest ? <p className="max-w-[860px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]">{leadRest}</p> : null
-              ) : lead ? (
-                <RichText value={[lead]} className="max-w-[860px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]" />
-              ) : null}
-              {more.length ? (
-                <ReadMore fold={richLength(more) > 200} height={120} className="mt-6 max-w-[760px]">
-                  <RichText value={more} className="text-[15px] leading-[1.8] md:text-[16px] [&_p]:mb-4" />
-                </ReadMore>
-              ) : null}
-            </section>
-
-            <div className="mt-6 md:mt-8">
-              {rows.map((r, i) => (
-                <DetailRow key={r.id} item={r} id={r.id} photo={r.photo} n={i + 1} flip={i % 2 === 1} />
+        <div className="grid gap-8 pt-10 md:pt-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:gap-24">
+          <section id="overview" aria-label={t.hero.eyebrow || t.title} className="min-w-0 scroll-mt-28">
+            {/* The lead's first sentence is the hero's intro line; the rest of it continues here (never shown twice). */}
+            {intro !== undefined ? (
+              leadRest ? <p className="max-w-[820px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]">{leadRest}</p> : null
+            ) : lead ? (
+              <RichText value={[lead]} className="max-w-[820px] font-display text-[22px] font-light leading-[1.5] text-ink md:text-[28px] md:leading-[1.45]" />
+            ) : null}
+            {more.length ? (
+              <ReadMore fold={richLength(more) > 200} height={120} className="mt-6 max-w-[760px]">
+                <RichText value={more} className="text-[15px] leading-[1.8] md:text-[16px] [&_p]:mb-4" />
+              </ReadMore>
+            ) : null}
+          </section>
+          <nav aria-label="On this page" className="hidden self-start rounded-[var(--radius-card)] bg-paper p-7 ring-1 ring-line lg:block">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">On this page</p>
+            <ol className="mt-4 text-[14px] leading-[1.45]">
+              {nav.map((n, i) => (
+                <li key={n.id} className="border-t border-line first:border-t-0">
+                  <a href={`#${n.id}`} className="flex gap-3 py-2.5 text-body transition-colors hover:text-teal-deep">
+                    <span aria-hidden="true" className="w-5 shrink-0 font-display italic text-teal">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {n.label}
+                  </a>
+                </li>
               ))}
-            </div>
-          </div>
+            </ol>
+          </nav>
         </div>
+
+        {rows.length ? (
+          <div className="mt-10 md:mt-14">
+            {rows.map((r, i) => (
+              <DetailRow key={r.id} item={r} id={r.id} photo={r.photo} n={i + 1} flip={i % 2 === 1} />
+            ))}
+          </div>
+        ) : null}
       </div>
 
       {baImages.length && beforeAfter ? (
@@ -169,21 +170,20 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
       <ReviewsCard id="reviews" data={shared.testimonials} settings={settings} reviews={reviews} />
 
       {faq ? (
+        // Questions: the heading and the phone button on the left (sticky on desktop), one list of answers on the right.
         <section id="faq" aria-label={faq.heading} className="container-x scroll-mt-28">
           <JsonLd data={faqSchema(faq.items)} />
-          <div className="border-t border-line py-10 md:py-12">
-            <div className="max-w-[760px]">
+          <div className="grid gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
               <Pill>{faq.eyebrow}</Pill>
-              <Display text={faq.heading} className="mt-6 text-[32px] leading-[1.12] md:text-[48px]" statementClassName="md:text-[42px]!" />
+              <Display text={faq.heading} className="mt-6 text-[32px] leading-[1.12] md:text-[44px]" statementClassName="md:text-[40px]!" />
+              <div className="mt-7">
+                <Button href={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} variant="ghost" arrow={false}>
+                  {settings.phone}
+                </Button>
+              </div>
             </div>
-            <div className="mt-6 grid gap-x-16 md:mt-8 lg:grid-cols-2">
-              <FaqAccordion items={faq.items.slice(0, Math.ceil(faq.items.length / 2))} />
-              {faq.items.length > 1 ? (
-                <div className="[&>ul]:border-t-0 lg:[&>ul]:border-t">
-                  <FaqAccordion items={faq.items.slice(Math.ceil(faq.items.length / 2))} firstOpen={false} />
-                </div>
-              ) : null}
-            </div>
+            <FaqAccordion items={faq.items} />
           </div>
         </section>
       ) : null}
@@ -193,7 +193,6 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   );
 }
 
-/** Split hero: the H1 and two buttons beside the page's photo, large; under them a strip of figures the site already states. */
 /**
  * The lead's first sentence as the hero's intro line, and the rest of the lead for the overview below, so no sentence
  * shows twice. Only when the lead is one plain paragraph (no links or styled words); otherwise no intro line.
@@ -206,9 +205,6 @@ export function splitLead(lead: Treatment["hero"]["text"][number] | undefined): 
   const m = text.match(/^(.+?(?<!\b(?:Dr|Mr|Mrs|Ms|St))[.!?])\s+(\S[\s\S]*)$/);
   return m ? { intro: m[1], rest: m[2] } : { intro: text, rest: "" };
 }
-
-/** Which hero design (TTR-4036 options for Ben): "A" warm split, "B" inset band with the photo to the screen edge. */
-const HERO_VARIANT = process.env.HERO_VARIANT === "B" ? "B" : "A";
 
 function ServiceHero({
   t,
@@ -233,94 +229,74 @@ function ServiceHero({
     ...(settings.googleRating ? [{ value: settings.googleRating.toFixed(1), label: "on Google" }] : []),
     ...stats,
   ];
-  const text = (
-    <div>
-      <Pill>{t.hero.eyebrow}</Pill>
-      <Display as="h1" text={t.hero.heading} className="mt-5 text-[36px] leading-[1.06] md:text-[52px] lg:text-[50px] xl:text-[58px] xl:leading-[1.04]" statementClassName="md:text-[46px]!" />
-      {intro ? <p className="mt-5 max-w-[540px] text-[16px] leading-[1.7] text-body md:text-[18px]">{intro}</p> : null}
-      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-        {t.hero.cta ? (
-          <Button href={t.hero.cta.href} className="w-full sm:w-auto">
-            {t.hero.cta.label}
-          </Button>
-        ) : null}
-        <Button href={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} variant="ghost" arrow={false} className="w-full sm:w-auto">
-          {settings.phone}
-        </Button>
-      </div>
-    </div>
-  );
-  // The figures, light: one row of number and label pairs, no boxes.
-  const figures = trust.length ? (
-    <dl className="flex flex-wrap gap-x-8 gap-y-3 md:gap-x-12">
-      {trust.map((s) => (
-        <div key={s.label} className="flex items-baseline gap-2.5">
-          <dd className="font-display text-[24px] font-light leading-none text-teal md:text-[28px]">{s.value}</dd>
-          <dt className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
-        </div>
-      ))}
-    </dl>
-  ) : null;
-  const media = (radius: string, frameRatio: number) =>
-    pairs ? (
-      <BeforeAfterCompare images={pairs} label={pairsLabel} priority />
-    ) : photo ? (
-      // The photo itself, no white frame: cropped to a set shape around its faces (keep boxes), 4:3 on phones.
-      <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority bare radius={radius} frameRatio={frameRatio} mobileRatio={4 / 3} cap="clamp(380px, 56vh, 560px)" sizes="(min-width: 1340px) 680px, (min-width: 1024px) 50vw, 100vw" />
-    ) : null;
-
-  if (HERO_VARIANT === "B") {
-    return (
-      <section aria-label={t.hero.heading}>
-        <div className="overflow-hidden bg-mist">
-          <div className="container-x grid gap-8 pb-0 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14 lg:py-0">
-            <div className="lg:py-14">{text}</div>
-            <div className="bleed-right lg:self-stretch">{media("var(--radius-panel) 0 0 var(--radius-panel)", 1.3)}</div>
-          </div>
-        </div>
-        {figures ? <div className="container-x border-b border-line py-5 md:py-6">{figures}</div> : null}
-      </section>
-    );
-  }
   return (
+    // Warm split (TTR-4036 option A, Ben's pick): text and buttons on the left, the page photo on the right, rounded,
+    // no frame, about as tall as the text; the figures in a light row under it. Phones: text, then the photo at 4:3.
     <section aria-label={t.hero.heading} className="bg-cream">
       <div className="container-x grid gap-8 pb-6 pt-6 md:pt-10 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:items-center lg:gap-14 lg:pb-8 lg:pt-12">
-        {text}
-        {media("28px", 1.1)}
+        <div>
+          <Pill>{t.hero.eyebrow}</Pill>
+          <Display as="h1" text={t.hero.heading} className="mt-5 text-[36px] leading-[1.06] md:text-[52px] lg:text-[50px] xl:text-[58px] xl:leading-[1.04]" statementClassName="md:text-[46px]!" />
+          {intro ? <p className="mt-5 max-w-[540px] text-[16px] leading-[1.7] text-body md:text-[18px]">{intro}</p> : null}
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            {t.hero.cta ? (
+              <Button href={t.hero.cta.href} className="w-full sm:w-auto">
+                {t.hero.cta.label}
+              </Button>
+            ) : null}
+            <Button href={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} variant="ghost" arrow={false} className="w-full sm:w-auto">
+              {settings.phone}
+            </Button>
+          </div>
+        </div>
+        {pairs ? (
+          <BeforeAfterCompare images={pairs} label={pairsLabel} priority />
+        ) : photo ? (
+          // The photo itself: cropped to a set shape only outside its faces (keep boxes), 4:3 on phones.
+          <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority hero radius="28px" frameRatio={1.1} mobileRatio={4 / 3} cap="clamp(380px, 56vh, 560px)" sizes="(min-width: 1340px) 580px, (min-width: 1024px) 45vw, 100vw" />
+        ) : null}
       </div>
-      {figures ? <div className="container-x border-t border-ink/10 py-5 md:py-6">{figures}</div> : null}
+      {trust.length ? (
+        <div className="container-x border-t border-ink/10 py-5 md:py-6">
+          <dl className="flex flex-wrap gap-x-8 gap-y-3 md:gap-x-12">
+            {trust.map((s) => (
+              <div key={s.label} className="flex items-baseline gap-2.5">
+                <dd className="font-display text-[24px] font-light leading-none text-teal md:text-[28px]">{s.value}</dd>
+                <dt className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : null}
     </section>
   );
 }
 
-/** One detail topic: photo and text side by side, the photo on alternating sides; a text row on a soft panel when there is no photo. */
+/** One detail topic, full width: photo and text side by side, the photo on alternating sides; text only when there is no photo. */
 function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string; photo?: Img; n: number; flip: boolean }) {
-  const num = (
-    <span aria-hidden="true" className="font-display text-[20px] italic text-teal before:content-[attr(data-n)] md:text-[24px]" data-n={String(n).padStart(2, "0")} />
-  );
   const text = (
     <div>
-      {num}
+      <span aria-hidden="true" className="font-display text-[20px] italic text-teal before:content-[attr(data-n)] md:text-[22px]" data-n={String(n).padStart(2, "0")} />
       <h2 className="mt-3 text-[28px] leading-[1.15] md:text-[38px]">{item.heading}</h2>
-      <span aria-hidden="true" className="mt-6 block h-px w-14 bg-sand" />
-      <ReadMore fold={richLength(item.body) > 520} height={190} className="mt-6">
+      <span aria-hidden="true" className="mt-5 block h-px w-14 bg-sand" />
+      <ReadMore fold={richLength(item.body) > 520} height={190} className="mt-5">
         <RichText value={item.body} className="text-[15px] leading-[1.8] md:text-[16px] [&_p]:mb-4" />
       </ReadMore>
     </div>
   );
   if (!photo) {
     return (
-      <section id={id} aria-label={item.heading} className="scroll-mt-28 border-t border-line py-8 md:py-10">
-        <div className="max-w-[780px]">{text}</div>
+      <section id={id} aria-label={item.heading} className="scroll-mt-28 border-t border-line py-10 md:py-14">
+        <div className="max-w-[820px]">{text}</div>
       </section>
     );
   }
   return (
-    <section id={id} aria-label={item.heading} className="grid scroll-mt-28 items-center gap-6 border-t border-line py-8 md:grid-cols-2 md:gap-12 md:py-10 xl:gap-16">
-      <div className={`${flip ? "md:order-2" : ""}`}>
-        <FramedPhoto img={photo} alt={photo.alt || item.heading} cap="min(560px, 65vh)" radius="var(--radius-card)" sizes="(min-width: 1340px) 460px, (min-width: 768px) 40vw, 100vw" />
+    <section id={id} aria-label={item.heading} className="grid scroll-mt-28 items-center gap-7 border-t border-line py-10 md:grid-cols-2 md:gap-14 md:py-14 xl:gap-20">
+      <div className={flip ? "md:order-2" : ""}>
+        <FramedPhoto img={photo} alt={photo.alt || item.heading} cap="min(520px, 62vh)" radius="var(--radius-card)" sizes="(min-width: 1340px) 620px, (min-width: 768px) 48vw, 100vw" />
       </div>
-      <div className={flip ? "md:order-1" : ""}>{text}</div>
+      <div className={`max-w-[580px] ${flip ? "md:order-1" : ""}`}>{text}</div>
     </section>
   );
 }
@@ -328,13 +304,13 @@ function DetailRow({ item, id, photo, n, flip }: { item: DetailItem; id: string;
 /** Closing call: the home page's closing words and buttons on the deep teal, beside a real practice photo. */
 function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img }) {
   return (
-    <section aria-label={band.heading} className="py-6 md:py-8">
+    <section aria-label={band.heading} className="py-10 md:py-14">
       <div className="container-x">
         <div className="on-dark teal-base grid overflow-hidden rounded-[var(--radius-panel)] text-ivory lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
           {photo ? (
-            // The photo at its own shape (never cropped), centred in its half of the band.
+            // A real practice photo, rounded, no frame: a set shape cropped only outside its faces (keep boxes).
             <div className="flex items-center justify-center p-5 md:p-8 lg:order-2">
-              <FramedPhoto img={photo} alt={photo.alt || band.heading} cap="min(440px, 60vh)" radius="var(--radius-card)" sizes="(min-width: 1340px) 560px, (min-width: 1024px) 45vw, 100vw" />
+              <FramedPhoto img={photo} alt={photo.alt || band.heading} cap="min(460px, 60vh)" frameRatio={1.25} mobileRatio={4 / 3} radius="var(--radius-card)" sizes="(min-width: 1340px) 560px, (min-width: 1024px) 45vw, 100vw" />
             </div>
           ) : null}
           <div className="flex flex-col items-start justify-center px-6 py-10 md:px-12 md:py-12 lg:order-1 lg:px-16 lg:py-12">

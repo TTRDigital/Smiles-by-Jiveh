@@ -3,11 +3,14 @@
  * TTR-4016 / TTR-4036 (Kia, Dec 9): a photo must never cut a face, and must never be so large it fills the screen.
  * Renders every page of the live sitemap on staging at 375x812, 390x844, 1440x900 and 1920x1080, scrolls to the bottom
  * so lazy photos load, and for every visible photo works out which part of it shows (object-fit, object-position and
- * every clipping parent). Two rules:
+ * every clipping parent). Three rules:
  *  1. People photos (lib/data/people-photos.json): the photo's keep box (every face with hair and chin, set by eye;
  *     the whole photo when it has none) must be fully visible. Cropping background outside the box is fine.
  *  2. No photo taller than 70% of the screen (--tall=0.7), measured on the img element cut to what shows, after load
  *     plus 2 seconds. The full-screen home banner (data-full-bleed): no taller than 85%.
+ *  3. No frame around a hero photo ([data-hero-photo], TTR-4036): no border, padding, outline or shadow on its wrapper,
+ *     the photo fills the wrapper (object-fit cover), and no light strip over 2px along any edge, or along 30% of one (a
+ *     pixel scan of the screenshot). A white strip baked into a photo's file is listed in lib/data/photo-trim.json and kept out of frame.
  * The before and after slider shows halves of one pair file by design: its height counts, its crop doesn't.
  * Not checked: the Google reviews widget, the header, footer and nav.
  *
@@ -32,6 +35,12 @@ const STAGING = String(args.staging || process.env.STAGING_URL || "https://smile
 const WIDTHS = String(args.widths || "375,390,1440,1920").split(",").map(Number);
 // Keep boxes: the part of each people photo that must stay visible (faces), or null for the whole photo.
 const KEEP = JSON.parse(readFileSync(new URL("../lib/data/people-photos.json", import.meta.url), "utf8")).people;
+// Photos whose file has a white strip along an edge, pushed out of the frame by FramedPhoto: not part of the keep box.
+const TRIM_DATA = JSON.parse(readFileSync(new URL("../lib/data/photo-trim.json", import.meta.url), "utf8"));
+const TRIMS = TRIM_DATA.trims;
+// Photos that are white or very light at an edge in the picture itself (backdrop, wall, counter): noted, not failed.
+const BACKDROPS = new Set(TRIM_DATA.backdrops ?? []);
+const notes = new Map();
 const VIEWPORT_H = { 375: 812, 390: 844, 1440: 900, 1920: 1080 };
 const TALL = Number(args.tall || 0.7);
 
@@ -104,6 +113,78 @@ function measure() {
   return out;
 }
 
+/** Rule 3 for each hero photo ([data-hero-photo]) on the page: styles, fill and a pixel scan of its edges. */
+async function heroEdges(page) {
+  const out = [];
+  const heroes = page.locator("[data-hero-photo]");
+  const n = await heroes.count();
+  for (let i = 0; i < n; i++) {
+    const el = heroes.nth(i);
+    if (!(await el.isVisible())) continue;
+    const css = await el.evaluate((w) => {
+      const s = getComputedStyle(w);
+      const img = w.querySelector("img");
+      const wr = w.getBoundingClientRect();
+      const ir = img?.getBoundingClientRect();
+      const bad = [];
+      for (const side of ["Top", "Right", "Bottom", "Left"]) {
+        if (parseFloat(s[`border${side}Width`]) > 0 && s[`border${side}Style`] !== "none") bad.push(`border-${side.toLowerCase()} ${s[`border${side}Width`]}`);
+        if (parseFloat(s[`padding${side}`]) > 0) bad.push(`padding-${side.toLowerCase()} ${s[`padding${side}`]}`);
+      }
+      if (s.boxShadow !== "none") bad.push(`box-shadow ${s.boxShadow}`);
+      if (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) bad.push(`outline ${s.outlineWidth}`);
+      const fills = ir && ir.left <= wr.left + 1 && ir.top <= wr.top + 1 && ir.right >= wr.right - 1 && ir.bottom >= wr.bottom - 1;
+      if (!fills) bad.push("the photo does not fill its frame");
+      else if (img && getComputedStyle(img).objectFit !== "cover") bad.push(`object-fit ${getComputedStyle(img).objectFit} (not cover)`);
+      if (!fills && s.backgroundColor !== "rgba(0, 0, 0, 0)") bad.push(`background ${s.backgroundColor} shows`);
+      return { bad, src: img?.currentSrc || img?.src || "" };
+    });
+    const name = normalise(css.src);
+    if (css.bad.length) out.push({ name, rule: `frame style: ${css.bad.join("; ")}` });
+    const strips = edgeStrips(await el.screenshot({ animations: "disabled" }));
+    const over = Object.entries(await strips).filter(([, px]) => px > 2);
+    if (over.length && BACKDROPS.has(name)) notes.set(name, `${name}: light ${over.map(([side, px]) => `${side} ${px}px`).join(", ")} is the photo's own light background`);
+    else if (over.length) out.push({ name, rule: `light strip along the ${over.map(([side, px]) => `${side} (${px}px)`).join(", ")}` });
+  }
+  return out;
+}
+
+/**
+ * How many pixel rows or columns from each edge are a light strip: a line whose middle 80% (clear of rounded corners)
+ * has one unbroken light run (every channel over 225) at least 30% of its length. A frame or a composite's white margin
+ * runs along the edge like that, even when it shows on only part of it.
+ */
+async function edgeStrips(png) {
+  const sharp = createRequire(import.meta.url)("sharp");
+  const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H, channels: C } = info;
+  const light = (x, y) => {
+    const i = (y * W + x) * C;
+    return data[i] > 225 && data[i + 1] > 225 && data[i + 2] > 225;
+  };
+  const run = (count, len, at) => {
+    const a = Math.floor(len * 0.1);
+    const z = Math.ceil(len * 0.9);
+    let k = 0;
+    for (; k < Math.min(count, 40); k++) {
+      let best = 0;
+      let cur = 0;
+      for (let j = a; j < z; j++) {
+        cur = at(k, j) ? cur + 1 : 0;
+        best = Math.max(best, cur);
+      }
+      if (best < len * 0.3) break;
+    }
+    return k;
+  };
+  return {
+    top: run(H, W, (k, j) => light(j, k)),
+    bottom: run(H, W, (k, j) => light(j, H - 1 - k)),
+    left: run(W, H, (k, j) => light(k, j)),
+    right: run(W, H, (k, j) => light(W - 1 - k, j)),
+  };
+}
+
 async function main() {
   if (args.preview && skipWithoutPreview("the crop check")) return;
   const { chromium } = loadPlaywright();
@@ -134,7 +215,9 @@ async function main() {
             const where = `(section "${m.section ?? m.label}", y=${m.top})`;
             // Rule 1: no face cut. A people photo's keep box (or the whole photo when it has none) must be fully visible.
             if (name in KEEP && !m.inSlider) {
-              const k = KEEP[name] ?? [0, 0, 1, 1];
+              const [l, t, r, b] = TRIMS[name] ?? [0, 0, 0, 0];
+              const k0 = KEEP[name] ?? [0, 0, 1, 1];
+              const k = [Math.max(k0[0], l), Math.max(k0[1], t), Math.min(k0[2], 1 - r), Math.min(k0[3], 1 - b)];
               // 2% of the photo: frames round to whole pixels and the white border overlaps by a pixel or two.
               const tol = 0.02;
               const miss = [k[0] < m.seen[0] - tol && "left", k[1] < m.seen[1] - tol && "top", k[2] > m.seen[2] + tol && "right", k[3] > m.seen[3] + tol && "bottom"].filter(Boolean);
@@ -146,6 +229,9 @@ async function main() {
             const limit = share * (VIEWPORT_H[w] ?? 900);
             if (m.shownHeight > limit + 1) flags.push({ path, width: w, name, rule: `${Math.round(m.shownHeight)}px tall, over ${Math.round(limit)}px (${Math.round(share * 100)}% of the screen)`, where });
           }
+          // Rule 3: no frame around a hero photo (TTR-4036). Its wrapper has no border, padding, outline or shadow, the
+          // photo fills it, and no light strip over 2px shows along any edge.
+          for (const f of await heroEdges(page)) flags.push({ path, width: w, name: f.name, rule: f.rule, where: "(hero photo)" });
         }
         await page.close();
       }),
@@ -155,8 +241,9 @@ async function main() {
   await browser.close();
   flags.sort((a, b) => a.path.localeCompare(b.path) || a.width - b.width);
   for (const f of flags) console.log(`PHOTO  ${f.path} @${f.width}  ${f.name}  ${f.rule}  ${f.where}`);
+  for (const n of notes.values()) console.log(`NOTE   ${n} (lib/data/photo-trim.json backdrops)`);
   const pages = new Set(flags.map((f) => f.path));
-  console.log(`\n${list.length - pages.size}/${list.length} pages: no face cut and no photo taller than ${TALL * 100}% of the screen, at ${WIDTHS.join(", ")}.`);
+  console.log(`\n${list.length - pages.size}/${list.length} pages: no face cut, no photo taller than ${TALL * 100}% of the screen and no frame or light strip around a hero photo, at ${WIDTHS.join(", ")}.`);
   if (flags.length) process.exitCode = 1;
 }
 

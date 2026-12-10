@@ -83,7 +83,7 @@
    0.64
   ],
   "treatments/dental-bridges": null,
-  "treatments/dental-crowns": null,
+  "treatments/dental-crowns": [0.04, 0.03, 0.96, 0.97],
   "treatments/smiling-man": [
    0.2,
    0.0,

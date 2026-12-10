@@ -20,10 +20,13 @@ export function CardsSection({ block }: { block: CardsBlock }) {
       </div>
       {block.cards?.length ? (
         block.layout === "list" ? (
-          <ul className="mx-auto mt-8 grid max-w-[1150px] gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+          // Benefits as cards: an icon in a soft circle and the line beside it (TTR-4036).
+          <ul className="mx-auto mt-8 grid max-w-[1150px] gap-3 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-3">
             {block.cards.map((c) => (
-              <li key={c.title} className="flex items-start gap-4 border-b border-line py-5 text-[15px] leading-snug text-ink">
-                <Icon name={c.icon ?? "hand-point-right"} className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+              <li key={c.title} className="flex items-center gap-4 rounded-[var(--radius-card)] bg-paper p-5 text-left text-[15px] leading-snug text-ink ring-1 ring-line md:p-6">
+                <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mist text-teal">
+                  <Icon name={c.icon && c.icon !== "hand-point-right" ? c.icon : "check"} className="h-5 w-5" strokeWidth={1.6} />
+                </span>
                 {c.title}
               </li>
             ))}
