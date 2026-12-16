@@ -831,7 +831,7 @@ export const fallbackTreatments: Treatment[] = [
         "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Smiles By Jiveh, we offer professional whitening solutions to safely brighten your smile, including in-office Zoom whitening, custom take-home whitening trays, and Opalescence Go for a simple, effective, low-sensitivity option. Each treatment is designed to deliver natural-looking, confident results.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
-      images: [images.whiteningHero],
+      images: [images.serviceCosmetic],
     },
     blocks: [
       {
