@@ -69,7 +69,8 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       ? { ...item, children: [...(item.children ?? []).slice(0, 2), { label: "Membership", href: "/membership/" }, ...(item.children ?? []).slice(2)] }
       : item,
   );
-  return { ...s, nav, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
+  // Jiveh Aesthetics: always this site's own logo ("Jiveh" with "aesthetics"); the logo in Sanity is still the live site's.
+  return { ...s, nav, logo: fallbackSettings.logo, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
 });
 
 export const getShared = cache(async (): Promise<SharedSections> => {

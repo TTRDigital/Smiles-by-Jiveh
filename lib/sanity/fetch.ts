@@ -35,11 +35,24 @@ export async function sanityFetch<T>(query: string, params: Record<string, unkno
       return null;
     }
     const json = (await res.json()) as { result?: T };
-    return json.result ?? null;
+    return json.result == null ? null : renamePractice(json.result);
   } catch (error) {
     console.warn("[sanity] fetch failed, using fallbacks", error);
     return null;
   }
+}
+
+/*
+ * Jiveh Aesthetics (Dec 18, 2026): the practice is renamed on this version of the site. Sanity is shared with the
+ * live smilesbyjiveh.com, which still says "Smiles By Jiveh", so the content stays as it is in Sanity and this site
+ * swaps the name as it reads it. Slugs, ids and the smilesbyjiveh.com domain and email are untouched (no spaces).
+ */
+const OLD_NAME = /smiles by jiveh(?! main form)/gi;
+function renamePractice<T>(value: T): T {
+  if (typeof value === "string") return value.replace(OLD_NAME, "Jiveh Aesthetics") as T;
+  if (Array.isArray(value)) return value.map(renamePractice) as T;
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, renamePractice(v)])) as T;
+  return value;
 }
 
 // draftMode() throws outside a request (generateStaticParams at build time, where the
