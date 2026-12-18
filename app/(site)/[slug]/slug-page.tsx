@@ -29,14 +29,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 /* Service pages that also show the home page's Before and After gallery (same photos, heading and labels), placed
-   right after the page's main treatment content (its first details section). Not Dental Veneers, whose banner already
-   shows these same photos, nor the general dentistry pages. The practice's review (Dec 18) took it off Dental Bridges,
-   Dentures, Invisalign, Clear Aligners, Dental Implants, All-on-X, Full Mouth Reconstruction and Worn Teeth
-   Rehabilitation. */
-const beforeAfterPages = new Set(["cosmetic-dentistry", "teeth-whitening-treatment", "smile-makeovers", "reconstructive-dentistry", "dental-crowns"]);
+   right after the page's main treatment content (its first details section). The practice's review (Dec 18): it
+   belongs only on some cosmetic pages, so it is on these three; Dental Veneers shows the same photos in its banner. */
+const beforeAfterPages = new Set(["cosmetic-dentistry", "teeth-whitening-treatment", "smile-makeovers"]);
 
-/* The practice's review (Dec 18): no photo beside a page's first topics (numbered 01, 02, ...); the number is how many.
-   Later topics keep the photo they had. */
+/* The practice's review (Dec 18): no photo beside a page's first topics (numbered 01, 02, ...); the number is how many
+   (Infinity: every topic). Later topics keep the photo they had. */
 const textOnlyTopics: Record<string, number> = {
   "dental-crowns": 3,
   "dental-bridges": 3,
@@ -53,7 +51,8 @@ const textOnlyTopics: Record<string, number> = {
   "laser-dental-treatment": 3,
   "all-on-x-full-arch-restoration": 3,
   "full-mouth-reconstruction": 3,
-  "cosmetic-dentistry": 3,
+  "cosmetic-dentistry": Infinity,
+  "reconstructive-dentistry": 3,
   "dental-veneers": 4,
   "worn-teeth-rehabilitation": 4,
   "tmj-treatment": 1,
