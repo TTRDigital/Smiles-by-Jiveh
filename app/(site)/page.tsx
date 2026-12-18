@@ -7,6 +7,7 @@ import { SeoSchema } from "@/components/ui/JsonLd";
 import { Display } from "@/components/ui/Display";
 import { Pill } from "@/components/ui/Pill";
 import { ReviewsWidget } from "@/components/sections/Reviews";
+import { HomeMembership } from "@/components/sections/Membership";
 
 export async function generateMetadata(): Promise<Metadata> {
   const home = await getHome();
@@ -19,6 +20,7 @@ export default async function HomePage() {
     <>
       <SeoSchema seo={home.seo} />
       <HomeHero hero={home.hero} />
+      <HomeMembership />
       <HomeIntro intro={home.intro} />
       <HomeAbout about={home.about} />
       <HomeServices services={home.services} />

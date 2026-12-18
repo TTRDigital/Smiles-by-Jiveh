@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/", 1, "weekly"),
     entry("/who-we-are/", 0.8),
     entry("/meet-dr-jiveh/", 0.8),
+    entry("/membership/", 0.8),
     entry("/insurance-payment-options/", 0.7),
     entry("/appointment/", 0.9),
     ...treatments.map((t) => entry(`/${t.slug}/`, ["general-dentistry", "cosmetic-dentistry", "reconstructive-dentistry"].includes(t.slug) ? 0.9 : 0.8)),

@@ -63,7 +63,13 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   const s = merge(fallbackSettings, cms);
   // tel: link always follows the displayed phone number.
   const digits = s.phone.replace(/\D/g, "");
-  return { ...s, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
+  // Jiveh Aesthetics: the Membership page sits in the About ("Our Practice") menu, even when the menu comes from Sanity.
+  const nav = s.nav.map((item, i) =>
+    i === s.nav.findIndex((n) => n.href === "/who-we-are/" && n.children?.length) && !item.children?.some((c) => c.href === "/membership/")
+      ? { ...item, children: [...(item.children ?? []).slice(0, 2), { label: "Membership", href: "/membership/" }, ...(item.children ?? []).slice(2)] }
+      : item,
+  );
+  return { ...s, nav, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
 });
 
 export const getShared = cache(async (): Promise<SharedSections> => {
