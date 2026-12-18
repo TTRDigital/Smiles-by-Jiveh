@@ -53,7 +53,12 @@ export default function MembershipPage() {
           <div className="mt-8">
             <Button href={m.phoneHref}>Call (561) 798-9997</Button>
           </div>
-          <p className="mx-auto mt-10 max-w-[680px] text-[13px] leading-[1.7] text-muted">{m.fine}</p>
+          <p className="mt-10 text-[14px] leading-[1.7] text-ink">
+            {m.practice}
+            <br />
+            {m.contact}
+          </p>
+          <p className="mx-auto mt-6 max-w-[680px] text-[13px] leading-[1.7] text-muted">{m.fine}</p>
         </div>
       </section>
     </>

@@ -66,7 +66,10 @@ export function HomeMembership() {
             <MembershipPlanCard key={plan.name} plan={plan} deep={i === 1} />
           ))}
         </div>
-        <div className="mx-auto mt-10 grid max-w-[1040px] gap-6 md:grid-cols-2 md:gap-8">
+        <div className="mt-12 text-center">
+          <Pill centered>{m.perksHeading}</Pill>
+        </div>
+        <div className="mx-auto mt-7 grid max-w-[1040px] gap-6 md:grid-cols-2 md:gap-8">
           {m.perks.map((p) => (
             <div key={p.value} className="border-t-2 border-sand pt-4">
               <p className="font-display text-[26px] leading-none text-heading md:text-[30px]">{p.value}</p>
@@ -77,12 +80,14 @@ export function HomeMembership() {
         <p className="mx-auto mt-8 max-w-[1040px] rounded-[var(--radius-card)] bg-cream px-6 py-5 text-center text-[15px] leading-[1.7]">
           <strong className="font-semibold text-sand-deep">{m.founding.label}</strong> {m.founding.text}
         </p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
+        <p className="mx-auto mt-10 max-w-[760px] text-center font-display text-[22px] leading-[1.35] text-heading md:text-[26px]">{m.join}</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Button href="/membership/">{m.heading}</Button>
           <Button href={m.phoneHref} variant="outline" arrow={false}>
             (561) 798-9997
           </Button>
         </div>
+        <p className="mx-auto mt-8 max-w-[680px] text-center text-[13px] leading-[1.7] text-muted">{m.fine}</p>
       </div>
     </section>
   );

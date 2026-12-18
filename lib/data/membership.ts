@@ -61,6 +61,8 @@ export const membership = {
   },
   join: "To join, call 561-798-9997 for your exam with Dr. Jiveh.",
   phoneHref: "tel:5617989997",
+  practice: "Jiveh Aesthetics, Cosmetic, Implant and Biological Dentistry · Dr. Farokh Jiveh, DDS",
+  contact: "11989 Southern Boulevard, Royal Palm Beach, FL 33411 · admin@smilesbyjiveh.com · smilesbyjiveh.com",
   fine: "Not dental insurance: a direct membership agreement with our practice for the services listed. Renews automatically unless cancelled in writing one month before renewal. Non-refundable. Full terms in the membership agreement.",
   seo: {
     title: "Jiveh Aesthetics Membership - Royal Palm Beach, FL",

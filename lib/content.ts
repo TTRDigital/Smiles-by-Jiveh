@@ -64,11 +64,13 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   // tel: link always follows the displayed phone number.
   const digits = s.phone.replace(/\D/g, "");
   // Jiveh Aesthetics: the Membership page sits in the About ("Our Practice") menu, even when the menu comes from Sanity.
-  const nav = s.nav.map((item, i) =>
+  const submenus = s.nav.map((item, i) =>
     i === s.nav.findIndex((n) => n.href === "/who-we-are/" && n.children?.length) && !item.children?.some((c) => c.href === "/membership/")
       ? { ...item, children: [...(item.children ?? []).slice(0, 2), { label: "Membership", href: "/membership/" }, ...(item.children ?? []).slice(2)] }
       : item,
   );
+  // Top menu (client, Dec 18): no "Home" (the logo goes home), and Membership last, right before Book An Appointment.
+  const nav = [...submenus.filter((n) => n.href !== "/" && n.href !== "/membership/"), { label: "Membership", href: "/membership/" }];
   // Jiveh Aesthetics: always this site's own logo ("Jiveh" with "aesthetics"); the logo in Sanity is still the live site's.
   return { ...s, nav, logo: fallbackSettings.logo, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
 });
