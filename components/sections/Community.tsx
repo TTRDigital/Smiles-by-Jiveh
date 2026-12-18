@@ -28,9 +28,10 @@ export function communityMetadata(page: CommunityPage): Metadata {
   };
 }
 
-/** One community page: title beside the photo, the care we provide, why the practice, visit us, the closing band. */
+/** One community page: title beside the photo, the care we provide and why the practice (when the page has them), visit us, the closing band. */
 export function Community({ page }: { page: CommunityPage }) {
   const s = fallbackSettings;
+  const { care, why } = page;
   const band = { heading: page.close.heading, text: page.close.text, image: images.ctaBand, ctas: [{ label: page.close.book, href: "/appointment/" }, { label: page.close.call, href: callHref }] };
   return (
     // "contents" keeps the wrapper out of the layout; lang marks the Spanish page for screen readers and search.
@@ -69,37 +70,41 @@ export function Community({ page }: { page: CommunityPage }) {
         </div>
       </section>
 
-      <CardSection label={page.care.heading}>
-        <Display text={page.care.heading} className="text-center text-[30px] leading-[1.12] md:text-[44px]" />
-        {page.care.note ? <p className="mt-4 text-center text-[13.5px] text-body">{page.care.note}</p> : null}
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
-          {page.care.items.map((c) => (
-            <li key={c.title} className="flex flex-col rounded-[var(--radius-panel)] border border-line bg-white/70 p-6 md:p-7">
-              <h3 className="font-display text-[22px] leading-[1.2] md:text-[24px]">{c.title}</h3>
-              <span aria-hidden="true" className="mt-4 block h-px w-10 bg-sand" />
-              <p className="mt-4 flex-1 text-[14.5px] leading-[1.75] md:text-[15px]">{c.text}</p>
-              <Link href={c.href} className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-teal-deep underline-offset-4 hover:underline">
-                {c.link}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </CardSection>
-
-      <section className="container-x pt-6 md:pt-10">
-        <div className="grid gap-10 rounded-[var(--radius-panel)] bg-mist px-5 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16 md:px-14 md:py-16">
-          <Display text={page.why.heading} className="text-[30px] leading-[1.12] md:text-[44px]" />
-          <ul className="divide-y divide-line border-y border-line">
-            {page.why.points.map((t) => (
-              <li key={t} className="flex gap-3 py-4 text-[15px] leading-[1.65] md:text-[16px]">
-                <Check className="mt-[4px] h-4 w-4 shrink-0 text-teal" strokeWidth={2.25} aria-hidden="true" />
-                <span>{t}</span>
+      {care ? (
+        <CardSection label={care.heading}>
+          <Display text={care.heading} className="text-center text-[30px] leading-[1.12] md:text-[44px]" />
+          {care.note ? <p className="mt-4 text-center text-[13.5px] text-body">{care.note}</p> : null}
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
+            {care.items.map((c) => (
+              <li key={c.title} className="flex flex-col rounded-[var(--radius-panel)] border border-line bg-white/70 p-6 md:p-7">
+                <h3 className="font-display text-[22px] leading-[1.2] md:text-[24px]">{c.title}</h3>
+                <span aria-hidden="true" className="mt-4 block h-px w-10 bg-sand" />
+                <p className="mt-4 flex-1 text-[14.5px] leading-[1.75] md:text-[15px]">{c.text}</p>
+                <Link href={c.href} className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-teal-deep underline-offset-4 hover:underline">
+                  {c.link}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </CardSection>
+      ) : null}
+
+      {why ? (
+        <section className="container-x pt-6 md:pt-10">
+          <div className="grid gap-10 rounded-[var(--radius-panel)] bg-mist px-5 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16 md:px-14 md:py-16">
+            <Display text={why.heading} className="text-[30px] leading-[1.12] md:text-[44px]" />
+            <ul className="divide-y divide-line border-y border-line">
+              {why.points.map((t) => (
+                <li key={t} className="flex gap-3 py-4 text-[15px] leading-[1.65] md:text-[16px]">
+                  <Check className="mt-[4px] h-4 w-4 shrink-0 text-teal" strokeWidth={2.25} aria-hidden="true" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section className="container-x pt-14 md:pt-20">
         <div className="grid gap-8 border-t border-line pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16 md:pt-12">
