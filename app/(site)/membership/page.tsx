@@ -15,7 +15,7 @@ import { membership as m } from "@/lib/data/membership";
 /*
  * The membership page, word for word from the practice's "Jiveh Aesthetics Membership — Website Copy"
  * (Dec 16, 2026): hero, introduction, dentistry without the middleman, the two plans, which plan, founding member
- * offer, how to join, questions, fine print. The practice asked (Dec 18) to leave out the copy's "Compare the plans"
+ * offer, how to join, questions, fine print. The practice asked (Dec 18) to leave out the copy's plan comparison
  * and "What your membership is worth" sections and to keep "Choose your membership".
  */
 

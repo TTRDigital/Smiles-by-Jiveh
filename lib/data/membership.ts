@@ -41,7 +41,7 @@ export const membership = {
       "One thoughtful annual membership for the care your smile needs all year. No insurance company in between. No claim forms, no waiting periods, no annual maximums. Just you, our team, and dentistry that is never rushed.",
     launch: { label: "Founding member offer:", text: "the first five patients to join in January receive a complimentary professional at-home whitening kit." },
     mainButton: `Call to Join: ${phone}`,
-    secondary: "Compare the plans",
+    secondary: "Choose your membership",
     fine: "The Jiveh Aesthetics Membership is not dental insurance. It is a direct membership agreement with our practice for the services listed. Membership terms apply.",
   },
 
