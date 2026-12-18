@@ -95,7 +95,7 @@ export function GhlFormEmbed({
           loading={eager ? "lazy" : undefined}
           src={`https://api.leadconnectorhq.com/widget/form/${formId}`}
           id={`inline-${formId}`}
-          title={title}
+          title="Jiveh Aesthetics appointment form"
           data-layout="{'id':'INLINE'}"
           data-trigger-type="alwaysShow"
           data-trigger-value=""
