@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Block, DetailItem, FaqBlock, HomeContent, Img, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
 import { slugify } from "@/lib/text";
 import { richLength } from "@/lib/rich";
@@ -15,6 +16,7 @@ import { CardsSection } from "@/components/sections/CardsSection";
 import { SplitSection } from "@/components/sections/SplitSection";
 import { ProcessTimeline, ReviewsCard, WhyChooseUs, whyStats } from "@/components/sections/SharedSections";
 import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
+import { HomeMembership } from "@/components/sections/Membership";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { StackCards } from "@/components/ui/StackCards";
 
@@ -42,12 +44,18 @@ type Props = {
   /** The home gallery's heading and eyebrow, for a page whose own banner is Dr. Jiveh's before and after photos. */
   galleryText: HomeContent["beforeAfter"];
   ctaBand: HomeContent["ctaBand"];
+  /** How many of the first topics show no photo (the practice's review, Dec 18). Later topics keep theirs. */
+  textOnlyTopics?: number;
+  /** Show the home page's membership section above Why Choose. */
+  membership?: boolean;
+  /** A heading and text of the practice's own, before the topics. */
+  feature?: { heading: string; text: string };
 };
 
 /** Dr. Jiveh's before and after pairs from the live home gallery (and Dental Veneers' banner). */
 const isGallery = (src: string) => /^before-after\/(smile|veneers-mobile)-/.test(photoKey(src));
 
-export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand }: Props) {
+export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand, textOnlyTopics = 0, membership = false, feature }: Props) {
   // Dental Veneers: its live banner is the before and after pairs, so its hero is the compare slider (no second gallery).
   const heroPairs = t.hero.images.length > 0 && t.hero.images.every((im) => isGallery(im.src)) ? t.hero.images : null;
   const photo = heroPairs ? undefined : t.hero.images[0];
@@ -82,7 +90,10 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
     }
   }
   const ctaPhoto = take();
-  const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? take() }));
+  // Photos are given out first and only then dropped from the first topics, so later topics keep the photo they had.
+  const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? take() })).map((r, i) => (i < textOnlyTopics ? { ...r, photo: undefined } : r));
+  // The membership section goes above Why Choose; a page without Why Choose shows it before the reviews.
+  const hasWhy = rest.some((b) => b._type === "sharedBlock" && b.kind === "whyChooseUs");
 
   const [lead, ...more] = t.hero.text;
   const { intro, rest: leadRest } = splitLead(lead);
@@ -106,6 +117,8 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
             </ReadMore>
           ) : null}
         </section>
+
+        {feature ? <FeatureBlock heading={feature.heading} text={feature.text} /> : null}
 
         {rows.length ? (
           // Phones: the topics as cards that stack over one another as you scroll (the home page's card stack, Kia and
@@ -134,12 +147,20 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
 
       {rest.map((b, i) => {
         const key = b._key ?? `${b._type}-${i}`;
-        if (b._type === "sharedBlock" && b.kind === "whyChooseUs") return <WhyChooseUs key={key} id="why-choose" data={shared.whyChooseUs} photo={WHY_PHOTO} />;
+        if (b._type === "sharedBlock" && b.kind === "whyChooseUs")
+          return (
+            <Fragment key={key}>
+              {membership ? <HomeMembership /> : null}
+              <WhyChooseUs id="why-choose" data={shared.whyChooseUs} photo={WHY_PHOTO} />
+            </Fragment>
+          );
         if (b._type === "sharedBlock" && b.kind === "process") return <ProcessTimeline key={key} id="process" data={shared.process} showCtas={!b.hideButtons} />;
         if (b._type === "cardsBlock") return <CardsSection key={key} block={b} />;
         if (b._type === "splitBlock") return <SplitSection key={key} block={splitPhoto.has(b) ? { ...b, image: splitPhoto.get(b)! } : b} />;
         return null;
       })}
+
+      {membership && !hasWhy ? <HomeMembership /> : null}
 
       <ReviewsCard id="reviews" data={shared.testimonials} settings={settings} reviews={reviews} />
 
@@ -304,6 +325,17 @@ function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img })
           </div>
         </div>
       </div>
+    </section>
+  );
+}
+
+/** A short block of the practice's own words before the topics: heading and text on warm cream, centred. */
+function FeatureBlock({ heading, text }: { heading: string; text: string }) {
+  return (
+    <section aria-label={heading} className="mx-auto mb-8 max-w-[960px] rounded-[var(--radius-card)] bg-cream px-6 py-9 text-center md:mb-12 md:px-14 md:py-12">
+      <Display text={heading} className="text-[28px] leading-[1.15] md:text-[40px]" />
+      <span aria-hidden="true" className="mx-auto mt-5 block h-px w-14 bg-sand" />
+      <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-[1.8] md:text-[17px]">{text}</p>
     </section>
   );
 }
