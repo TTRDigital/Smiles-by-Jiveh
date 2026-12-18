@@ -8,12 +8,15 @@ import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { CardSection } from "@/components/sections/Card";
+import { MembershipPlanCard } from "@/components/sections/Membership";
+import { PageReviews } from "@/components/sections/PageReviews";
 import { membership as m } from "@/lib/data/membership";
 
 /*
  * The membership page, word for word from the practice's "Jiveh Aesthetics Membership — Website Copy"
- * (Dec 16, 2026): hero, introduction, dentistry without the middleman, the two plans, the comparison,
- * what the membership is worth, which plan, founding member offer, how to join, questions, fine print.
+ * (Dec 16, 2026): hero, introduction, dentistry without the middleman, the two plans, which plan, founding member
+ * offer, how to join, questions, fine print. The practice asked (Dec 18) to leave out the copy's "Compare the plans"
+ * and "What your membership is worth" sections and to keep "Choose your membership".
  */
 
 export const metadata: Metadata = pageMetadata(m.seo, "/membership/");
@@ -62,45 +65,13 @@ export default function MembershipPage() {
         </div>
       </CardSection>
 
-      <CardSection label={p.worth.heading}>
-        <div className="mx-auto max-w-[900px]">
-          <Display text={p.worth.heading} className={`text-center ${h2}`} />
-          <p className="mt-5 text-center text-[15px] leading-[1.8] md:text-[16.5px]">{p.worth.text}</p>
-          <div className="mt-9 overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left text-[14.5px] md:text-[15.5px]">
-              <thead>
-                <tr className="border-b border-teal/40 text-[11.5px] font-bold uppercase tracking-[0.12em] text-teal">
-                  {p.worth.columns.map((c) => (
-                    <th key={c} scope="col" className="py-3 pr-4 font-bold">
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {p.worth.rows.map(([label, fee, a, b]) => (
-                  <tr key={label} className="border-b border-line align-top">
-                    <th scope="row" className="py-3 pr-4 font-normal text-body">
-                      {label}
-                    </th>
-                    <td className="py-3 pr-4 tabular-nums">{fee}</td>
-                    <td className="py-3 pr-4 tabular-nums">{a}</td>
-                    <td className="py-3 pr-4 tabular-nums">{b}</td>
-                  </tr>
-                ))}
-                {p.worth.totals.map(([label, , a, b], i) => (
-                  <tr key={label} className={i === 2 ? "bg-teal-mist" : "border-b border-line"}>
-                    <th scope="row" className="px-0 py-3 pr-4 font-bold text-ink">
-                      <span className={i === 2 ? "pl-3" : ""}>{label}</span>
-                    </th>
-                    <td className="py-3 pr-4" />
-                    <td className="py-3 pr-4 font-bold tabular-nums text-ink">{a}</td>
-                    <td className="py-3 pr-4 font-bold tabular-nums text-ink">{b}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      <CardSection label={p.chooseHeading}>
+        <span id="plans" aria-hidden="true" className="block scroll-mt-32" />
+        <Display text={p.chooseHeading} className={`text-center ${h2}`} />
+        <div className="mx-auto mt-10 grid max-w-[1040px] gap-6 md:grid-cols-2 md:gap-8">
+          {m.plans.map((plan, i) => (
+            <MembershipPlanCard key={plan.id} plan={plan} deep={i === 1} />
+          ))}
         </div>
       </CardSection>
 
@@ -158,6 +129,8 @@ export default function MembershipPage() {
           </p>
         </div>
       </section>
+
+      <PageReviews />
     </>
   );
 }
