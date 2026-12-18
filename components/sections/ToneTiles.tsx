@@ -15,16 +15,19 @@ const cols = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" } a
 /**
  * Service and approach cards as larger tiles (TTR-4016): each on its own soft tone panel, the title large over it, a
  * small line icon and number at the top, and on desktop every other tile set lower so the row is staggered rather than
- * a grid of icon circles. On phones the tiles stack over one another as you scroll (the home page's card stack,
- * TTR-4036), each with a soft shadow.
+ * a grid of icon circles. The stagger is only for a single row: when the tiles wrap onto a second row it reads as
+ * boxes out of line (the practice's review, Dec 18), so they sit level, and each title starts at the same height
+ * rather than sinking towards the bottom of a tile whose text is short. On phones the tiles stack over one another
+ * as you scroll (the home page's card stack, TTR-4036), each with a soft shadow.
  */
 export function ToneTiles({ cards, columns = 3, label }: { cards: Card[]; columns?: 2 | 3 | 4; label?: string }) {
   const n = Math.min(4, Math.max(2, cards.length === 4 ? 4 : columns)) as 2 | 3 | 4;
+  const stagger = n > 2 && cards.length <= n;
   return (
     <StackCards
       phoneOnly
       label={label ?? "Cards"}
-      className={`md:grid md:grid-cols-2 md:gap-5 lg:gap-6 ${cols[n]} ${n > 2 ? "lg:pb-8" : ""}`}
+      className={`md:grid md:grid-cols-2 md:gap-5 lg:gap-6 ${cols[n]} ${stagger ? "lg:pb-8" : ""}`}
       innerClassName="h-full"
     >
       {cards.map((c, i) => {
@@ -32,13 +35,13 @@ export function ToneTiles({ cards, columns = 3, label }: { cards: Card[]; column
         return (
           <div
             key={c.title}
-            className={`flex h-full min-h-[260px] flex-col rounded-[var(--radius-card)] p-7 shadow-[0_30px_60px_-34px_rgb(36_56_61/0.45)] md:min-h-[340px] md:p-9 md:shadow-none ${t.tile} ${n > 2 && i % 2 ? "lg:translate-y-8" : ""}`}
+            className={`flex h-full min-h-[260px] flex-col rounded-[var(--radius-card)] p-7 shadow-[0_30px_60px_-34px_rgb(36_56_61/0.45)] md:min-h-[340px] md:p-9 md:shadow-none ${t.tile} ${stagger && i % 2 ? "lg:translate-y-8" : ""}`}
           >
             <div className="flex items-center justify-between">
               <span aria-hidden="true" className={`font-display text-[20px] italic before:content-[attr(data-n)] ${t.num}`} data-n={String(i + 1).padStart(2, "0")} />
               {c.icon ? <Icon name={c.icon} className={`h-6 w-6 ${t.icon}`} strokeWidth={1.2} /> : null}
             </div>
-            <h3 className="mt-auto pt-10 text-[25px] leading-[1.15] md:pt-14 md:text-[30px]">{c.title}</h3>
+            <h3 className={`pt-10 text-[25px] leading-[1.15] md:pt-14 md:text-[30px] ${stagger ? "mt-auto" : ""}`}>{c.title}</h3>
             <span aria-hidden="true" className="mt-5 block h-px w-12 bg-ink/25" />
             {c.text ? <p className="mt-5 text-[14.5px] leading-[1.75] text-ink">{c.text}</p> : null}
             {c.href ? (

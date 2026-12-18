@@ -6,6 +6,7 @@ import { breadcrumbSchema, treatmentSchema } from "@/lib/schema";
 import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { ContentPageArticle } from "@/components/pages/ContentPageArticle";
 import { ServiceTemplate } from "@/components/service/ServiceTemplate";
+import { korWhitening } from "@/lib/data/service-extras";
 
 /*
  * Every treatment page lives at the site root (/dental-implants/), as on the old WordPress site.
@@ -28,23 +29,40 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 /* Service pages that also show the home page's Before and After gallery (same photos, heading and labels), placed
-   right after the page's main treatment content (its first details section): the cosmetic and reconstructive pages.
-   Not Dental Veneers, whose banner already shows these same photos, nor the general dentistry pages. */
-const beforeAfterPages = new Set([
-  "cosmetic-dentistry",
-  "teeth-whitening-treatment",
-  "smile-makeovers",
-  "invisalign",
-  "clear-aligners",
-  "reconstructive-dentistry",
-  "dental-implants",
-  "all-on-x-full-arch-restoration",
-  "dental-crowns",
-  "dental-bridges",
-  "dentures",
-  "full-mouth-reconstruction",
-  "worn-teeth-rehabilitation",
-]);
+   right after the page's main treatment content (its first details section). The practice's review (Dec 18): it
+   belongs only on some cosmetic pages, so it is on these three; Dental Veneers shows the same photos in its banner. */
+const beforeAfterPages = new Set(["cosmetic-dentistry", "teeth-whitening-treatment", "smile-makeovers"]);
+
+/* The practice's review (Dec 18): no photo beside a page's first topics (numbered 01, 02, ...); the number is how many
+   (Infinity: every topic). Later topics keep the photo they had. */
+const textOnlyTopics: Record<string, number> = {
+  "dental-crowns": 3,
+  "dental-bridges": 3,
+  dentures: 3,
+  "root-canal-treatment": 3,
+  "sleep-apnea-treatment": 3,
+  "oral-surgery": 3,
+  "sedation-dentistry": 3,
+  "teeth-whitening-treatment": 3,
+  invisalign: 3,
+  "clear-aligners": 3,
+  "tooth-color-fillings": 3,
+  "dental-implants": 3,
+  "laser-dental-treatment": 3,
+  "all-on-x-full-arch-restoration": 3,
+  "full-mouth-reconstruction": 3,
+  "cosmetic-dentistry": Infinity,
+  "reconstructive-dentistry": 3,
+  "dental-veneers": 4,
+  "worn-teeth-rehabilitation": 4,
+  "tmj-treatment": 1,
+};
+
+/* The home page's membership section, above Why Choose (the practice's review, Dec 18). */
+const membershipPages = new Set(["dental-cleanings", "gum-therapy"]);
+
+/* A block of the practice's own words before the page's topics (the practice's review, Dec 18). */
+const features: Record<string, { heading: string; text: string }> = { "teeth-whitening-treatment": korWhitening };
 
 const hubs = { general: "/general-dentistry/", cosmetic: "/cosmetic-dentistry/", restorative: "/reconstructive-dentistry/" } as const;
 const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry", restorative: "Reconstructive Dentistry" } as const;
@@ -71,7 +89,18 @@ export default async function SlugPage(props: Props) {
     <>
       <SeoSchema seo={t.seo} fallback={treatmentSchema(t, path)} />
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <ServiceTemplate t={t} shared={shared} settings={settings} reviews={reviews} beforeAfter={ba} galleryText={home.beforeAfter} ctaBand={home.ctaBand} />
+      <ServiceTemplate
+        t={t}
+        shared={shared}
+        settings={settings}
+        reviews={reviews}
+        beforeAfter={ba}
+        galleryText={home.beforeAfter}
+        ctaBand={home.ctaBand}
+        textOnlyTopics={textOnlyTopics[slug] ?? 0}
+        membership={membershipPages.has(slug)}
+        feature={features[slug]}
+      />
     </>
   );
 }
