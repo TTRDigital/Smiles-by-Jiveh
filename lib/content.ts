@@ -63,10 +63,23 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   const s = merge(fallbackSettings, cms);
   // tel: link always follows the displayed phone number.
   const digits = s.phone.replace(/\D/g, "");
+  const communityLinks = [
+    { label: "Equestrian Community", href: "/equestrian-dentist-wellington/" },
+    { label: "Dentist Away from Home", href: "/dentist-away-from-home/" },
+  ];
   // Jiveh Aesthetics: the Membership page sits in the About ("Our Practice") menu, even when the menu comes from Sanity.
   const submenus = s.nav.map((item, i) =>
     i === s.nav.findIndex((n) => n.href === "/who-we-are/" && n.children?.length) && !item.children?.some((c) => c.href === "/membership/")
-      ? { ...item, children: [...(item.children ?? []).slice(0, 2), { label: "Membership", href: "/membership/" }, ...(item.children ?? []).slice(2)] }
+      ? {
+          ...item,
+          children: [
+            ...(item.children ?? []).slice(0, 2),
+            { label: "Membership", href: "/membership/" },
+            ...(item.children ?? []).slice(2),
+            // Community pages (practice's request, Dec 15): last in the same menu.
+            ...communityLinks.filter((l) => !item.children?.some((c) => c.href === l.href)),
+          ],
+        }
       : item,
   );
   // Top menu (client, Dec 18): no "Home" (the logo goes home), and Membership last, right before Book An Appointment.
