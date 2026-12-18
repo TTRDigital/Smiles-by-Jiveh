@@ -8,7 +8,6 @@ import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { CardSection } from "@/components/sections/Card";
-import { MembershipPlanCard } from "@/components/sections/Membership";
 import { membership as m } from "@/lib/data/membership";
 
 /*
@@ -60,47 +59,6 @@ export default function MembershipPage() {
               ))}
             </ul>
           </div>
-        </div>
-      </CardSection>
-
-      <CardSection label={p.chooseHeading}>
-        <Display text={p.chooseHeading} className={`text-center ${h2}`} />
-        <div className="mx-auto mt-10 grid max-w-[1040px] gap-6 md:grid-cols-2 md:gap-8">
-          {m.plans.map((plan, i) => (
-            <MembershipPlanCard key={plan.id} plan={plan} deep={i === 1} />
-          ))}
-        </div>
-      </CardSection>
-
-      <CardSection label={p.compare.heading}>
-        <span id="compare" aria-hidden="true" className="block scroll-mt-32" />
-        <Display text={p.compare.heading} className={`text-center ${h2}`} />
-        <div className="mx-auto mt-10 max-w-[900px] overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-[14.5px] md:text-[15.5px]">
-            <thead>
-              <tr className="border-b border-teal/40 text-[11.5px] font-bold uppercase tracking-[0.12em] text-teal">
-                <th scope="col" className="w-[34%] py-3 pr-4 font-bold">
-                  <span className="sr-only">Feature</span>
-                </th>
-                {m.plans.map((plan) => (
-                  <th key={plan.id} scope="col" className="py-3 pr-4 font-bold">
-                    {plan.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {p.compare.rows.map(([label, a, b]) => (
-                <tr key={label} className="border-b border-line align-top">
-                  <th scope="row" className="py-3 pr-4 font-semibold text-ink">
-                    {label}
-                  </th>
-                  <td className="py-3 pr-4">{a}</td>
-                  <td className="py-3 pr-4">{b}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
       </CardSection>
 
