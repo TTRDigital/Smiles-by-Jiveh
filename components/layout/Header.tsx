@@ -12,9 +12,11 @@ type Props = { nav: NavItem[]; cta: Cta; phone: string; phoneHref: string; addre
 /** One form for every path: no trailing slash, no /index ("" for home). The server can see /dental-implants and the
     browser /dental-implants/ (Vercel's on-demand render in preview mode); compared raw, the menu disagreed (React #418). */
 const norm = (p: string | null | undefined) => (p ?? "/").split(/[?#]/)[0].replace(/\/index$/, "").replace(/\/+$/, "");
-const isActive = (item: NavItem, path: string) => {
+// One item is marked at a time: the page's own top-level item when it has one (Membership is also in Our Practice).
+const isActive = (item: NavItem, path: string, nav: NavItem[]) => {
   const here = norm(path);
-  return norm(item.href) === here || !!item.children?.some((c) => norm(c.href) === here);
+  if (norm(item.href) === here) return true;
+  return !nav.some((n) => norm(n.href) === here) && !!item.children?.some((c) => norm(c.href) === here);
 };
 
 /**
@@ -75,15 +77,15 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
             <Image src={logo.src} alt={logo.alt || "Jiveh Aesthetics"} width={482} height={230} priority sizes="136px" className="h-[42px] w-auto xl:h-[50px]" />
           </Link>
 
-          <nav aria-label="Main menu" className="hidden h-full items-center xl:flex">
-            <ul className="flex h-full items-center gap-0.5 xl:gap-3">
+          <nav aria-label="Main menu" className="ml-auto hidden h-full items-center pl-10 xl:flex 2xl:pl-16">
+            <ul className="flex h-full items-center gap-1 2xl:gap-2.5">
               {nav.map((item) => (
-                <DesktopItem key={item.label} item={item} active={isActive(item, path)} path={path} />
+                <DesktopItem key={item.label} item={item} active={isActive(item, path, nav)} path={path} />
               ))}
             </ul>
             <Link
               href={cta.href}
-              className="ml-3 inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-teal px-5 text-[12px] font-bold uppercase tracking-[0.08em] xl:h-[46px] xl:px-5 2xl:px-6 2xl:tracking-[0.14em] text-ivory shadow-[0_14px_30px_-14px_rgb(79_109_115/0.75)] transition-colors hover:bg-teal-hi xl:ml-6"
+              className="ml-3 inline-flex h-[42px] items-center whitespace-nowrap rounded-full bg-teal px-5 text-[11px] font-bold uppercase tracking-[0.12em] xl:h-[44px] xl:px-6 text-ivory shadow-[0_14px_30px_-14px_rgb(79_109_115/0.75)] transition-colors hover:bg-teal-hi xl:ml-6"
             >
               {cta.label}
             </Link>
@@ -145,11 +147,11 @@ function DesktopItem({ item, active, path }: { item: NavItem; active: boolean; p
     <Link
       href={item.href}
       aria-current={norm(item.href) === norm(path) ? "page" : undefined}
-      className={`relative flex h-full items-center whitespace-nowrap px-[2px] text-[12px] font-bold uppercase tracking-[0.06em] text-nav transition-colors hover:text-teal-deep 2xl:px-[3px] 2xl:tracking-[0.14em] ${active ? "text-teal-deep" : ""}`}
+      className={`relative flex h-full items-center whitespace-nowrap px-[2px] text-[11px] font-semibold uppercase tracking-[0.1em] text-nav transition-colors hover:text-teal-deep 2xl:tracking-[0.13em] ${active ? "text-teal-deep" : ""}`}
     >
       {item.label}
       {/* Always rendered and only shown when active, so the menu's HTML is the same on the server and in the browser. */}
-      <span aria-hidden="true" className={`absolute inset-x-0 bottom-[24px] h-px bg-teal-soft ${active ? "" : "opacity-0"}`} />
+      <span aria-hidden="true" className={`absolute bottom-[25px] left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full bg-sand ${active ? "" : "opacity-0"}`} />
     </Link>
   );
 
@@ -241,7 +243,7 @@ function MobileMenu({
           <p className="pill mb-6">Menu</p>
           <ul className="grid divide-y divide-line border-y border-line">
             {nav.map((item) => {
-              const active = isActive(item, path);
+              const active = isActive(item, path, nav);
               const isOpen = expanded === item.label;
               return (
                 <li key={item.label}>
