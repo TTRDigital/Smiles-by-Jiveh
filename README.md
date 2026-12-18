@@ -1,4 +1,4 @@
-# Smiles By Jiveh website
+# Jiveh Aesthetics website
 
 Next.js 16 (App Router, static export) + Sanity Studio embedded at `/cms`, Tailwind CSS v4, hosted on **SiteGround** as plain files. Rebuilt from the WordPress/Elementor site at smilesbyjiveh.com by TTR Digital Marketing: same pages, same URLs, same text and photos, with an editorial redesign (see Design).
 
@@ -100,7 +100,7 @@ In Vercel > Project > Settings > Environment Variables, set `GHL_WEBHOOK_URL` (a
 ## Editing in /cms
 
 - **Settings > Site settings:** phone, email, address, hours, menus, footer columns, reviews widget, header button.
-- **Settings > Shared sections:** "Why Choose Smiles By Jiveh", "Our Process" and the reviews heading, shown on many treatment pages.
+- **Settings > Shared sections:** "Why Choose Jiveh Aesthetics", "Our Process" and the reviews heading, shown on many treatment pages.
 - **Pages:** Home, Who We Are, Meet Dr. Jiveh, Insurance & Payment Options, Book An Appointment, Privacy Policy. On Book An Appointment and in the Home "Contact Us" section, "GoHighLevel form ID" picks the embedded GHL form; type `off` to show the website's own form instead (sent through `GHL_WEBHOOK_URL`).
 - **Treatments:** by category (General / Cosmetic / Restorative). Each page is a header plus sections: details with table of contents, cards, text and photo, FAQ, or a shared section.
 - **Reviews / FAQs / Blog posts:** collections.
@@ -136,7 +136,7 @@ Set in the Vercel project (names only; never in the repo): `PREVIEW_SECRET`, `SA
 
 ## New pages (Sanity type `page`, for TTR OS v2)
 
-TTR OS stages a new page as a draft document of type `page`; the page lives at `/<slug>/` (one part, small letters, numbers and dashes, trailing slash). Fields: `title` (the H1), `slug.current`, `body` (portable text: normal, h2, h3, h4, bullet and numbered lists, bold, italic, links), `seo.title`, `seo.description` (the meta description), `seo.schema` (optional JSON-LD text; without it the page gets a plain WebPage; review and rating markup is always removed), `seo.noIndex`, and `path` (`/<slug>/`). A document with only `path` and no `slug` is found by its path. Without `seo.title` the title tag is "<title> - Smiles By Jiveh".
+TTR OS stages a new page as a draft document of type `page`; the page lives at `/<slug>/` (one part, small letters, numbers and dashes, trailing slash). Fields: `title` (the H1), `slug.current`, `body` (portable text: normal, h2, h3, h4, bullet and numbered lists, bold, italic, links), `seo.title`, `seo.description` (the meta description), `seo.schema` (optional JSON-LD text; without it the page gets a plain WebPage; review and rating markup is always removed), `seo.noIndex`, and `path` (`/<slug>/`). A document with only `path` and no `slug` is found by its path. Without `seo.title` the title tag is "<title> - Jiveh Aesthetics".
 
 - The page is rendered by `app/(site)/[slug]/slug-page.tsx` (treatments and pages) through `components/pages/ContentPageArticle.tsx`. A treatment with the same address always wins, and the site's own addresses (`/appointment/`, `/blog/` and so on) can never be taken.
 - Two thin route files pick the behaviour per build (`next.config.ts`): `page.static.tsx` for the SiteGround export (only pages known at build time; a publish needs the rebuild, as for everything else) and `page.vercel.tsx` for Vercel (an address that was not prerendered is rendered when first asked for).

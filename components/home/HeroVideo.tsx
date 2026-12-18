@@ -166,7 +166,7 @@ function YouTubeVideo({ id, onPlaying }: { id: string; onPlaying?: () => void })
       <iframe
         ref={frame}
         src={src}
-        title="Smiles By Jiveh video"
+        title="Jiveh Aesthetics video"
         tabIndex={-1}
         allow="autoplay; encrypted-media; picture-in-picture"
         referrerPolicy="strict-origin-when-cross-origin"

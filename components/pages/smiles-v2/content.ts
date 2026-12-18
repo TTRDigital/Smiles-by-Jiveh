@@ -57,7 +57,7 @@ export const words = {
     relatedText: "",
     learnMore: "Learn more",
     meet: "Meet Dr. Jiveh",
-    bylineRole: "Smiles By Jiveh, Royal Palm Beach, FL",
+    bylineRole: "Jiveh Aesthetics, Royal Palm Beach, FL",
     baEyebrow: "Transformations that Inspire Confidence",
     baHeading: "Before and After",
     ctaHeading: "",
@@ -77,11 +77,11 @@ export const words = {
     relatedText: "Páginas de la práctica, en inglés.",
     learnMore: "Ver más",
     meet: "Conozca al Dr. Jiveh",
-    bylineRole: "Smiles By Jiveh, Royal Palm Beach, FL",
+    bylineRole: "Jiveh Aesthetics, Royal Palm Beach, FL",
     baEyebrow: "Antes y después",
     baHeading: "Antes y después",
     ctaHeading: "Su sonrisa empieza aquí.",
-    ctaText: "Pida su cita en Smiles By Jiveh, 11989 Southern Blvd, Royal Palm Beach, FL.",
+    ctaText: "Pida su cita en Jiveh Aesthetics, 11989 Southern Blvd, Royal Palm Beach, FL.",
     ctaBook: "Pida su cita",
     ctaCall: "Llame a la oficina",
     visit: "Visítenos",
@@ -208,7 +208,7 @@ export function parseBody(body: Rich) {
     if (f) faq = f;
     else rest.push({ id: anchor(s.heading), heading: s.heading, body: s.body });
   }
-  // A typed byline line at the top ("Dr. Farokh Jiveh, Smiles By Jiveh, ...") gives way to the template's byline.
+  // A typed byline line at the top ("Dr. Farokh Jiveh, Jiveh Aesthetics, ...") gives way to the template's byline.
   const lead = (intro as Block[]).filter((b) => !(/^dr\.? farokh jiveh\b/i.test(textOf(b)) && textOf(b).length < 160));
   return { intro: lead as Rich, sections: rest, faq };
 }

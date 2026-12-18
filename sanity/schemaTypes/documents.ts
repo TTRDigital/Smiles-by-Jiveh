@@ -140,7 +140,7 @@ export const sharedSections = defineType({
   description: "Sections that appear on many treatment pages. Edit once here.",
   groups: [{ name: "content", title: "Content", default: true }],
   fields: [
-    section("whyChooseUs", "Why Choose Smiles By Jiveh", [s("eyebrow", "Small label"), s("heading"), t("text"), cards()]),
+    section("whyChooseUs", "Why Choose Jiveh Aesthetics", [s("eyebrow", "Small label"), s("heading"), t("text"), cards()]),
     section("process", "Our Process", [
       s("eyebrow", "Small label"),
       s("heading"),

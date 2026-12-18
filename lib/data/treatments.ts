@@ -18,7 +18,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "General Dentistry",
       heading: "General Dentistry Designed for Lifelong Health",
       text: rich(
-        "Exceptional dentistry begins with a healthy foundation. At Smiles By Jiveh, our comprehensive approach to general dentistry focuses on preventing disease, preserving natural teeth, and supporting long-term oral and overall health through personalized, relationship-based care.",
+        "Exceptional dentistry begins with a healthy foundation. At Jiveh Aesthetics, our comprehensive approach to general dentistry focuses on preventing disease, preserving natural teeth, and supporting long-term oral and overall health through personalized, relationship-based care.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.generalHero],
@@ -129,7 +129,7 @@ export const fallbackTreatments: Treatment[] = [
       },
       {
         _type: "splitBlock",
-        heading: "Why Patients Choose Smiles By Jiveh",
+        heading: "Why Patients Choose Jiveh Aesthetics",
         items: [
           { icon: "check-circle", title: "Personalized Care", text: "Every treatment plan is customized around your individual needs, goals, and long-term health." },
           {
@@ -160,8 +160,8 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "General Dentistry in Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "Exceptional dentistry begins with a healthy foundation. At Smiles By Jiveh, our comprehensive approach to general dentistry focuses on preventing disease…",
+      title: "General Dentistry in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "Exceptional dentistry begins with a healthy foundation. At Jiveh Aesthetics, our comprehensive approach to general dentistry focuses on preventing disease…",
     },
   },
   {
@@ -173,7 +173,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Dental Cleanings",
       heading: "Dental Cleanings & Periodontal Health",
       text: rich(
-        "A healthy mouth is the gateway to a healthier body. At Smiles By Jiveh, dental cleanings and periodontal care are treated as an essential part of your long-term wellness, not simply routine maintenance.",
+        "A healthy mouth is the gateway to a healthier body. At Jiveh Aesthetics, dental cleanings and periodontal care are treated as an essential part of your long-term wellness, not simply routine maintenance.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.hygieneVisit],
@@ -253,8 +253,8 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Dental Cleanings in Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "A healthy mouth is the gateway to a healthier body. At Smiles By Jiveh, dental cleanings and periodontal care are treated as an essential part of your…",
+      title: "Dental Cleanings in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "A healthy mouth is the gateway to a healthier body. At Jiveh Aesthetics, dental cleanings and periodontal care are treated as an essential part of your…",
     },
   },
   {
@@ -323,7 +323,7 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Tooth-Colored Fillings in Royal Palm Beach - Smiles By Jiveh",
+      title: "Tooth-Colored Fillings in Royal Palm Beach - Jiveh Aesthetics",
       description: "Preserving healthy, natural tooth structure is always a priority. When teeth develop decay, minor fractures, or worn areas that require repair, white…",
     },
   },
@@ -336,7 +336,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Root Canal Treatment",
       heading: "Modern Root Canal Therapy Designed to Relieve Pain & Preserve Your Tooth",
       text: rich(
-        "At Smiles By Jiveh, modern root canal therapy is designed to relieve pain — not create it. Many patients who seek treatment are experiencing severe tooth pain, sensitivity, swelling, or sleepless nights caused by infection deep within the tooth, and often experience tremendous relief once the source of the infection is removed. A root canal carefully cleans and disinfects the inside of the tooth to preserve your natural tooth structure and prevent further infection. Dr. Farokh Jiveh and our team prioritize your comfort with gentle techniques, advanced technology, and sedation options when needed, while more complex cases may be referred to our trusted endodontic specialist to ensure the highest level of care and long-term success.",
+        "At Jiveh Aesthetics, modern root canal therapy is designed to relieve pain — not create it. Many patients who seek treatment are experiencing severe tooth pain, sensitivity, swelling, or sleepless nights caused by infection deep within the tooth, and often experience tremendous relief once the source of the infection is removed. A root canal carefully cleans and disinfects the inside of the tooth to preserve your natural tooth structure and prevent further infection. Dr. Farokh Jiveh and our team prioritize your comfort with gentle techniques, advanced technology, and sedation options when needed, while more complex cases may be referred to our trusted endodontic specialist to ensure the highest level of care and long-term success.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.rootCanalHero],
@@ -349,7 +349,7 @@ export const fallbackTreatments: Treatment[] = [
           {
             heading: "A Gentle, Modern Way to Save a Problem Tooth",
             body: rich(
-              "At Smiles By Jiveh, your comfort is just as important as your dental health. If you feel anxious about root canal treatment, we offer gentle techniques, modern technology, and sedation options to help you feel relaxed and comfortable throughout the entire experience.",
+              "At Jiveh Aesthetics, your comfort is just as important as your dental health. If you feel anxious about root canal treatment, we offer gentle techniques, modern technology, and sedation options to help you feel relaxed and comfortable throughout the entire experience.",
             ),
           },
           {
@@ -370,8 +370,8 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "process" },
     ],
     seo: {
-      title: "Root Canal Treatment in Royal Palm Beach - Smiles By Jiveh",
-      description: "At Smiles By Jiveh, modern root canal therapy is designed to relieve pain — not create it. Many patients who seek treatment are experiencing severe tooth…",
+      title: "Root Canal Treatment in Royal Palm Beach - Jiveh Aesthetics",
+      description: "At Jiveh Aesthetics, modern root canal therapy is designed to relieve pain — not create it. Many patients who seek treatment are experiencing severe tooth…",
     },
   },
   {
@@ -383,7 +383,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Gum Therapy",
       heading: "Healthy Gums. Healthy Smile. Healthier Body.",
       text: rich(
-        "Modern periodontal therapy is about far more than saving teeth. It is about reducing inflammation, protecting your overall health, and helping you enjoy a lifetime of healthy smiles. At Smiles By Jiveh, we take a comprehensive, science-based approach to periodontal care.",
+        "Modern periodontal therapy is about far more than saving teeth. It is about reducing inflammation, protecting your overall health, and helping you enjoy a lifetime of healthy smiles. At Jiveh Aesthetics, we take a comprehensive, science-based approach to periodontal care.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.gumHealth],
@@ -457,7 +457,7 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "testimonials" },
     ],
     seo: {
-      title: "Gum Therapy in Royal Palm Beach, FL - Smiles By Jiveh",
+      title: "Gum Therapy in Royal Palm Beach, FL - Jiveh Aesthetics",
       description: "Modern periodontal therapy is about far more than saving teeth. It is about reducing inflammation, protecting your overall health, and helping you enjoy a…",
     },
   },
@@ -470,7 +470,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Laser Dental Treatment",
       heading: "Fotona® Laser Technology for Health & Rejuvenation",
       text: rich(
-        "At Smiles By Jiveh, Dr. Farokh Jiveh uses advanced Fotona® LightWalker® laser technology to provide more comfortable, precise, and minimally invasive care. Laser treatments support gum therapy, facial aesthetics, TMJ therapy, skin rejuvenation, collagen stimulation, and NightLase® therapy for snoring and sleep apnea. This modern approach promotes healthier tissues, faster healing, reduced discomfort, and improved overall wellness.",
+        "At Jiveh Aesthetics, Dr. Farokh Jiveh uses advanced Fotona® LightWalker® laser technology to provide more comfortable, precise, and minimally invasive care. Laser treatments support gum therapy, facial aesthetics, TMJ therapy, skin rejuvenation, collagen stimulation, and NightLase® therapy for snoring and sleep apnea. This modern approach promotes healthier tissues, faster healing, reduced discomfort, and improved overall wellness.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.laserHero],
@@ -483,7 +483,7 @@ export const fallbackTreatments: Treatment[] = [
           {
             heading: "Modern Laser Technology Applied with Precision, Wellness & Aesthetic Care",
             body: rich(
-              "At Smiles By Jiveh, Dr. Jiveh utilizes advanced Fotona® LightWalker® laser technology to provide minimally invasive treatments focused on periodontal health, airway wellness, facial aesthetics, and overall patient comfort. Laser dentistry allows many procedures to be performed with less discomfort, reduced inflammation, faster healing, and greater precision compared to traditional methods.",
+              "At Jiveh Aesthetics, Dr. Jiveh utilizes advanced Fotona® LightWalker® laser technology to provide minimally invasive treatments focused on periodontal health, airway wellness, facial aesthetics, and overall patient comfort. Laser dentistry allows many procedures to be performed with less discomfort, reduced inflammation, faster healing, and greater precision compared to traditional methods.",
             ),
           },
           {
@@ -526,8 +526,8 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "testimonials" },
     ],
     seo: {
-      title: "Laser Dental Treatment in Royal Palm Beach - Smiles By Jiveh",
-      description: "At Smiles By Jiveh, Dr. Farokh Jiveh uses advanced Fotona® LightWalker® laser technology to provide more comfortable, precise, and minimally invasive…",
+      title: "Laser Dental Treatment in Royal Palm Beach - Jiveh Aesthetics",
+      description: "At Jiveh Aesthetics, Dr. Farokh Jiveh uses advanced Fotona® LightWalker® laser technology to provide more comfortable, precise, and minimally invasive…",
     },
   },
   {
@@ -539,7 +539,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Oral Surgery",
       heading: "Advanced Oral Surgery In-House — With Trusted Specialists for Complex Cases",
       text: rich(
-        "At Smiles By Jiveh, Dr. Jiveh is highly trained in performing many oral surgery procedures comfortably and predictably within the practice. For more advanced or complex surgical cases, we also work closely with an experienced specialist on-site to provide seamless, comprehensive care.",
+        "At Jiveh Aesthetics, Dr. Jiveh is highly trained in performing many oral surgery procedures comfortably and predictably within the practice. For more advanced or complex surgical cases, we also work closely with an experienced specialist on-site to provide seamless, comprehensive care.",
         "In situations requiring highly specialized treatment, Dr. Jiveh collaborates locally with some of the country’s leading oral surgeons and surgical specialists to ensure every patient receives the highest level of expertise, precision, and personalized care possible.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
@@ -574,8 +574,8 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "process" },
     ],
     seo: {
-      title: "Oral Surgery in Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "At Smiles By Jiveh, Dr. Jiveh is highly trained in performing many oral surgery procedures comfortably and predictably within the practice. For more…",
+      title: "Oral Surgery in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "At Jiveh Aesthetics, Dr. Jiveh is highly trained in performing many oral surgery procedures comfortably and predictably within the practice. For more…",
     },
   },
   {
@@ -587,7 +587,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Sedation Dentistry",
       heading: "Reduce Dental Anxiety with Safe, Effective Sedation",
       text: rich(
-        "At Smiles By Jiveh, we understand that dental anxiety can prevent patients from getting the care they need. Our team provides a calm, supportive, and judgment-free environment focused on your comfort. With gentle techniques and safe sedation options, including simple oral sedation, we help patients feel relaxed and at ease, creating a more comfortable and positive dental experience.",
+        "At Jiveh Aesthetics, we understand that dental anxiety can prevent patients from getting the care they need. Our team provides a calm, supportive, and judgment-free environment focused on your comfort. With gentle techniques and safe sedation options, including simple oral sedation, we help patients feel relaxed and at ease, creating a more comfortable and positive dental experience.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.sedationHero],
@@ -600,7 +600,7 @@ export const fallbackTreatments: Treatment[] = [
           {
             heading: "A Calm, Comfortable Dental Experience",
             body: rich(
-              "At Smiles By Jiveh, your comfort is always a priority. Since 1997, Dr. Farokh Jiveh and our team have helped thousands of patients feel relaxed, cared for, and at ease through gentle, compassionate dentistry.",
+              "At Jiveh Aesthetics, your comfort is always a priority. Since 1997, Dr. Farokh Jiveh and our team have helped thousands of patients feel relaxed, cared for, and at ease through gentle, compassionate dentistry.",
             ),
           },
           {
@@ -621,8 +621,8 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "process" },
     ],
     seo: {
-      title: "Sedation Dentistry in Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "At Smiles By Jiveh, we understand that dental anxiety can prevent patients from getting the care they need. Our team provides a calm, supportive, and…",
+      title: "Sedation Dentistry in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "At Jiveh Aesthetics, we understand that dental anxiety can prevent patients from getting the care they need. Our team provides a calm, supportive, and…",
     },
   },
   {
@@ -634,7 +634,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Sleep Apnea Treatment",
       heading: "Restful Sleep, Better Breathing & Improved Overall Health",
       text: rich(
-        "At Smiles By Jiveh, Dr. Farokh Jiveh evaluates sleep and airway health as part of comprehensive dental care. Conditions like snoring, clenching, and sleep apnea can impact oral and overall health. Using advanced diagnostics, custom oral appliances, and Fotona® NightLase® therapy, treatment focuses on improving airflow, reducing snoring, supporting healthier sleep, and enhancing long-term wellness and quality of life.",
+        "At Jiveh Aesthetics, Dr. Farokh Jiveh evaluates sleep and airway health as part of comprehensive dental care. Conditions like snoring, clenching, and sleep apnea can impact oral and overall health. Using advanced diagnostics, custom oral appliances, and Fotona® NightLase® therapy, treatment focuses on improving airflow, reducing snoring, supporting healthier sleep, and enhancing long-term wellness and quality of life.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.sleepApneaHero],
@@ -648,7 +648,7 @@ export const fallbackTreatments: Treatment[] = [
             heading: "Sleep Apnea Is Serious — But Modern Treatment Can Be Simpler Than You Think",
             body: rich(
               "Sleep apnea is a serious medical condition in which breathing repeatedly becomes restricted or interrupted during sleep, often due to airway collapse and relaxation of the throat muscles. Many patients are unaware they suffer from sleep apnea because it occurs while they are asleep, yet the effects can significantly impact energy, concentration, mood, oral health, and long term overall wellness.",
-              "At Smiles By Jiveh, airway and sleep evaluations are an important part of our comprehensive examination process because untreated sleep apnea has been strongly associated with cardiovascular disease, high blood pressure, diabetes, chronic inflammation, fatigue, anxiety, depression, brain fog, and reduced quality of life.",
+              "At Jiveh Aesthetics, airway and sleep evaluations are an important part of our comprehensive examination process because untreated sleep apnea has been strongly associated with cardiovascular disease, high blood pressure, diabetes, chronic inflammation, fatigue, anxiety, depression, brain fog, and reduced quality of life.",
             ),
           },
           {
@@ -695,8 +695,8 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Sleep Apnea Treatment in Royal Palm Beach - Smiles By Jiveh",
-      description: "At Smiles By Jiveh, Dr. Farokh Jiveh evaluates sleep and airway health as part of comprehensive dental care. Conditions like snoring, clenching, and sleep…",
+      title: "Sleep Apnea Treatment in Royal Palm Beach - Jiveh Aesthetics",
+      description: "At Jiveh Aesthetics, Dr. Farokh Jiveh evaluates sleep and airway health as part of comprehensive dental care. Conditions like snoring, clenching, and sleep…",
     },
   },
   {
@@ -731,7 +731,7 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "testimonials" },
     ],
     seo: {
-      title: "TMJ Treatment in Royal Palm Beach, FL - Smiles By Jiveh",
+      title: "TMJ Treatment in Royal Palm Beach, FL - Jiveh Aesthetics",
       description: "If your jaw hurts, clicks, locks, or feels sore during everyday activities like eating or yawning, you may be experiencing TMJ disorder (TMD). The good…",
     },
   },
@@ -744,7 +744,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Cosmetic Dentistry",
       heading: "Achieve Your Best Smile Through Comprehensive Cosmetic & Restorative Dentistry",
       text: rich(
-        "At Smiles By Jiveh, cosmetic dentistry is approached through a comprehensive blend of aesthetics, function, health, and long-term stability. Since 1997, Dr. Farokh Jiveh and our experienced team have helped patients throughout Palm Beach County achieve naturally beautiful smiles through advanced cosmetic, restorative, and reconstructive dentistry.",
+        "At Jiveh Aesthetics, cosmetic dentistry is approached through a comprehensive blend of aesthetics, function, health, and long-term stability. Since 1997, Dr. Farokh Jiveh and our experienced team have helped patients throughout Palm Beach County achieve naturally beautiful smiles through advanced cosmetic, restorative, and reconstructive dentistry.",
         "From porcelain veneers, crowns, implants, and smile design to gum therapy and full mouth rehabilitation, every treatment is thoughtfully tailored to enhance not only the appearance of your smile, but also the health, comfort, and long-term function behind it.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
@@ -756,10 +756,10 @@ export const fallbackTreatments: Treatment[] = [
         eyebrow: "Details",
         items: [
           {
-            heading: "What Separates Smiles By Jiveh",
+            heading: "What Separates Jiveh Aesthetics",
             body: rich(
               "Exceptional cosmetic dentistry is about far more than creating beautiful teeth. It requires understanding how aesthetics, function, periodontal health, and long-term stability work together to create a smile that is both beautiful and built to last.",
-              "At Smiles By Jiveh, we believe exceptional dentistry cannot be rushed. We intentionally care for fewer patients each day, allowing Dr. Farokh Jiveh to devote his complete attention to every appointment. Unlike many busy practices, he never leaves one restorative patient to treat another. From the moment your visit begins until your treatment is complete, you have his full focus, thoughtful communication, and undivided attention. This personalized approach allows us to better understand your goals, answer your questions, and create treatment plans that prioritize long-term health, function, and naturally beautiful results.",
+              "At Jiveh Aesthetics, we believe exceptional dentistry cannot be rushed. We intentionally care for fewer patients each day, allowing Dr. Farokh Jiveh to devote his complete attention to every appointment. Unlike many busy practices, he never leaves one restorative patient to treat another. From the moment your visit begins until your treatment is complete, you have his full focus, thoughtful communication, and undivided attention. This personalized approach allows us to better understand your goals, answer your questions, and create treatment plans that prioritize long-term health, function, and naturally beautiful results.",
               "With more than 25 years of clinical experience, Dr. Farokh Jiveh has devoted his career to comprehensive cosmetic, restorative, and implant dentistry. For over 15 years, he has mentored and taught fellow dentists in advanced cosmetic and restorative techniques as the Clinical and Course Director at Palm Beach Dental Academy. His leadership as President of the Florida Academy of Cosmetic Dentistry and recognition as one of America’s Top Dentists reflect his lifelong commitment to clinical excellence and continuing education.",
               "Whether your treatment includes porcelain veneers, No-Prep veneers, professional whitening, cosmetic bonding, porcelain crowns, implant restorations, Invisalign®, gum recontouring, or full-mouth rehabilitation, every recommendation is made with one goal in mind: to create a smile that is naturally beautiful, exceptionally functional, and healthy for years to come.",
             ),
@@ -767,7 +767,7 @@ export const fallbackTreatments: Treatment[] = [
           {
             heading: "What Does Cosmetic Dentistry Include?",
             body: rich(
-              "Cosmetic dentistry includes treatments that improve the appearance, function, and long-term health of your smile. At Smiles By Jiveh, every smile begins with a comprehensive evaluation of your teeth, bite, gums, facial balance, and overall oral health before any cosmetic treatment is recommended.",
+              "Cosmetic dentistry includes treatments that improve the appearance, function, and long-term health of your smile. At Jiveh Aesthetics, every smile begins with a comprehensive evaluation of your teeth, bite, gums, facial balance, and overall oral health before any cosmetic treatment is recommended.",
               "Depending on your needs, treatment may include porcelain veneers, No-Prep veneers, professional whitening, cosmetic bonding, porcelain crowns, dental implants, clear aligner therapy, periodontal therapy, gum contouring, or complete smile rehabilitation.",
               "Our philosophy is simple: beautiful dentistry should never compromise healthy dentistry. Every smile we create is designed to look natural, function comfortably, and support your oral health for decades to come.",
             ),
@@ -815,8 +815,8 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Cosmetic Dentist in Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "At Smiles By Jiveh, cosmetic dentistry is approached through a comprehensive blend of aesthetics, function, health, and long-term stability. Since 1997…",
+      title: "Cosmetic Dentist in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "At Jiveh Aesthetics, cosmetic dentistry is approached through a comprehensive blend of aesthetics, function, health, and long-term stability. Since 1997…",
     },
   },
   {
@@ -828,7 +828,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Teeth Whitening Treatment",
       heading: "Brighten Your Smile with Professional Whitening Solutions",
       text: rich(
-        "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Smiles By Jiveh, we offer professional whitening solutions to safely brighten your smile, including KöR whitening, custom take-home whitening trays, and Opalescence Go for a simple, effective, low-sensitivity option. Each treatment is designed to deliver natural-looking, confident results.",
+        "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Jiveh Aesthetics, we offer professional whitening solutions to safely brighten your smile, including KöR whitening, custom take-home whitening trays, and Opalescence Go for a simple, effective, low-sensitivity option. Each treatment is designed to deliver natural-looking, confident results.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.whiteningHero],
@@ -841,7 +841,7 @@ export const fallbackTreatments: Treatment[] = [
           {
             heading: "A Personalized, Professional Approach to Whitening Your Smile",
             body: rich(
-              "At Smiles By Jiveh, we offer several whitening options tailored to your lifestyle, goals, and level of sensitivity. Whether you choose KöR whitening, custom-designed whitening trays created from a digital scan of your smile, or convenient Opalescence Go disposable trays for at-home use, our goal is to help you achieve a brighter, more refreshed smile comfortably and safely.",
+              "At Jiveh Aesthetics, we offer several whitening options tailored to your lifestyle, goals, and level of sensitivity. Whether you choose KöR whitening, custom-designed whitening trays created from a digital scan of your smile, or convenient Opalescence Go disposable trays for at-home use, our goal is to help you achieve a brighter, more refreshed smile comfortably and safely.",
             ),
           },
           {
@@ -878,8 +878,8 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "testimonials" },
     ],
     seo: {
-      title: "Teeth Whitening Near Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Smiles By Jiveh, we offer professional whitening solutions to…",
+      title: "Teeth Whitening Near Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Jiveh Aesthetics, we offer professional whitening solutions to…",
     },
   },
   {
@@ -891,7 +891,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Dental Veneers",
       heading: "Beautiful Smiles. Thoughtfully Designed. Conservatively Crafted.",
       text: rich(
-        "Porcelain veneers are one of the signature treatments at Smiles By Jiveh. Whether enhancing a single tooth or creating a complete smile makeover, Dr. Farokh Jiveh combines artistic smile design with advanced cosmetic dentistry to create results that are natural, healthy, and designed to last.",
+        "Porcelain veneers are one of the signature treatments at Jiveh Aesthetics. Whether enhancing a single tooth or creating a complete smile makeover, Dr. Farokh Jiveh combines artistic smile design with advanced cosmetic dentistry to create results that are natural, healthy, and designed to last.",
         "One of our specialties is offering both traditional porcelain veneers and No-Prep veneers, allowing treatment to be customized to each patient’s smile, facial features, bite, and long-term goals.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
@@ -943,7 +943,7 @@ export const fallbackTreatments: Treatment[] = [
       },
       {
         _type: "splitBlock",
-        heading: "Why Choose Smiles By Jiveh for Veneers?",
+        heading: "Why Choose Jiveh Aesthetics for Veneers?",
         text: rich(
           "Creating exceptional veneers requires far more than placing porcelain.",
           "With more than 25 years of experience in cosmetic and restorative dentistry, Dr. Farokh Jiveh has spent over 15 years teaching advanced cosmetic techniques to fellow dentists as the Clinical and Course Director at Palm Beach Dental Academy.",
@@ -973,8 +973,8 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Dental Veneers in Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "Porcelain veneers are one of the signature treatments at Smiles By Jiveh. Whether enhancing a single tooth or creating a complete smile makeover, Dr.…",
+      title: "Dental Veneers in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "Porcelain veneers are one of the signature treatments at Jiveh Aesthetics. Whether enhancing a single tooth or creating a complete smile makeover, Dr.…",
     },
   },
   {
@@ -1055,7 +1055,7 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "testimonials" },
     ],
     seo: {
-      title: "Smile Makeovers in Royal Palm Beach, FL - Smiles By Jiveh",
+      title: "Smile Makeovers in Royal Palm Beach, FL - Jiveh Aesthetics",
       description: "Every smile is unique, which is why we offer a full range of cosmetic dentistry solutions designed specifically for you. Your smile enhancement may be as…",
     },
   },
@@ -1124,7 +1124,7 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Invisalign in Royal Palm Beach, FL - Smiles By Jiveh",
+      title: "Invisalign in Royal Palm Beach, FL - Jiveh Aesthetics",
       description: "Invisalign® offers a modern, discreet way to straighten your teeth without the appearance of traditional braces. Using a series of custom-crafted clear…",
     },
   },
@@ -1137,7 +1137,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Clear Aligners",
       heading: "Comfortable, Nearly Invisible Orthodontic Treatment",
       text: rich(
-        "At Smiles By Jiveh, SimplyClear® offers a modern, comfortable way to straighten your teeth without the appearance or inconvenience of traditional braces. Using custom-crafted clear aligners, treatment is designed to fit seamlessly into your lifestyle while improving the health, balance, and aesthetics of your smile. This is an alternative choice to Invisalign.",
+        "At Jiveh Aesthetics, SimplyClear® offers a modern, comfortable way to straighten your teeth without the appearance or inconvenience of traditional braces. Using custom-crafted clear aligners, treatment is designed to fit seamlessly into your lifestyle while improving the health, balance, and aesthetics of your smile. This is an alternative choice to Invisalign.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.serviceAlignment],
@@ -1195,8 +1195,8 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Clear Aligners in Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "At Smiles By Jiveh, SimplyClear® offers a modern, comfortable way to straighten your teeth without the appearance or inconvenience of traditional braces.…",
+      title: "Clear Aligners in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "At Jiveh Aesthetics, SimplyClear® offers a modern, comfortable way to straighten your teeth without the appearance or inconvenience of traditional braces.…",
     },
   },
   {
@@ -1209,7 +1209,7 @@ export const fallbackTreatments: Treatment[] = [
       heading: "Comprehensive Full Mouth Rehabilitation Designed to Restore Health, Function & Confidence",
       text: rich(
         "For patients with severely worn, broken, collapsing, or failing dentition, full mouth reconstruction can be one of the most life-changing treatments in modern dentistry. Years of grinding, acid erosion, fractured teeth, missing teeth, bite collapse, periodontal disease, and failing dentistry can dramatically affect not only the smile but also comfort, chewing ability, TMJ health, facial support, speech, confidence, and overall quality of life.",
-        "At Smiles By Jiveh, Dr. Farokh Jiveh focuses extensively on comprehensive reconstructive dentistry and full mouth rehabilitation. Through advanced diagnostics, digital planning, bite analysis, airway evaluation, periodontal therapy, implant dentistry, and highly aesthetic restorative techniques, treatment is carefully designed to rebuild the smile in a healthy, stable, and functional way while preserving as much natural structure as possible.",
+        "At Jiveh Aesthetics, Dr. Farokh Jiveh focuses extensively on comprehensive reconstructive dentistry and full mouth rehabilitation. Through advanced diagnostics, digital planning, bite analysis, airway evaluation, periodontal therapy, implant dentistry, and highly aesthetic restorative techniques, treatment is carefully designed to rebuild the smile in a healthy, stable, and functional way while preserving as much natural structure as possible.",
         "Dr. Jiveh is also actively involved in teaching and mentoring other dentists in the principles of comprehensive smile reconstruction, occlusion, and restorative treatment planning through his educational programs and advanced cosmetic dentistry training. His philosophy centers around creating restorations that are not only beautiful but also biologically healthy, structurally stable, and designed for long-term success.",
         "For many patients suffering from worn dentition or years of dental breakdown, reconstructive dentistry offers far more than a cosmetic improvement alone — it can restore comfort, confidence, function, facial support, and an entirely renewed quality of life.",
       ),
@@ -1237,7 +1237,7 @@ export const fallbackTreatments: Treatment[] = [
           {
             heading: "Comprehensive Care Designed for Long-Term Success",
             body: rich(
-              "At Smiles By Jiveh, full mouth rehabilitation is approached with extensive planning, communication, and attention to detail at every step. Our goal is not simply to improve appearance alone, but to create stable, healthy, functional dentistry that patients can feel confident in for years to come. Through comprehensive examinations, advanced technology, and relationship-driven care, we strive to provide an elevated experience focused on long-term success and patient satisfaction.",
+              "At Jiveh Aesthetics, full mouth rehabilitation is approached with extensive planning, communication, and attention to detail at every step. Our goal is not simply to improve appearance alone, but to create stable, healthy, functional dentistry that patients can feel confident in for years to come. Through comprehensive examinations, advanced technology, and relationship-driven care, we strive to provide an elevated experience focused on long-term success and patient satisfaction.",
             ),
           },
         ],
@@ -1275,7 +1275,7 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Smile Rehabilitation in Palm Beach County - Smiles By Jiveh",
+      title: "Smile Rehabilitation in Palm Beach County - Jiveh Aesthetics",
       description: "For patients with severely worn, broken, collapsing, or failing dentition, full mouth reconstruction can be one of the most life-changing treatments in…",
     },
   },
@@ -1288,7 +1288,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Dental Implants",
       heading: "Advanced Implant Dentistry for Long-Term Function, Health & Confidence",
       text: rich(
-        "Dental implants are the gold standard for replacing missing teeth, restoring function, comfort, aesthetics, and confidence while preserving long-term oral health. At Smiles By Jiveh, Dr. Farokh Jiveh uses advanced CBCT imaging, digital scanning, and guided surgical technology for precise, minimally invasive implant treatment. Complex cases are managed collaboratively with experienced specialists for seamless, personalized care.",
+        "Dental implants are the gold standard for replacing missing teeth, restoring function, comfort, aesthetics, and confidence while preserving long-term oral health. At Jiveh Aesthetics, Dr. Farokh Jiveh uses advanced CBCT imaging, digital scanning, and guided surgical technology for precise, minimally invasive implant treatment. Complex cases are managed collaboratively with experienced specialists for seamless, personalized care.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.implantModel],
@@ -1347,7 +1347,7 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Dental Implants in Royal Palm Beach, FL - Smiles By Jiveh",
+      title: "Dental Implants in Royal Palm Beach, FL - Jiveh Aesthetics",
       description: "Dental implants are the gold standard for replacing missing teeth, restoring function, comfort, aesthetics, and confidence while preserving long-term oral…",
     },
   },
@@ -1361,7 +1361,7 @@ export const fallbackTreatments: Treatment[] = [
       heading: "A Life-Changing Smile. A Second Chance. Often in Just One Day.",
       text: rich(
         "For patients living with failing, broken, severely worn, or hopeless teeth, All-on-X Full Arch Implant Dentistry offers an opportunity to completely transform their smile, and their life. Using strategically placed dental implants, an entire upper or lower arch of teeth can often be replaced with a beautiful, fixed set of natural-looking teeth in as little as one day.",
-        "At Smiles By Jiveh, Dr. Farokh Jiveh combines advanced digital imaging, CBCT 3D technology, virtual treatment planning, and close collaboration with experienced implant surgeons and master dental laboratories to create smiles that are healthy, functional, beautiful, and built to last.",
+        "At Jiveh Aesthetics, Dr. Farokh Jiveh combines advanced digital imaging, CBCT 3D technology, virtual treatment planning, and close collaboration with experienced implant surgeons and master dental laboratories to create smiles that are healthy, functional, beautiful, and built to last.",
         "For many patients, All-on-X isn’t simply replacing teeth, it’s reclaiming their confidence, restoring their ability to eat comfortably, smile freely, and enjoy life again.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
@@ -1408,7 +1408,7 @@ export const fallbackTreatments: Treatment[] = [
               "- Improve comfort, function, and overall quality of life",
               "- Enjoy a fixed, permanent solution designed for long-term success",
               "Patients frequently tell us the transformation goes far beyond their smile. They describe feeling healthier, more confident, younger, and finally able to enjoy life without constantly thinking about their teeth.",
-              "At Smiles By Jiveh, our philosophy is simple: we don’t just replace teeth—we restore lives.",
+              "At Jiveh Aesthetics, our philosophy is simple: we don’t just replace teeth—we restore lives.",
               "Through advanced implant dentistry, comprehensive planning, and highly personalized care, we help patients overcome years of neglect, dental disease, or failing dentistry with a healthy, functional smile they can be proud of for years to come.",
             ),
           },
@@ -1442,7 +1442,7 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "All-on-X Implants in Royal Palm Beach, FL - Smiles By Jiveh",
+      title: "All-on-X Implants in Royal Palm Beach, FL - Jiveh Aesthetics",
       description: "For patients living with failing, broken, severely worn, or hopeless teeth, All-on-X Full Arch Implant Dentistry offers an opportunity to completely…",
     },
   },
@@ -1456,7 +1456,7 @@ export const fallbackTreatments: Treatment[] = [
       heading: "Custom Dental Crowns Designed to Restore & Protect",
       text: rich(
         "Dr. Jiveh believes in preserving healthy, natural tooth structure whenever possible. However, in situations where a tooth has a very large failing filling, recurrent decay, structural fractures, leaking restorations, or a damaged existing crown, a custom dental crown may become necessary to properly strengthen and protect the tooth for long-term stability.",
-        "A dental crown is a custom-crafted porcelain restoration designed to restore the shape, strength, function, and aesthetics of a compromised tooth while helping prevent further breakdown. Every restoration at Smiles By Jiveh is thoughtfully designed using high-quality materials selected for their beauty, durability, precision, and long-term performance — creating results that feel natural, refined, and lasting.",
+        "A dental crown is a custom-crafted porcelain restoration designed to restore the shape, strength, function, and aesthetics of a compromised tooth while helping prevent further breakdown. Every restoration at Jiveh Aesthetics is thoughtfully designed using high-quality materials selected for their beauty, durability, precision, and long-term performance — creating results that feel natural, refined, and lasting.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.crownsHero],
@@ -1469,7 +1469,7 @@ export const fallbackTreatments: Treatment[] = [
           {
             heading: "A Conservative Approach to Restoring & Protecting Your Teeth",
             body: rich(
-              "At Smiles By Jiveh, our philosophy is always centered on preserving as much healthy, natural tooth structure as possible. However, when a tooth has significant decay, fractures, failing restorations, or structural weakness, a custom porcelain crown may become the most predictable and long-lasting solution to properly protect and restore the tooth.",
+              "At Jiveh Aesthetics, our philosophy is always centered on preserving as much healthy, natural tooth structure as possible. However, when a tooth has significant decay, fractures, failing restorations, or structural weakness, a custom porcelain crown may become the most predictable and long-lasting solution to properly protect and restore the tooth.",
               "Using advanced digital technology and high-quality ceramic materials, Dr. Farokh Jiveh carefully prepares the tooth, designs a custom restoration, and places temporary protection while your final crown is meticulously crafted. Today’s porcelain crowns are exceptionally strong, natural-looking, and virtually indistinguishable from healthy natural teeth.",
             ),
           },
@@ -1491,7 +1491,7 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "process" },
     ],
     seo: {
-      title: "Dental Crowns in Royal Palm Beach, FL - Smiles By Jiveh",
+      title: "Dental Crowns in Royal Palm Beach, FL - Jiveh Aesthetics",
       description: "Dr. Jiveh believes in preserving healthy, natural tooth structure whenever possible. However, in situations where a tooth has a very large failing…",
     },
   },
@@ -1504,7 +1504,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Dental Bridges",
       heading: "We Can Close the Gap & Restore Your Beautiful Smile",
       text: rich(
-        "Restore your smile with a solution designed to improve function, appearance, and confidence. At Smiles By Jiveh, we carefully evaluate every patient to determine whether a dental bridge or a dental implant is the healthiest long-term solution.",
+        "Restore your smile with a solution designed to improve function, appearance, and confidence. At Jiveh Aesthetics, we carefully evaluate every patient to determine whether a dental bridge or a dental implant is the healthiest long-term solution.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.bridgesHero],
@@ -1517,7 +1517,7 @@ export const fallbackTreatments: Treatment[] = [
           {
             heading: "A natural-looking way to bridge the gap and restore confidence",
             body: rich(
-              "If you have a missing tooth, our expert dentist and team at Smiles By Jiveh can close the gap with a dental bridge that blends seamlessly with your natural smile.",
+              "If you have a missing tooth, our expert dentist and team at Jiveh Aesthetics can close the gap with a dental bridge that blends seamlessly with your natural smile.",
             ),
           },
           {
@@ -1560,8 +1560,8 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Dental Bridges in Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "Restore your smile with a solution designed to improve function, appearance, and confidence. At Smiles By Jiveh, we carefully evaluate every patient to…",
+      title: "Dental Bridges in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "Restore your smile with a solution designed to improve function, appearance, and confidence. At Jiveh Aesthetics, we carefully evaluate every patient to…",
     },
   },
   {
@@ -1573,7 +1573,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "Dentures",
       heading: "Dentures: A Practical, Lasting Solution to Replace Missing Teeth",
       text: rich(
-        "For patients who do not qualify for dental implants, dentures are the next best thing! At Smiles By Jiveh, our top priority is helping every patient achieve their healthiest, most confident smile. For patients missing teeth, beautifully designed dentures can restore comfort, function, and appearance, helping you smile confidently again while making it easier to eat, speak, and enjoy daily life.",
+        "For patients who do not qualify for dental implants, dentures are the next best thing! At Jiveh Aesthetics, our top priority is helping every patient achieve their healthiest, most confident smile. For patients missing teeth, beautifully designed dentures can restore comfort, function, and appearance, helping you smile confidently again while making it easier to eat, speak, and enjoy daily life.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.denturesHero],
@@ -1594,7 +1594,7 @@ export const fallbackTreatments: Treatment[] = [
             heading: "What Are Dentures?",
             body: rich(
               "Dentures are custom-designed removable restorations created to replace missing teeth and surrounding oral structures. Depending on your individual needs, dentures may replace a few missing teeth or a full arch while restoring facial support, oral function, and overall aesthetics.",
-              "At Smiles By Jiveh, every denture is carefully designed with attention to fit, comfort, function, and natural appearance, allowing patients to achieve a smile that feels both functional and aesthetically refined.",
+              "At Jiveh Aesthetics, every denture is carefully designed with attention to fit, comfort, function, and natural appearance, allowing patients to achieve a smile that feels both functional and aesthetically refined.",
             ),
           },
           {
@@ -1638,8 +1638,8 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Dentures in Royal Palm Beach, FL - Smiles By Jiveh",
-      description: "For patients who do not qualify for dental implants, dentures are the next best thing! At Smiles By Jiveh, our top priority is helping every patient…",
+      title: "Dentures in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "For patients who do not qualify for dental implants, dentures are the next best thing! At Jiveh Aesthetics, our top priority is helping every patient…",
     },
   },
   {
@@ -1652,7 +1652,7 @@ export const fallbackTreatments: Treatment[] = [
       heading: "Rebuilding Health, Function & Confidence",
       text: rich(
         "When teeth become worn, broken, failing, or missing, everyday activities like eating, smiling, and speaking can become frustrating. Full mouth reconstruction is designed to restore your entire smile, not just individual teeth, so you can regain comfort, function, confidence, and long-term oral health.",
-        "At Smiles By Jiveh, Dr. Farokh Jiveh combines advanced diagnostics, digital technology, comprehensive bite analysis, and aesthetic smile design to rebuild your smile in a healthy, predictable, and conservative way. With more than 20 years of experience in complex restorative dentistry, every treatment plan is customized to create results that are beautiful, functional, and built to last.",
+        "At Jiveh Aesthetics, Dr. Farokh Jiveh combines advanced diagnostics, digital technology, comprehensive bite analysis, and aesthetic smile design to rebuild your smile in a healthy, predictable, and conservative way. With more than 20 years of experience in complex restorative dentistry, every treatment plan is customized to create results that are beautiful, functional, and built to last.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.baFullMouthGrid, images.baPortrait, images.baFrontTeeth],
@@ -1744,7 +1744,7 @@ export const fallbackTreatments: Treatment[] = [
       text: rich(
         "If you’ve spent years replacing broken fillings, cracked teeth, fractured crowns, or repairing the same teeth repeatedly, the problem may not be your teeth; it may be your bite.",
         "When restorations are placed into an unstable or unbalanced bite, excessive forces continue to stress your teeth, causing them to crack, wear down, and fail over time. Rather than simply replacing another filling or crown, it’s important to understand why your teeth keep breaking.",
-        "At Smiles By Jiveh, Dr. Farokh Jiveh looks beyond the damaged tooth to identify the underlying cause. Using advanced diagnostics and comprehensive bite analysis, he develops a personalized treatment plan that restores balance, protects your teeth, and creates long-term stability.",
+        "At Jiveh Aesthetics, Dr. Farokh Jiveh looks beyond the damaged tooth to identify the underlying cause. Using advanced diagnostics and comprehensive bite analysis, he develops a personalized treatment plan that restores balance, protects your teeth, and creates long-term stability.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [images.wornTeethBeforeAfter],
@@ -1820,7 +1820,7 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Worn Teeth Treatment in Royal Palm Beach - Smiles By Jiveh",
+      title: "Worn Teeth Treatment in Royal Palm Beach - Jiveh Aesthetics",
       description: "If you’ve spent years replacing broken fillings, cracked teeth, fractured crowns, or repairing the same teeth repeatedly, the problem may not be your…",
     },
   },

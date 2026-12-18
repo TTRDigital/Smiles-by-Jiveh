@@ -36,7 +36,7 @@ const reconstructive: NavLink[] = [
 ];
 
 export const fallbackSettings: Omit<SiteSettings, "phoneHref"> = {
-  name: "Smiles By Jiveh",
+  name: "Jiveh Aesthetics",
   phone: "(561) 798-9997",
   email: "admin@smilesbyjiveh.com",
   street: "11989 Southern Blvd",
@@ -77,7 +77,7 @@ export const fallbackSettings: Omit<SiteSettings, "phoneHref"> = {
     { title: "Cosmetic Dentistry", links: cosmetic },
     { title: "Reconstructive Dentistry", links: reconstructive },
   ],
-  copyright: "© {year} Smiles By Jiveh. All rights reserved.",
+  copyright: "© {year} Jiveh Aesthetics. All rights reserved.",
   credit: { label: "Designed & Developed by TTR Digital Marketing", href: "" },
   reviewsWidgetId: "a8c57d40-6d77-4c71-938a-3cf31e9ecd6f",
   logo: images.logo,
@@ -86,8 +86,8 @@ export const fallbackSettings: Omit<SiteSettings, "phoneHref"> = {
 export const fallbackShared: SharedSections = {
   whyChooseUs: {
     eyebrow: "Why Choose Us",
-    heading: "Why Choose Smiles By Jiveh",
-    text: "Elevated, relationship-driven dentistry led by Dr. Farokh Jiveh, proudly serving Wellington, Royal Palm Beach, and surrounding communities since 1997. Below are just a few of the reasons discerning patients continue to choose Smiles By Jiveh for personalized, high-quality dental care.",
+    heading: "Why Choose Jiveh Aesthetics",
+    text: "Elevated, relationship-driven dentistry led by Dr. Farokh Jiveh, proudly serving Wellington, Royal Palm Beach, and surrounding communities since 1997. Below are just a few of the reasons discerning patients continue to choose Jiveh Aesthetics for personalized, high-quality dental care.",
     cards: [
       {
         icon: "calendar-check",
@@ -97,7 +97,7 @@ export const fallbackShared: SharedSections = {
       {
         icon: "heart-handshake",
         title: "Concierge-Level, Patient-Centered Care",
-        text: "At Smiles By Jiveh, every patient experience is designed to feel personal, unhurried, and thoughtfully tailored. Our team takes the time to listen, educate, and guide you with clarity, compassion, and exceptional attention to detail.",
+        text: "At Jiveh Aesthetics, every patient experience is designed to feel personal, unhurried, and thoughtfully tailored. Our team takes the time to listen, educate, and guide you with clarity, compassion, and exceptional attention to detail.",
       },
       {
         icon: "square-activity",
@@ -123,16 +123,16 @@ export const fallbackShared: SharedSections = {
   },
   process: {
     eyebrow: "Our Process",
-    heading: "The Smiles By Jiveh Experience",
+    heading: "The Jiveh Aesthetics Experience",
     text: "A thoughtful, personalized journey designed around comfort, clarity, trust, and exceptional care — from your first visit through long-term wellness and smile transformation.",
     steps: [
       {
         title: "Complimentary Consultation & Office Experience",
-        text: "Begin with a relaxed, no-pressure visit to meet our team, experience the energy of the practice, and explore your goals in a warm, welcoming environment. This is an opportunity to learn more about our philosophy, ask questions, and discover whether Smiles By Jiveh feels like the right home for you.",
+        text: "Begin with a relaxed, no-pressure visit to meet our team, experience the energy of the practice, and explore your goals in a warm, welcoming environment. This is an opportunity to learn more about our philosophy, ask questions, and discover whether Jiveh Aesthetics feels like the right home for you.",
       },
       {
         title: "Comprehensive Examination & Personalized Planning",
-        text: "Once you feel confident that Smiles By Jiveh is the right home for you, we welcome you as a guest of our practice. Your New Patient Experience includes advanced imaging, periodontal assessment, bite analysis, and our signature 10-point check — all thoughtfully tailored to your goals, lifestyle, and long-term vision for your smile.",
+        text: "Once you feel confident that Jiveh Aesthetics is the right home for you, we welcome you as a guest of our practice. Your New Patient Experience includes advanced imaging, periodontal assessment, bite analysis, and our signature 10-point check — all thoughtfully tailored to your goals, lifestyle, and long-term vision for your smile.",
       },
       {
         title: "Elevated, Unhurried Care",
@@ -148,7 +148,7 @@ export const fallbackShared: SharedSections = {
 };
 
 /*
- * Google reviews of Smiles by Jiveh (5 stars, most recent first), as shown by
+ * Google reviews of Jiveh Aesthetics (5 stars, most recent first), as shown by
  * the old site's Elfsight reviews widget. Shown when no widget ID is set.
  */
 export const fallbackTestimonials: Testimonial[] = [
@@ -173,7 +173,7 @@ export const fallbackTestimonials: Testimonial[] = [
     rating: 5,
     date: "2026-09-16",
     quote:
-      "The entire staff at Smiles by Jiveh was friendly and accommodating.  Such a pleasant atmosphere and Dr. Jiveh has mastered his craft. Feel blessed to have received such excellent care.",
+      "The entire staff at Jiveh Aesthetics was friendly and accommodating.  Such a pleasant atmosphere and Dr. Jiveh has mastered his craft. Feel blessed to have received such excellent care.",
     url: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tGSGNVMVhXV2hVYTBOd1ZGZHRMWEp1T1U1S2JtYxAB!2m1!1s0x0:0x7e14d7a4ff1b2ee8!3m1!1s2@1:CAIQACodChtycF9oOkFHcU1XWWhUa0NwVFdtLXJuOU5Kbmc%7C%7C",
   },
   {
@@ -203,7 +203,7 @@ export const fallbackTestimonials: Testimonial[] = [
     name: "Andrea",
     rating: 5,
     date: "2026-06-17",
-    quote: "Always a wonderful healthy and happy experience at Smiles by Jiveh",
+    quote: "Always a wonderful healthy and happy experience at Jiveh Aesthetics",
     url: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2w5alRUVXdRbGMxU1ZKRVNreE9USFJOWVhSNU0wRRAB!2m1!1s0x0:0x7e14d7a4ff1b2ee8!3m1!1s2@1:CAIQACodChtycF9oOl9jTTUwQlc1SVJESkxOTHRNYXR5M0E%7C%7C",
   },
   {
@@ -264,7 +264,7 @@ export const fallbackTestimonials: Testimonial[] = [
     rating: 5,
     date: "2026-01-26",
     quote:
-      "I went to Smiles by Jiveh for a consultation today. I was immediately impressed with the ambiance of the dental office. The atmosphere was calm and relaxing, and the staff were friendly,  warm and welcoming. Dr. Jiveh is amazing. He put me at ease from the moment I met him. He examined me efficiently and thoroughly, and explained what he was doing step by step. I'm confident that I made the right choice in choosing Smiles by Jiveh,  and look forward to a beautiful smile after my procedures.",
+      "I went to Jiveh Aesthetics for a consultation today. I was immediately impressed with the ambiance of the dental office. The atmosphere was calm and relaxing, and the staff were friendly,  warm and welcoming. Dr. Jiveh is amazing. He put me at ease from the moment I met him. He examined me efficiently and thoroughly, and explained what he was doing step by step. I'm confident that I made the right choice in choosing Jiveh Aesthetics,  and look forward to a beautiful smile after my procedures.",
     url: "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xWb2RYQlljRU5IU3pGQlpEZEdSMFpuVlhKV1dWRRAB!2m1!1s0x0:0x7e14d7a4ff1b2ee8!3m1!1s2@1:CAIQACodChtycF9oOlVodXBYcENHSzFBZDdGR0ZnVXJWWVE%7C%7C",
   },
   {

@@ -71,8 +71,8 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
         }`}
       >
         <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-6 xl:h-[84px]">
-          <Link href="/" className="shrink-0" aria-label={`${logo.alt || "Smiles By Jiveh"} home`}>
-            <Image src={logo.src} alt={logo.alt || "Smiles By Jiveh"} width={482} height={213} priority sizes="136px" className="h-[42px] w-auto xl:h-[50px]" />
+          <Link href="/" className="shrink-0" aria-label={`${logo.alt || "Jiveh Aesthetics"} home`}>
+            <Image src={logo.src} alt={logo.alt || "Jiveh Aesthetics"} width={482} height={230} priority sizes="136px" className="h-[42px] w-auto xl:h-[50px]" />
           </Link>
 
           <nav aria-label="Main menu" className="hidden h-full items-center xl:flex">

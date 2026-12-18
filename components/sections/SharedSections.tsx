@@ -23,7 +23,7 @@ export function whyStats(data: SharedSections["whyChooseUs"]) {
 }
 
 /**
- * Why Choose Smiles By Jiveh: one large real photo of the page's own on one side (it stays in view on desktop), and on
+ * Why Choose Jiveh Aesthetics: one large real photo of the page's own on one side (it stays in view on desktop), and on
  * the other the reasons as a numbered list (01 to 06) between thin rules, under a small strip of the figures the copy
  * already states. Without a photo the list sits under the heading on its own.
  */

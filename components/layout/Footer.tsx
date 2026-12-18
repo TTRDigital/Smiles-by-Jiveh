@@ -29,8 +29,8 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       <span aria-hidden="true" className="block h-1.5 bg-[linear-gradient(90deg,#8fb1b8,#81a5ac_45%,#4f6d73)]" />
       <div className="container-x grid gap-12 pb-14 pt-16 md:grid-cols-2 md:pt-20 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-10">
         <div className="lg:pr-10">
-          <Link href="/" aria-label="Smiles By Jiveh home" className="inline-block">
-            <Image src={settings.logo.src} alt={settings.logo.alt || settings.name} width={482} height={213} sizes="180px" className="h-[64px] w-auto lg:h-[58px]" />
+          <Link href="/" aria-label="Jiveh Aesthetics home" className="inline-block">
+            <Image src={settings.logo.src} alt={settings.logo.alt || settings.name} width={482} height={230} sizes="180px" className="h-[64px] w-auto lg:h-[58px]" />
           </Link>
           <div className="mt-8 grid gap-2">
             <Contact href={settings.phoneHref} icon={<Phone className="h-4 w-4" strokeWidth={1.5} />}>

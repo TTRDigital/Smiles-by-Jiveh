@@ -236,7 +236,7 @@ export function HomeDoctor({ doctor }: { doctor: HomeContent["doctor"] }) {
   );
 }
 
-/** Why Choose Smiles By Jiveh: icon cards on the light teal gradient (a grid; a snap row with arrows on phones). */
+/** Why Choose Jiveh Aesthetics: icon cards on the light teal gradient (a grid; a snap row with arrows on phones). */
 export function HomeApproach({ data }: { data: SharedSections["whyChooseUs"] }) {
   if (!data.cards.length) return null;
   return (

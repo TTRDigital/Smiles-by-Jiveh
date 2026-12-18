@@ -18,9 +18,9 @@ const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Smiles By Jiveh", template: "%s - Smiles By Jiveh" },
+  title: { default: "Jiveh Aesthetics", template: "%s - Jiveh Aesthetics" },
   description: "Elevated dentistry and a personalized experience with Dr. Farokh Jiveh in Royal Palm Beach, FL.",
-  applicationName: "Smiles By Jiveh",
+  applicationName: "Jiveh Aesthetics",
   formatDetection: { telephone: false, address: false, email: false },
   // favicon-192.png is a 10 KB copy of favicon.png (154 KB), which every page used to download.
   icons: { icon: [{ url: "/images/brand/favicon-192.png", type: "image/png", sizes: "192x192" }], apple: "/images/brand/favicon-192.png" },

@@ -151,7 +151,7 @@ export const getContentPage = cache(async (slug: string): Promise<ContentPage | 
     ["page"],
   );
   if (!cms?.title) return null;
-  return { slug, title: cms.title, body: cms.body ?? [], seo: { ...cms.seo, title: cms.seo?.title || `${cms.title} - Smiles By Jiveh`, description: cms.seo?.description ?? "" } };
+  return { slug, title: cms.title, body: cms.body ?? [], seo: { ...cms.seo, title: cms.seo?.title || `${cms.title} - Jiveh Aesthetics`, description: cms.seo?.description ?? "" } };
 });
 
 /* ---------- Pages ---------- */

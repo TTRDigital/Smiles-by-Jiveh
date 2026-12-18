@@ -16,7 +16,7 @@ import type { V2Page } from "./types";
  *   2. The page's sections in one centred column.
  *   3. Before and after, only when the matching service page shows them.
  *   4. Dr. Jiveh: his portrait and the site's own words about him.
- *   5. The Smiles By Jiveh Experience (English pages), the questions, related services.
+ *   5. The Jiveh Aesthetics Experience (English pages), the questions, related services.
  *   6. The home page's closing band with Book and Call.
  * Headings are plain text (one text node each), as everywhere on the site.
  */

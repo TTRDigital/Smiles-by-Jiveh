@@ -306,7 +306,7 @@ export const sharedBlock = defineType({
       type: "string",
       options: {
         list: [
-          { title: "Why Choose Smiles By Jiveh", value: "whyChooseUs" },
+          { title: "Why Choose Jiveh Aesthetics", value: "whyChooseUs" },
           { title: "Our Process", value: "process" },
           { title: "Google reviews", value: "testimonials" },
         ],
@@ -319,7 +319,7 @@ export const sharedBlock = defineType({
   preview: {
     select: { title: "kind" },
     prepare: ({ title }) => ({
-      title: { whyChooseUs: "Why Choose Smiles By Jiveh", process: "Our Process", testimonials: "Google reviews" }[title as string] ?? title,
+      title: { whyChooseUs: "Why Choose Jiveh Aesthetics", process: "Our Process", testimonials: "Google reviews" }[title as string] ?? title,
       subtitle: "Shared section",
     }),
   },
