@@ -12,6 +12,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CardSection } from "@/components/sections/Card";
 import { IconCards } from "@/components/sections/IconCards";
 import { SplitSection } from "@/components/sections/SplitSection";
+import { PageReviews } from "@/components/sections/PageReviews";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getInsurance();
@@ -60,6 +61,7 @@ export default async function InsurancePage() {
         </div>
       </CardSection>
       <SplitSection block={{ _type: "splitBlock", heading: page.cta.heading, text: page.cta.text ?? rich(), ctas: page.cta.cta ? [page.cta.cta] : [], image: page.cta.image }} />
+      <PageReviews />
     </>
   );
 }

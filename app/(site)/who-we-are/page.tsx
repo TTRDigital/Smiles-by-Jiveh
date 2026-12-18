@@ -10,6 +10,7 @@ import { RichText } from "@/components/ui/RichText";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { richLength } from "@/lib/rich";
 import { CheckColumns } from "@/components/sections/CheckColumns";
+import { PageReviews } from "@/components/sections/PageReviews";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -78,6 +79,8 @@ export default async function WhoWeArePage() {
           </ul>
         </div>
       </section>
+
+      <PageReviews />
     </div>
   );
 }
