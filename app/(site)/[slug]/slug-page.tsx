@@ -73,8 +73,8 @@ const features: Record<string, Feature> = {
 /* A package from the practice's one-pager, above Why Choose (the practice's review, Dec 18). */
 const packages = { "tmj-treatment": tmjRelief } as const;
 
-/* Dr. Jiveh's own before and after photos of one patient, after the page's topics (the practice's review, Dec 18):
-   his portraits before and after, and his photo of the teeth before and after. */
+/* Dr. Jiveh's own before and after photos for the page, after its topics (the practice's review, Dec 18): his
+   portraits of one patient before and after, and the before and after photo of teeth he sent for this page. */
 const cases: Record<string, Case> = {
   "reconstructive-dentistry": { before: images.baReconstructiveFaceBefore, after: images.baReconstructiveFaceAfter, detail: images.baReconstructiveTeeth },
 };

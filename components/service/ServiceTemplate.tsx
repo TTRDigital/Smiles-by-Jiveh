@@ -56,11 +56,11 @@ type Props = {
   feature?: Feature;
   /** One of the practice's treatment packages, above Why Choose (the practice's review, Dec 18). */
   pkg?: TreatmentPackage;
-  /** Dr. Jiveh's own before and after photos of one patient, after the topics (the practice's review, Dec 18). */
+  /** Dr. Jiveh's own before and after photos, after the topics (the practice's review, Dec 18). */
   caseStudy?: Case;
 };
 
-/** One patient: portraits before and after, and optionally one more before and after photo (one file) below them. */
+/** Portraits of one patient before and after, and optionally one more before and after photo (one file) below them. */
 export type Case = { before: Img; after: Img; detail?: Img };
 
 export type Feature = { heading: string; text: string; images?: Img[]; line?: { text: string; link: string; href: string } };
@@ -385,8 +385,8 @@ function FeatureBlock({ feature: { heading, text, images: photos = [], line } }:
 }
 
 /**
- * Dr. Jiveh's before and after photos of one patient: the two portraits side by side (one under the other on phones),
- * labelled, then the case's own before and after photo below them. Never cropped.
+ * Dr. Jiveh's before and after photos: the two portraits of one patient side by side (one under the other on phones),
+ * labelled, then one more before and after photo below them. Never cropped.
  */
 function CaseSection({ data, text }: { data: Case; text: HomeContent["beforeAfter"] }) {
   const photos = [
