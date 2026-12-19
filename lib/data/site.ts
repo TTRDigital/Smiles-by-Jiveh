@@ -20,6 +20,7 @@ const general: NavLink[] = [
 const cosmetic: NavLink[] = [
   { label: "What Is Cosmetic Dentistry", href: "/cosmetic-dentistry/" },
   { label: "Teeth Whitening", href: "/teeth-whitening-treatment/" },
+  { label: "Wedding Smile Package", href: "/wedding-smile-package/" },
   { label: "Invisalign", href: "/invisalign/" },
   { label: "Clear Aligner Therapy", href: "/clear-aligners/" },
   { label: "Tooth-Colored Fillings", href: "/tooth-color-fillings/" },

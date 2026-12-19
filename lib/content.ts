@@ -6,6 +6,7 @@ import { merge } from "@/lib/merge";
 import { fallbackSettings, fallbackShared, fallbackTestimonials } from "@/lib/data/site";
 import { fallbackAbout, fallbackAppointment, fallbackDoctor, fallbackHome, fallbackInsurance, fallbackPrivacy } from "@/lib/data/pages";
 import { fallbackTreatments } from "@/lib/data/treatments";
+import { weddingSmile, weddingSmilePage } from "@/lib/data/packages";
 import type {
   AboutContent,
   AppointmentContent,
@@ -15,6 +16,7 @@ import type {
   HomeContent,
   InsuranceContent,
   LegalContent,
+  NavLink,
   Post,
   SharedSections,
   SiteSettings,
@@ -83,10 +85,25 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       : item,
   );
   // Top menu (client, Dec 18): no "Home" (the logo goes home), and Membership last, right before Book An Appointment.
-  const nav = [...submenus.filter((n) => n.href !== "/" && n.href !== "/membership/"), { label: "Membership", href: "/membership/" }];
+  const nav = [...submenus.filter((n) => n.href !== "/" && n.href !== "/membership/"), { label: "Membership", href: "/membership/" }].map((n) =>
+    n.children && isCosmetic(n.children) ? { ...n, children: withWeddingSmile(n.children) } : n,
+  );
+  const footerColumns = s.footerColumns.map((c) => (isCosmetic(c.links) ? { ...c, links: withWeddingSmile(c.links) } : c));
   // Jiveh Aesthetics: always this site's own logo ("Jiveh" with "aesthetics"); the logo in Sanity is still the live site's.
-  return { ...s, nav, logo: fallbackSettings.logo, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
+  return { ...s, nav, footerColumns, logo: fallbackSettings.logo, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
 });
+
+const bare = (href: string) => href.replace(/\/+$/, "");
+/** The Cosmetic Dentistry links (menu or footer column): the ones with Teeth Whitening. */
+const isCosmetic = (links: NavLink[]) => links.some((l) => bare(l.href) === "/teeth-whitening-treatment");
+
+/** The Wedding Smile Package page in the Cosmetic Dentistry links, after Teeth Whitening (the practice's review, Dec 18), even when the menu comes from Sanity. */
+function withWeddingSmile(links: NavLink[]): NavLink[] {
+  const link = { label: weddingSmile.name, href: weddingSmilePage.path };
+  if (links.some((l) => bare(l.href) === bare(link.href))) return links;
+  const at = links.findIndex((l) => bare(l.href) === "/teeth-whitening-treatment");
+  return at < 0 ? [...links, link] : [...links.slice(0, at + 1), link, ...links.slice(at + 1)];
+}
 
 export const getShared = cache(async (): Promise<SharedSections> => {
   const cms = await sanityFetch<Partial<SharedSections>>(

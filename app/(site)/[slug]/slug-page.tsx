@@ -7,6 +7,9 @@ import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { ContentPageArticle } from "@/components/pages/ContentPageArticle";
 import { ServiceTemplate } from "@/components/service/ServiceTemplate";
 import { korWhitening } from "@/lib/data/service-extras";
+import { images } from "@/lib/data/images";
+import { korPackageLine, tmjRelief } from "@/lib/data/packages";
+import type { Case, Feature } from "@/components/service/ServiceTemplate";
 
 /*
  * Every treatment page lives at the site root (/dental-implants/), as on the old WordPress site.
@@ -61,8 +64,20 @@ const textOnlyTopics: Record<string, number> = {
 /* The home page's membership section, above Why Choose (the practice's review, Dec 18). */
 const membershipPages = new Set(["dental-cleanings", "gum-therapy"]);
 
-/* A block of the practice's own words before the page's topics (the practice's review, Dec 18). */
-const features: Record<string, { heading: string; text: string }> = { "teeth-whitening-treatment": korWhitening };
+/* A block of the practice's own words before the page's topics (the practice's review, Dec 18). Teeth Whitening: with
+   the three KöR photos Dr. Jiveh sent, and a line pointing to the Wedding Smile Package, which includes KöR. */
+const features: Record<string, Feature> = {
+  "teeth-whitening-treatment": { ...korWhitening, images: [images.korWhitening1, images.korWhitening2, images.korWhitening3], line: korPackageLine },
+};
+
+/* A package from the practice's one-pager, above Why Choose (the practice's review, Dec 18). */
+const packages = { "tmj-treatment": tmjRelief } as const;
+
+/* Dr. Jiveh's own before and after photos for the page, after its topics (the practice's review, Dec 18): his
+   portraits of one patient before and after, and the before and after photo of teeth he sent for this page. */
+const cases: Record<string, Case> = {
+  "reconstructive-dentistry": { before: images.baReconstructiveFaceBefore, after: images.baReconstructiveFaceAfter, detail: images.baReconstructiveTeeth },
+};
 
 const hubs = { general: "/general-dentistry/", cosmetic: "/cosmetic-dentistry/", restorative: "/reconstructive-dentistry/" } as const;
 const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry", restorative: "Reconstructive Dentistry" } as const;
@@ -100,6 +115,8 @@ export default async function SlugPage(props: Props) {
         textOnlyTopics={textOnlyTopics[slug] ?? 0}
         membership={membershipPages.has(slug)}
         feature={features[slug]}
+        pkg={packages[slug as keyof typeof packages]}
+        caseStudy={cases[slug]}
       />
     </>
   );
