@@ -86,18 +86,22 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   );
   // Top menu (client, Dec 18): no "Home" (the logo goes home), and Membership last, right before Book An Appointment.
   const nav = [...submenus.filter((n) => n.href !== "/" && n.href !== "/membership/"), { label: "Membership", href: "/membership/" }].map((n) =>
-    n.href === "/cosmetic-dentistry/" && n.children ? { ...n, children: withWeddingSmile(n.children) } : n,
+    n.children && isCosmetic(n.children) ? { ...n, children: withWeddingSmile(n.children) } : n,
   );
-  const footerColumns = s.footerColumns.map((c) => (c.title === "Cosmetic Dentistry" ? { ...c, links: withWeddingSmile(c.links) } : c));
+  const footerColumns = s.footerColumns.map((c) => (isCosmetic(c.links) ? { ...c, links: withWeddingSmile(c.links) } : c));
   // Jiveh Aesthetics: always this site's own logo ("Jiveh" with "aesthetics"); the logo in Sanity is still the live site's.
   return { ...s, nav, footerColumns, logo: fallbackSettings.logo, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
 });
 
+const bare = (href: string) => href.replace(/\/+$/, "");
+/** The Cosmetic Dentistry links (menu or footer column): the ones with Teeth Whitening. */
+const isCosmetic = (links: NavLink[]) => links.some((l) => bare(l.href) === "/teeth-whitening-treatment");
+
 /** The Wedding Smile Package page in the Cosmetic Dentistry links, after Teeth Whitening (the practice's review, Dec 18), even when the menu comes from Sanity. */
 function withWeddingSmile(links: NavLink[]): NavLink[] {
   const link = { label: weddingSmile.name, href: weddingSmilePage.path };
-  if (links.some((l) => l.href === link.href)) return links;
-  const at = links.findIndex((l) => l.href === "/teeth-whitening-treatment/");
+  if (links.some((l) => bare(l.href) === bare(link.href))) return links;
+  const at = links.findIndex((l) => bare(l.href) === "/teeth-whitening-treatment");
   return at < 0 ? [...links, link] : [...links.slice(0, at + 1), link, ...links.slice(at + 1)];
 }
 

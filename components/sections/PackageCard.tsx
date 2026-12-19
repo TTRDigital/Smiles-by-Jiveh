@@ -8,14 +8,14 @@ import { Pill } from "@/components/ui/Pill";
  * "Good to know", how to book and the fine print. Used on the TMJ page and the Wedding Smile Package page.
  */
 
-/** One package as a card. `as`: the heading level of the package's name on its page. */
-export function PackageCard({ pkg, as: H = "h2" }: { pkg: TreatmentPackage; as?: "h1" | "h2" | "h3" }) {
+/** One package as a card. `as`: the element of the package's name ("p" where the page's own heading already names it). */
+export function PackageCard({ pkg, as: H = "h2" }: { pkg: TreatmentPackage; as?: "h2" | "h3" | "p" }) {
   return (
     <article id={pkg.id} className="flex scroll-mt-28 flex-col overflow-hidden rounded-[var(--radius-card)] border border-teal/30 bg-paper shadow-[0_30px_60px_-40px_rgb(36_56_61/0.45)]">
-      <header className="bg-teal-deep px-6 py-6 md:px-8 md:py-7">
+      <div className="bg-teal-deep px-6 py-6 md:px-8 md:py-7">
         <H className="font-display text-[28px] leading-[1.1] text-ivory! md:text-[34px]">{pkg.name}</H>
         <p className="mt-2 text-[15px] leading-[1.6] text-ivory/90">{pkg.tagline}</p>
-      </header>
+      </div>
       <div className="flex flex-1 flex-col px-6 pb-7 pt-7 md:px-8 md:pb-8">
         <p className="flex items-baseline gap-3">
           <span className="font-display text-[40px] leading-none text-heading md:text-[48px]">{pkg.price}</span>

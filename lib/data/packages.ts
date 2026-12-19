@@ -3,6 +3,8 @@
  * practice's review of the new site, Dec 18, 2026). Prices, items and fine print are the one-pager's own.
  * Left out: the fine print's "Package pricing offered [START DATE] through [END DATE]", whose dates the one-pager
  * leaves blank; the rest of that sentence ("services must be used within one year of purchase") is kept.
+ * The offer dates are to come from the practice and belong in packageFinePrint before these prices go live: Florida's
+ * dental advertising rules ask an advertised reduced fee to state the dates it is offered.
  */
 
 export type PackageItem = { name: string; detail: string; fee: string };
@@ -79,7 +81,7 @@ export const weddingSmilePage = {
   path: "/wedding-smile-package/",
   seo: {
     title: "Wedding Smile Package - Jiveh Aesthetics",
-    description: "Wedding Smile Package: a brighter, polished smile for your big day and every photo after it. Exam and cosmetic consultation, professional cleaning, KöR whitening and smile refinement for $1,800.",
+    description: "Wedding Smile Package: a brighter, polished smile for your big day and every photo after it. Exam and cosmetic consultation, professional cleaning, KöR whitening and smile refinement.",
   },
 };
 

@@ -56,16 +56,19 @@ type Props = {
   feature?: Feature;
   /** One of the practice's treatment packages, above Why Choose (the practice's review, Dec 18). */
   pkg?: TreatmentPackage;
-  /** Dr. Jiveh's own before and after photos of one patient, side by side after the topics (the practice's review, Dec 18). */
-  casePair?: { before: Img; after: Img };
+  /** Dr. Jiveh's own before and after photos of one patient, after the topics (the practice's review, Dec 18). */
+  caseStudy?: Case;
 };
+
+/** One patient: portraits before and after, and optionally one more before and after photo (one file) below them. */
+export type Case = { before: Img; after: Img; detail?: Img };
 
 export type Feature = { heading: string; text: string; images?: Img[]; line?: { text: string; link: string; href: string } };
 
 /** Dr. Jiveh's before and after pairs from the live home gallery (and Dental Veneers' banner). */
 const isGallery = (src: string) => /^before-after\/(smile|veneers-mobile)-/.test(photoKey(src));
 
-export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand, textOnlyTopics = 0, membership = false, feature, pkg, casePair }: Props) {
+export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand, textOnlyTopics = 0, membership = false, feature, pkg, caseStudy }: Props) {
   // Dental Veneers: its live banner is the before and after pairs, so its hero is the compare slider (no second gallery).
   const heroPairs = t.hero.images.length > 0 && t.hero.images.every((im) => isGallery(im.src)) ? t.hero.images : null;
   const photo = heroPairs ? undefined : t.hero.images[0];
@@ -155,7 +158,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         </section>
       ) : null}
 
-      {casePair ? <CasePair pair={casePair} text={galleryText} /> : null}
+      {caseStudy ? <CaseSection data={caseStudy} text={galleryText} /> : null}
 
       {rest.map((b, i) => {
         const key = b._key ?? `${b._type}-${i}`;
@@ -381,14 +384,17 @@ function FeatureBlock({ feature: { heading, text, images: photos = [], line } }:
   );
 }
 
-/** Dr. Jiveh's before and after photos of one patient: two photos side by side (one under the other on phones), labelled, never cropped. */
-function CasePair({ pair, text }: { pair: { before: Img; after: Img }; text: HomeContent["beforeAfter"] }) {
+/**
+ * Dr. Jiveh's before and after photos of one patient: the two portraits side by side (one under the other on phones),
+ * labelled, then the case's own before and after photo below them. Never cropped.
+ */
+function CaseSection({ data, text }: { data: Case; text: HomeContent["beforeAfter"] }) {
   const photos = [
-    { label: "Before", img: pair.before },
-    { label: "After", img: pair.after },
+    { label: "Before", img: data.before },
+    { label: "After", img: data.after },
   ];
   return (
-    <section id="before-after" aria-label={text.heading} className="mt-8 scroll-mt-24 bg-mist py-12 md:mt-10 md:py-14">
+    <section id="case" aria-label={text.heading} className="mt-8 scroll-mt-24 bg-mist py-12 md:mt-10 md:py-14">
       <div className="container-x">
         <div className="mx-auto max-w-[760px] text-center">
           <Pill centered>{text.eyebrow}</Pill>
@@ -402,6 +408,11 @@ function CasePair({ pair, text }: { pair: { before: Img; after: Img }; text: Hom
             </figure>
           ))}
         </div>
+        {data.detail ? (
+          <div className="mx-auto mt-4 max-w-[560px] md:mt-6">
+            <Image src={data.detail.src} alt={data.detail.alt} width={data.detail.width ?? 1299} height={data.detail.height ?? 1577} sizes="(min-width: 768px) 560px, 92vw" className="h-auto w-full rounded-[var(--radius-card)]" />
+          </div>
+        ) : null}
       </div>
     </section>
   );

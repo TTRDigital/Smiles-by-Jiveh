@@ -84,9 +84,9 @@ export const images = {
   veneersMobile3: { src: "/images/before-after/veneers-mobile-3.jpg", alt: "Before and after porcelain veneers", width: 900, height: 1131 },
   veneersMobile4: { src: "/images/before-after/veneers-mobile-4.jpg", alt: "Before and after smile enhancement", width: 900, height: 1151 },
   // Sent by Dr. Jiveh with the practice's review of the new site (Dec 18, 2026), not from the live site.
-  korWhitening1: { src: "/images/before-after/kor-whitening-1.jpg", alt: "Before and after KöR whitening: teeth beside a shade tab, then several shades brighter", width: 688, height: 196 },
-  korWhitening2: { src: "/images/before-after/kor-whitening-2.jpg", alt: "Before and after KöR whitening: a smile, then noticeably brighter", width: 688, height: 196 },
-  korWhitening3: { src: "/images/before-after/kor-whitening-3.jpg", alt: "Before and after KöR whitening: yellowed teeth beside a shade tab, then bright white", width: 688, height: 196 },
+  korWhitening1: { src: "/images/before-after/kor-whitening-1.jpg", alt: "Before and after KöR whitening, with a shade tab beside the teeth", width: 688, height: 196 },
+  korWhitening2: { src: "/images/before-after/kor-whitening-2.jpg", alt: "Before and after KöR whitening of a smile", width: 688, height: 196 },
+  korWhitening3: { src: "/images/before-after/kor-whitening-3.jpg", alt: "Before and after KöR whitening, with a shade tab held beside the teeth", width: 688, height: 196 },
   baReconstructiveTeeth: {
     src: "/images/before-after/reconstructive-teeth.jpg",
     alt: "Before and after reconstructive dentistry: broken, decayed teeth, then the rebuilt upper and lower teeth",

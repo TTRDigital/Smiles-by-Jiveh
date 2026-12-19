@@ -9,8 +9,7 @@ import { ServiceTemplate } from "@/components/service/ServiceTemplate";
 import { korWhitening } from "@/lib/data/service-extras";
 import { images } from "@/lib/data/images";
 import { korPackageLine, tmjRelief } from "@/lib/data/packages";
-import type { Img } from "@/lib/types";
-import type { Feature } from "@/components/service/ServiceTemplate";
+import type { Case, Feature } from "@/components/service/ServiceTemplate";
 
 /*
  * Every treatment page lives at the site root (/dental-implants/), as on the old WordPress site.
@@ -27,7 +26,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug } = await props.params;
   const t = await getTreatment(slug);
-  if (t) return pageMetadata(t.seo, `/${slug}/`, heroPhotos[slug] ?? t.hero.images[0]);
+  if (t) return pageMetadata(t.seo, `/${slug}/`, t.hero.images[0]);
   const page = await getContentPage(slug);
   return page ? pageMetadata(page.seo, `/${slug}/`) : {};
 }
@@ -74,13 +73,10 @@ const features: Record<string, Feature> = {
 /* A package from the practice's one-pager, above Why Choose (the practice's review, Dec 18). */
 const packages = { "tmj-treatment": tmjRelief } as const;
 
-/* The page photo the practice asked for in place of the current one (the practice's review, Dec 18). Set here so it
-   also replaces the photo the page has in /cms. */
-const heroPhotos: Record<string, Img> = { "reconstructive-dentistry": images.baReconstructiveTeeth };
-
-/* Dr. Jiveh's own before and after photos of one patient, after the page's topics (the practice's review, Dec 18). */
-const casePairs: Record<string, { before: Img; after: Img }> = {
-  "reconstructive-dentistry": { before: images.baReconstructiveFaceBefore, after: images.baReconstructiveFaceAfter },
+/* Dr. Jiveh's own before and after photos of one patient, after the page's topics (the practice's review, Dec 18):
+   his portraits before and after, and his photo of the teeth before and after. */
+const cases: Record<string, Case> = {
+  "reconstructive-dentistry": { before: images.baReconstructiveFaceBefore, after: images.baReconstructiveFaceAfter, detail: images.baReconstructiveTeeth },
 };
 
 const hubs = { general: "/general-dentistry/", cosmetic: "/cosmetic-dentistry/", restorative: "/reconstructive-dentistry/" } as const;
@@ -88,14 +84,12 @@ const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry",
 
 export default async function SlugPage(props: Props) {
   const { slug } = await props.params;
-  const [found, shared, settings, reviews, home] = await Promise.all([getTreatment(slug), getShared(), getSiteSettings(), getTestimonials(), getHome()]);
-  if (!found) {
+  const [t, shared, settings, reviews, home] = await Promise.all([getTreatment(slug), getShared(), getSiteSettings(), getTestimonials(), getHome()]);
+  if (!t) {
     const page = await getContentPage(slug);
     if (!page) notFound();
     return <ContentPageArticle page={page} />;
   }
-  const hero = heroPhotos[slug];
-  const t = hero ? { ...found, hero: { ...found.hero, images: [hero, ...found.hero.images.slice(1)] } } : found;
   // Every service page uses the new template (TTR-4016 part 4; Ben's go, Dec 9). The Google reviews are part of it.
   const ba = beforeAfterPages.has(slug) && home.beforeAfter.images.length ? home.beforeAfter : null;
   const path = `/${slug}/`;
@@ -122,7 +116,7 @@ export default async function SlugPage(props: Props) {
         membership={membershipPages.has(slug)}
         feature={features[slug]}
         pkg={packages[slug as keyof typeof packages]}
-        casePair={casePairs[slug]}
+        caseStudy={cases[slug]}
       />
     </>
   );

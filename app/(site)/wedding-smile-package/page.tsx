@@ -33,7 +33,6 @@ export default async function WeddingSmilePackagePage() {
           <Pill centered>{packageLabels.eyebrow}</Pill>
           <Display as="h1" text={pkg.name} className="mx-auto mt-6 max-w-[900px] text-[38px] leading-[1.06] md:text-[56px] lg:text-[64px]" />
           <span aria-hidden="true" className="mx-auto mt-8 block h-px w-20 bg-sand" />
-          <p className="mx-auto mt-7 max-w-[640px] text-[16px] leading-[1.8] md:text-[18px]">{pkg.tagline}</p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
             <Button href={settings.headerCta.href} className="w-full sm:w-auto">
               {settings.headerCta.label}
@@ -45,12 +44,13 @@ export default async function WeddingSmilePackagePage() {
         </div>
       </section>
 
-      <section aria-label={packageLabels.heading} className="container-x py-12 md:py-16">
+      {/* The card names the package and says who it is for, under the page's own heading: its name is not a second heading. */}
+      <div className="container-x py-12 md:py-16">
         <div className="mx-auto max-w-[620px]">
-          <PackageCard pkg={pkg} as="h2" />
+          <PackageCard pkg={pkg} as="p" />
         </div>
         <PackageNotes settings={settings} />
-      </section>
+      </div>
 
       <PageReviews />
     </>
