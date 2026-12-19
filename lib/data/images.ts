@@ -83,6 +83,18 @@ export const images = {
   veneersMobile2: { src: "/images/before-after/veneers-mobile-2.jpg", alt: "Before and after smile transformation", width: 900, height: 1149 },
   veneersMobile3: { src: "/images/before-after/veneers-mobile-3.jpg", alt: "Before and after porcelain veneers", width: 900, height: 1131 },
   veneersMobile4: { src: "/images/before-after/veneers-mobile-4.jpg", alt: "Before and after smile enhancement", width: 900, height: 1151 },
+  // Sent by Dr. Jiveh with the practice's review of the new site (Dec 18, 2026), not from the live site.
+  korWhitening1: { src: "/images/before-after/kor-whitening-1.jpg", alt: "Before and after KöR whitening: teeth beside a shade tab, then several shades brighter", width: 688, height: 196 },
+  korWhitening2: { src: "/images/before-after/kor-whitening-2.jpg", alt: "Before and after KöR whitening: a smile, then noticeably brighter", width: 688, height: 196 },
+  korWhitening3: { src: "/images/before-after/kor-whitening-3.jpg", alt: "Before and after KöR whitening: yellowed teeth beside a shade tab, then bright white", width: 688, height: 196 },
+  baReconstructiveTeeth: {
+    src: "/images/before-after/reconstructive-teeth.jpg",
+    alt: "Before and after reconstructive dentistry: broken, decayed teeth, then the rebuilt upper and lower teeth",
+    width: 1299,
+    height: 1577,
+  },
+  baReconstructiveFaceBefore: { src: "/images/before-after/reconstructive-face-before.jpg", alt: "Patient smiling before reconstructive dentistry", width: 1600, height: 1067 },
+  baReconstructiveFaceAfter: { src: "/images/before-after/reconstructive-face-after.jpg", alt: "The same patient smiling after reconstructive dentistry", width: 1600, height: 1067 },
 } satisfies Record<string, Img>;
 
 export type ImageKey = keyof typeof images;

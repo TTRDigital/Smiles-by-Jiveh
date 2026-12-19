@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/equestrian-dentist-wellington/", 0.7),
     entry("/es/dentista-ecuestre-wellington/", 0.6),
     entry("/dentist-away-from-home/", 0.7),
+    entry("/wedding-smile-package/", 0.7),
     entry("/insurance-payment-options/", 0.7),
     entry("/appointment/", 0.9),
     ...treatments.map((t) => entry(`/${t.slug}/`, ["general-dentistry", "cosmetic-dentistry", "reconstructive-dentistry"].includes(t.slug) ? 0.9 : 0.8)),

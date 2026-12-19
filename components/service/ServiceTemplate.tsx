@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import { Fragment } from "react";
 import type { Block, DetailItem, FaqBlock, HomeContent, Img, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
 import { slugify } from "@/lib/text";
@@ -19,6 +21,8 @@ import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
 import { HomeMembership } from "@/components/sections/Membership";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { StackCards } from "@/components/ui/StackCards";
+import { PackageSection } from "@/components/sections/PackageCard";
+import type { TreatmentPackage } from "@/lib/data/packages";
 
 /*
  * The service page template (TTR-4016 part 4). Same words and the live page's own photos; only layout and design are
@@ -48,14 +52,20 @@ type Props = {
   textOnlyTopics?: number;
   /** Show the home page's membership section above Why Choose. */
   membership?: boolean;
-  /** A heading and text of the practice's own, before the topics. */
-  feature?: { heading: string; text: string };
+  /** A heading and text of the practice's own, before the topics; optionally its photos and a line with a link under them. */
+  feature?: Feature;
+  /** One of the practice's treatment packages, above Why Choose (the practice's review, Dec 18). */
+  pkg?: TreatmentPackage;
+  /** Dr. Jiveh's own before and after photos of one patient, side by side after the topics (the practice's review, Dec 18). */
+  casePair?: { before: Img; after: Img };
 };
+
+export type Feature = { heading: string; text: string; images?: Img[]; line?: { text: string; link: string; href: string } };
 
 /** Dr. Jiveh's before and after pairs from the live home gallery (and Dental Veneers' banner). */
 const isGallery = (src: string) => /^before-after\/(smile|veneers-mobile)-/.test(photoKey(src));
 
-export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand, textOnlyTopics = 0, membership = false, feature }: Props) {
+export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand, textOnlyTopics = 0, membership = false, feature, pkg, casePair }: Props) {
   // Dental Veneers: its live banner is the before and after pairs, so its hero is the compare slider (no second gallery).
   const heroPairs = t.hero.images.length > 0 && t.hero.images.every((im) => isGallery(im.src)) ? t.hero.images : null;
   const photo = heroPairs ? undefined : t.hero.images[0];
@@ -118,7 +128,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
           ) : null}
         </section>
 
-        {feature ? <FeatureBlock heading={feature.heading} text={feature.text} /> : null}
+        {feature ? <FeatureBlock feature={feature} /> : null}
 
         {rows.length ? (
           // Phones: the topics as cards that stack over one another as you scroll (the home page's card stack, Kia and
@@ -145,12 +155,15 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         </section>
       ) : null}
 
+      {casePair ? <CasePair pair={casePair} text={galleryText} /> : null}
+
       {rest.map((b, i) => {
         const key = b._key ?? `${b._type}-${i}`;
         if (b._type === "sharedBlock" && b.kind === "whyChooseUs")
           return (
             <Fragment key={key}>
               {membership ? <HomeMembership /> : null}
+              {pkg ? <PackageSection pkg={pkg} settings={settings} /> : null}
               <WhyChooseUs id="why-choose" data={shared.whyChooseUs} photo={WHY_PHOTO} />
             </Fragment>
           );
@@ -161,6 +174,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
       })}
 
       {membership && !hasWhy ? <HomeMembership /> : null}
+      {pkg && !hasWhy ? <PackageSection pkg={pkg} settings={settings} /> : null}
 
       <ReviewsCard id="reviews" data={shared.testimonials} settings={settings} reviews={reviews} />
 
@@ -329,13 +343,66 @@ function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img })
   );
 }
 
-/** A short block of the practice's own words before the topics: heading and text on warm cream, centred. */
-function FeatureBlock({ heading, text }: { heading: string; text: string }) {
+/**
+ * A short block of the practice's own words before the topics: heading and text on warm cream, centred. Its photos
+ * (before and after pairs, each one wide file) follow one under another, never cropped; then a line with a link.
+ */
+function FeatureBlock({ feature: { heading, text, images: photos = [], line } }: { feature: Feature }) {
   return (
     <section aria-label={heading} className="mx-auto mb-8 max-w-[960px] rounded-[var(--radius-card)] bg-cream px-6 py-9 text-center md:mb-12 md:px-14 md:py-12">
       <Display text={heading} className="text-[28px] leading-[1.15] md:text-[40px]" />
       <span aria-hidden="true" className="mx-auto mt-5 block h-px w-14 bg-sand" />
       <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-[1.8] md:text-[17px]">{text}</p>
+      {photos.length ? (
+        <div className="mx-auto mt-8 grid max-w-[688px] gap-3 md:gap-4">
+          {photos.map((im) => (
+            <Image
+              key={im.src}
+              src={im.src}
+              alt={im.alt}
+              width={im.width ?? 688}
+              height={im.height ?? 196}
+              sizes="(min-width: 768px) 688px, 92vw"
+              className="h-auto w-full rounded-[14px]"
+            />
+          ))}
+        </div>
+      ) : null}
+      {line ? (
+        <p className="mx-auto mt-7 max-w-[680px] text-[15px] leading-[1.8] md:text-[17px]">
+          {line.text}{" "}
+          <Link href={line.href} className="font-semibold text-teal underline underline-offset-4">
+            {line.link}
+          </Link>
+          .
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+/** Dr. Jiveh's before and after photos of one patient: two photos side by side (one under the other on phones), labelled, never cropped. */
+function CasePair({ pair, text }: { pair: { before: Img; after: Img }; text: HomeContent["beforeAfter"] }) {
+  const photos = [
+    { label: "Before", img: pair.before },
+    { label: "After", img: pair.after },
+  ];
+  return (
+    <section id="before-after" aria-label={text.heading} className="mt-8 scroll-mt-24 bg-mist py-12 md:mt-10 md:py-14">
+      <div className="container-x">
+        <div className="mx-auto max-w-[760px] text-center">
+          <Pill centered>{text.eyebrow}</Pill>
+          <Display text={text.heading} className="mt-6 text-[34px] leading-[1.1] md:text-[52px]" statementClassName="md:text-[46px]!" />
+        </div>
+        <div className="mx-auto mt-8 grid max-w-[1100px] gap-4 md:mt-10 md:grid-cols-2 md:gap-6">
+          {photos.map(({ label, img }) => (
+            <figure key={label} className="relative overflow-hidden rounded-[var(--radius-card)]">
+              <Image src={img.src} alt={img.alt} width={img.width ?? 1600} height={img.height ?? 1067} sizes="(min-width: 1340px) 540px, (min-width: 768px) 46vw, 92vw" className="h-auto w-full" />
+              <figcaption className="absolute left-4 top-4 rounded-full bg-ink/55 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-ivory backdrop-blur">{label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
