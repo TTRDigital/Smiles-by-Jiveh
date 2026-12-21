@@ -1,4 +1,8 @@
 {
   "_note": "Images allowed on the redesign although they are not on the live site (smilesbyjiveh.com). Kia, Dec 9: this should stay empty. Each entry: \"folder/name\": \"reason\".",
-  "images": {}
+  "images": {
+    "kor/kor-1": "Whitening photo sent by Dr. Jiveh in Slack, Dec 18, 2026, for the Teeth Whitening page (Katrin's review notes)",
+    "kor/kor-2": "Whitening photo sent by Dr. Jiveh in Slack, Dec 18, 2026, for the Teeth Whitening page (Katrin's review notes)",
+    "kor/kor-3": "Whitening photo sent by Dr. Jiveh in Slack, Dec 18, 2026, for the Teeth Whitening page (Katrin's review notes)"
+  }
 }

@@ -883,6 +883,30 @@ export const fallbackTreatments: Treatment[] = [
     },
   },
   {
+    slug: "wedding-smile-package",
+    title: "Wedding Smile Package",
+    category: "cosmetic",
+    order: 12.5,
+    hero: {
+      eyebrow: "Wedding Smile Package",
+      heading: "A Brighter, Polished Smile for Your Big Day and Every Photo After It",
+      text: rich(
+        "The Wedding Smile Package brings together the care you need at one lower price: an exam and cosmetic consultation with Dr. Jiveh, a professional cleaning, KöR whitening and a gentle smile refinement. Book anytime, then use your services within one year.",
+      ),
+      cta: { label: "Book An Appointment", href: "/appointment/" },
+      images: [images.serviceCosmetic],
+    },
+    blocks: [
+      { _type: "sharedBlock", kind: "whyChooseUs" },
+      { _type: "sharedBlock", kind: "process" },
+      { _type: "sharedBlock", kind: "testimonials" },
+    ],
+    seo: {
+      title: "Wedding Smile Package in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "A brighter, polished smile for your big day and every photo after it. Exam, cleaning, KöR whitening and smile refinement in one package at Jiveh Aesthetics.",
+    },
+  },
+  {
     slug: "dental-veneers",
     title: "Dental Veneers",
     category: "cosmetic",

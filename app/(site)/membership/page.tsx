@@ -62,48 +62,6 @@ export default function MembershipPage() {
         </div>
       </CardSection>
 
-      <CardSection label={p.worth.heading}>
-        <div className="mx-auto max-w-[900px]">
-          <Display text={p.worth.heading} className={`text-center ${h2}`} />
-          <p className="mt-5 text-center text-[15px] leading-[1.8] md:text-[16.5px]">{p.worth.text}</p>
-          <div className="mt-9 overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left text-[14.5px] md:text-[15.5px]">
-              <thead>
-                <tr className="border-b border-teal/40 text-[11.5px] font-bold uppercase tracking-[0.12em] text-teal">
-                  {p.worth.columns.map((c) => (
-                    <th key={c} scope="col" className="py-3 pr-4 font-bold">
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {p.worth.rows.map(([label, fee, a, b]) => (
-                  <tr key={label} className="border-b border-line align-top">
-                    <th scope="row" className="py-3 pr-4 font-normal text-body">
-                      {label}
-                    </th>
-                    <td className="py-3 pr-4 tabular-nums">{fee}</td>
-                    <td className="py-3 pr-4 tabular-nums">{a}</td>
-                    <td className="py-3 pr-4 tabular-nums">{b}</td>
-                  </tr>
-                ))}
-                {p.worth.totals.map(([label, , a, b], i) => (
-                  <tr key={label} className={i === 2 ? "bg-teal-mist" : "border-b border-line"}>
-                    <th scope="row" className="px-0 py-3 pr-4 font-bold text-ink">
-                      <span className={i === 2 ? "pl-3" : ""}>{label}</span>
-                    </th>
-                    <td className="py-3 pr-4" />
-                    <td className="py-3 pr-4 font-bold tabular-nums text-ink">{a}</td>
-                    <td className="py-3 pr-4 font-bold tabular-nums text-ink">{b}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </CardSection>
-
       <CardSection label={p.which.heading}>
         <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16">
           <Display text={p.which.heading} className={h2} />
