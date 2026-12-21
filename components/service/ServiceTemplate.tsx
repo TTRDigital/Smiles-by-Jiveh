@@ -47,6 +47,9 @@ type Props = {
 /** Dr. Jiveh's before and after pairs from the live home gallery (and Dental Veneers' banner). */
 const isGallery = (src: string) => /^before-after\/(smile|veneers-mobile)-/.test(photoKey(src));
 
+/** Pages where the practice asked for no photo beside some numbered topics (Katrin, Dec 18, in the review chat): the topic shows its text only. */
+const NO_TOPIC_PHOTO: Record<string, number[]> = { "dental-implants": [1, 2, 3], "dental-veneers": [1, 2, 3, 4], "laser-dental-treatment": [1, 2, 3] };
+
 export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand }: Props) {
   // Dental Veneers: its live banner is the before and after pairs, so its hero is the compare slider (no second gallery).
   const heroPairs = t.hero.images.length > 0 && t.hero.images.every((im) => isGallery(im.src)) ? t.hero.images : null;
@@ -82,7 +85,8 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
     }
   }
   const ctaPhoto = take();
-  const rows = details.map((d) => ({ ...d, id: slugify(d.heading), photo: d.image ?? take() }));
+  const noPhoto = NO_TOPIC_PHOTO[t.slug] ?? [];
+  const rows = details.map((d, i) => ({ ...d, id: slugify(d.heading), photo: noPhoto.includes(i + 1) ? undefined : (d.image ?? take()) }));
 
   const [lead, ...more] = t.hero.text;
   const { intro, rest: leadRest } = splitLead(lead);
