@@ -64,8 +64,8 @@ export const equestrian: CommunityPage = {
   eyebrow: "Wellington Equestrian Community",
   heading: "Dental Care for Wellington’s Equestrian Community",
   intro: [
-    "Many of our patients are equestrians and polo riders from the Wellington community. At Jiveh Aesthetics, Dr. Farokh Jiveh and our team provide their dental care, emergency care, periodontal care, and cosmetic care.",
-    "Our office is in Royal Palm Beach, and we have been serving Wellington and the surrounding communities since 1997.",
+    "For more than 25 years, Jiveh Aesthetics has cared for the riders, polo players, grooms and trainers who make Wellington one of the world’s great equestrian destinations. Dr. Farokh Jiveh and our team know that life in the saddle comes with its own risks and a demanding schedule. A fall, a kick or a stray mallet can turn into a dental emergency overnight, and in season there’s little time to spare. That’s why we offer prompt emergency care, along with general, periodontal and cosmetic dentistry, just minutes away in Royal Palm Beach.",
+    "We also make custom-fitted sports guards, which protect your teeth far better than store-bought guards and are comfortable enough to wear every time you ride. Whether you’re here for the winter circuit or all year, we’ll keep your smile ready for whatever the day brings.",
   ],
   photo: images.drJivehTreating,
   care: {
@@ -146,8 +146,9 @@ export const snowbirds: CommunityPage = {
   eyebrow: "Wellington · Palm Beach · West Palm Beach",
   heading: "Your Dentist Away from Home",
   intro: [
-    "Spending the season in Wellington, Palm Beach, or West Palm Beach? Jiveh Aesthetics can be your dentist away from home.",
-    "Dr. Farokh Jiveh and our team have been caring for patients in Wellington, Royal Palm Beach, and surrounding communities since 1997, and we welcome seasonal residents for the care they need while they are here.",
+    "Spending the season in Wellington, Palm Beach or West Palm Beach? Jiveh Aesthetics can be your dentist away from home. Dr. Farokh Jiveh and our team have cared for patients in Wellington, Royal Palm Beach and the surrounding communities since 1997, and every winter we welcome back many seasonal residents and snowbirds who’ve made us part of their Florida routine.",
+    "Several months is a long time to go without dental care, so we make it easy to stay on schedule while you’re here. We offer cleanings and checkups, periodontal care to keep your gums healthy, and cosmetic treatments for anyone who wants to look their best for the season. We’re happy to coordinate with your dentist back home.",
+    "If something comes up unexpectedly, like a broken tooth, a lost crown or sudden pain, we offer prompt emergency care, so you won’t have to wait until you get home or search for an unfamiliar office. Whether you’re here for a few weeks or the whole winter, you’ll be treated like a regular patient, because to us, you are.",
   ],
   photo: images.teamGroup,
   care: {

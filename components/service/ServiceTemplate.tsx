@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Block, DetailItem, FaqBlock, HomeContent, Img, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
 import { slugify } from "@/lib/text";
 import { richLength } from "@/lib/rich";
@@ -17,6 +18,8 @@ import { ProcessTimeline, ReviewsCard, WhyChooseUs, whyStats } from "@/component
 import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { StackCards } from "@/components/ui/StackCards";
+import { HomeMembership } from "@/components/sections/Membership";
+import { packages, packageGoodToKnow, packageFine, type TreatmentPackage } from "@/lib/data/packages";
 
 /*
  * The service page template (TTR-4016 part 4). Same words and the live page's own photos; only layout and design are
@@ -48,7 +51,31 @@ type Props = {
 const isGallery = (src: string) => /^before-after\/(smile|veneers-mobile)-/.test(photoKey(src));
 
 /** Pages where the practice asked for no photo beside some numbered topics (Katrin, Dec 18, in the review chat): the topic shows its text only. */
-const NO_TOPIC_PHOTO: Record<string, number[]> = { "dental-implants": [1, 2, 3], "dental-veneers": [1, 2, 3, 4], "laser-dental-treatment": [1, 2, 3] };
+const NO_TOPIC_PHOTO: Record<string, number[]> = {
+  "dental-implants": [1, 2, 3],
+  "dental-veneers": [1, 2, 3, 4],
+  "laser-dental-treatment": [1, 2, 3],
+  // Round 2 (Katrin, Dec 18, in the review chat)
+  "root-canal-treatment": [1, 2, 3],
+  "sleep-apnea-treatment": [1, 2, 3],
+  "oral-surgery": [1, 2, 3],
+  "sedation-dentistry": [1, 2, 3],
+  "dental-crowns": [1, 2, 3],
+  "dental-bridges": [1, 2, 3],
+  dentures: [1, 2, 3],
+  "teeth-whitening-treatment": [1, 2, 3],
+  invisalign: [1, 2, 3],
+  "all-on-x-full-arch-restoration": [1, 2, 3],
+  "full-mouth-reconstruction": [1, 2, 3],
+  "worn-teeth-rehabilitation": [1, 2, 3, 4],
+  "tmj-treatment": [1],
+  "cosmetic-dentistry": [1, 2, 3, 4],
+};
+
+/** Pages that show a package card under the intro. */
+const PACKAGE_PAGE: Record<string, "tmj" | "wedding"> = { "tmj-treatment": "tmj", "wedding-smile-package": "wedding" };
+/** Pages that show the home page's membership section above Why Choose (Katrin, Dec 18). */
+const MEMBERSHIP_ABOVE_WHY = new Set(["dental-cleanings", "gum-therapy"]);
 
 export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand }: Props) {
   // Dental Veneers: its live banner is the before and after pairs, so its hero is the compare slider (no second gallery).
@@ -122,6 +149,9 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         ) : null}
       </div>
 
+      {t.slug === "teeth-whitening-treatment" ? <KorSection /> : null}
+      {PACKAGE_PAGE[t.slug] ? <PackageSection pkg={packages[PACKAGE_PAGE[t.slug]]} phone={settings.phone} phoneHref={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} /> : null}
+
       {baImages.length && beforeAfter ? (
         <section id="before-after" aria-label={beforeAfter.heading} className="mt-8 scroll-mt-24 bg-mist py-12 md:mt-10 md:py-14">
           <div className="container-x">
@@ -138,7 +168,13 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
 
       {rest.map((b, i) => {
         const key = b._key ?? `${b._type}-${i}`;
-        if (b._type === "sharedBlock" && b.kind === "whyChooseUs") return <WhyChooseUs key={key} id="why-choose" data={shared.whyChooseUs} photo={WHY_PHOTO} />;
+        if (b._type === "sharedBlock" && b.kind === "whyChooseUs")
+          return (
+            <Fragment key={key}>
+              {MEMBERSHIP_ABOVE_WHY.has(t.slug) ? <HomeMembership /> : null}
+              <WhyChooseUs id="why-choose" data={shared.whyChooseUs} photo={WHY_PHOTO} />
+            </Fragment>
+          );
         if (b._type === "sharedBlock" && b.kind === "process") return <ProcessTimeline key={key} id="process" data={shared.process} showCtas={!b.hideButtons} />;
         if (b._type === "cardsBlock") return <CardsSection key={key} block={b} />;
         if (b._type === "splitBlock") return <SplitSection key={key} block={splitPhoto.has(b) ? { ...b, image: splitPhoto.get(b)! } : b} />;
@@ -307,6 +343,86 @@ function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img })
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Teeth Whitening: the KöR photos from Dr. Jiveh and the practice's KöR words, ahead of the numbered topics (Katrin, Dec 18). */
+const KOR_PHOTOS = [
+  { src: "/images/kor/kor-1.jpg", alt: "Before and after KöR professional teeth whitening, with a shade guide beside the teeth" },
+  { src: "/images/kor/kor-2.jpg", alt: "Before and after KöR professional teeth whitening on a smile" },
+  { src: "/images/kor/kor-3.jpg", alt: "Before and after KöR professional teeth whitening, with a shade guide beside the teeth" },
+];
+function KorSection() {
+  return (
+    <section id="kor" aria-label="Tried whitening before? Try KöR" className="container-x scroll-mt-28 py-8 md:py-12">
+      <div className="mx-auto max-w-[820px] text-center">
+        <Display text="Tried Whitening Before? Try KöR." className="text-[30px] leading-[1.15] md:text-[44px]" statementClassName="md:text-[40px]!" />
+        <p className="mt-5 text-[15px] leading-[1.8] md:text-[16.5px]">
+          KöR is considered the gold standard in professional teeth whitening. It works deeper than other systems to lift stubborn stains, and its results last longer, even for patients other treatments have left disappointed.
+        </p>
+      </div>
+      <div className="mx-auto mt-8 grid max-w-[1000px] gap-4 md:mt-10">
+        {KOR_PHOTOS.map((p) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={p.src} src={p.src} alt={p.alt} width={688} height={196} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)]" />
+        ))}
+      </div>
+      <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
+        KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.
+      </p>
+    </section>
+  );
+}
+
+/** A treatment package from the practice's one-pager: what is included, the fees, the package price and the saving. */
+function PackageSection({ pkg, phone, phoneHref }: { pkg: TreatmentPackage; phone: string; phoneHref: string }) {
+  return (
+    <section id="package" aria-label={pkg.name} className="container-x scroll-mt-28 py-8 md:py-12">
+      <div className="mx-auto max-w-[900px] rounded-[var(--radius-card)] bg-paper p-6 ring-1 ring-line md:p-10">
+        <div className="text-center">
+          <h2 className="text-[28px] leading-[1.15] md:text-[40px]">{pkg.name}</h2>
+          <p className="mx-auto mt-3 max-w-[620px] text-[15px] leading-[1.7] md:text-[16.5px]">{pkg.tagline}</p>
+          <p className="mt-5 font-display text-[40px] leading-none text-heading md:text-[48px]">{pkg.price}</p>
+          <p className="mt-1 text-[13px] uppercase tracking-[0.12em] text-muted">package price</p>
+        </div>
+        <ul className="mt-8 divide-y divide-line border-y border-line">
+          {pkg.included.map((i) => (
+            <li key={i.title} className="flex items-start justify-between gap-6 py-4">
+              <div>
+                <p className="font-semibold text-ink">{i.title}</p>
+                <p className="mt-1 text-[14.5px] leading-[1.6]">{i.note}</p>
+              </div>
+              <p className="shrink-0 tabular-nums text-body">{i.fee}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 flex items-center justify-between gap-6 text-[16px]">
+          <span className="font-semibold text-ink">Total value</span>
+          <span className="font-semibold tabular-nums text-ink">{pkg.totalValue}</span>
+        </div>
+        <div className="mt-2 flex items-center justify-between gap-6 rounded-[var(--radius-card)] bg-teal-mist px-4 py-3 text-[16px]">
+          <span className="font-semibold text-ink">You save</span>
+          <span className="font-semibold tabular-nums text-ink">{pkg.saving}</span>
+        </div>
+        {pkg.extra ? <p className="mt-5 text-[15px] leading-[1.7]">{pkg.extra}</p> : null}
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          {packageGoodToKnow.map((g) => (
+            <div key={g.title}>
+              <p className="font-semibold text-ink">{g.title}</p>
+              <p className="mt-1 text-[14.5px] leading-[1.7]">{g.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-[16px]">
+          To book, call{" "}
+          <a href={phoneHref} data-track="click_to_call" className="font-semibold text-teal underline-offset-4 hover:underline">
+            {phone}
+          </a>
+          .
+        </p>
+        <p className="mt-4 text-center text-[12.5px] leading-[1.7] text-muted">{packageFine}</p>
       </div>
     </section>
   );

@@ -82,10 +82,21 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
         }
       : item,
   );
+  // Wedding Smile Package (client, Dec 18): under Cosmetic Dentistry, right after Teeth Whitening, even when the menu comes from Sanity.
+  const wedding = { label: "Wedding Smile Package", href: "/wedding-smile-package/" };
+  const withWedding = <T extends { href?: string; label: string }>(links: T[] | undefined): T[] | undefined => {
+    if (!links || links.some((l) => l.href === wedding.href)) return links;
+    const at = links.findIndex((l) => l.href === "/teeth-whitening-treatment/");
+    return at < 0 ? links : [...links.slice(0, at + 1), wedding as T, ...links.slice(at + 1)];
+  };
+  submenus.forEach((n, i) => {
+    if (n.href === "/cosmetic-dentistry/" && n.children) submenus[i] = { ...n, children: withWedding(n.children) };
+  });
+  const footerColumns = s.footerColumns.map((c) => (c.links.some((l) => l.href === "/teeth-whitening-treatment/") ? { ...c, links: withWedding(c.links) ?? c.links } : c));
   // Top menu (client, Dec 18): no "Home" (the logo goes home), and Membership last, right before Book An Appointment.
   const nav = [...submenus.filter((n) => n.href !== "/" && n.href !== "/membership/"), { label: "Membership", href: "/membership/" }];
   // Jiveh Aesthetics: always this site's own logo ("Jiveh" with "aesthetics"); the logo in Sanity is still the live site's.
-  return { ...s, nav, logo: fallbackSettings.logo, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
+  return { ...s, nav, footerColumns, logo: fallbackSettings.logo, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
 });
 
 export const getShared = cache(async (): Promise<SharedSections> => {
