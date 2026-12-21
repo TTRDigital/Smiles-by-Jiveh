@@ -30,6 +30,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 /* Service pages that also show the home page's Before and After gallery (same photos, heading and labels), placed
    right after the page's main treatment content (its first details section): the cosmetic and reconstructive pages.
    Not Dental Veneers, whose banner already shows these same photos, nor the general dentistry pages. */
+// Dental Implants shows no before and after slider (Katrin, Dec 18, in the review chat).
 const beforeAfterPages = new Set([
   "cosmetic-dentistry",
   "teeth-whitening-treatment",
@@ -37,7 +38,6 @@ const beforeAfterPages = new Set([
   "invisalign",
   "clear-aligners",
   "reconstructive-dentistry",
-  "dental-implants",
   "all-on-x-full-arch-restoration",
   "dental-crowns",
   "dental-bridges",
