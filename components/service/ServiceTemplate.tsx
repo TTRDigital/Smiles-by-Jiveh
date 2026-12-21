@@ -72,6 +72,16 @@ const NO_TOPIC_PHOTO: Record<string, number[]> = {
   "cosmetic-dentistry": [1, 2, 3, 4],
 };
 
+/** Photos from Dr. Jiveh (Slack, Dec 18) that replace a page's banner photo. */
+const HERO_PHOTO: Record<string, Img> = {
+  "full-mouth-reconstruction": { src: "/images/farokh/full-mouth-smile.webp", alt: "Close-up of a patient's smile after full mouth reconstruction, with natural-looking, evenly shaped teeth", width: 1600, height: 1565 },
+};
+/** Pages that show a before and after pair from Dr. Jiveh under the topics. */
+const RECON_BA: Img[] = [
+  { src: "/images/farokh/reconstructive-before-after.webp", alt: "Worn and damaged teeth before reconstructive dentistry, and the rebuilt upper and lower teeth after", width: 1100, height: 1335 },
+  { src: "/images/farokh/reconstructive-before-face.webp", alt: "Patient smiling before reconstructive dentistry", width: 1600, height: 1067 },
+  { src: "/images/farokh/reconstructive-after-face.webp", alt: "The same patient smiling after reconstructive dentistry", width: 1600, height: 1067 },
+];
 /** Pages that show a package card under the intro. */
 const PACKAGE_PAGE: Record<string, "tmj" | "wedding"> = { "tmj-treatment": "tmj", "wedding-smile-package": "wedding" };
 /** Pages that show the home page's membership section above Why Choose (Katrin, Dec 18). */
@@ -80,7 +90,7 @@ const MEMBERSHIP_ABOVE_WHY = new Set(["dental-cleanings", "gum-therapy"]);
 export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, galleryText, ctaBand }: Props) {
   // Dental Veneers: its live banner is the before and after pairs, so its hero is the compare slider (no second gallery).
   const heroPairs = t.hero.images.length > 0 && t.hero.images.every((im) => isGallery(im.src)) ? t.hero.images : null;
-  const photo = heroPairs ? undefined : t.hero.images[0];
+  const photo = heroPairs ? undefined : (HERO_PHOTO[t.slug] ?? t.hero.images[0]);
   const details = t.blocks.flatMap((b) => (b._type === "detailsBlock" ? b.items : []));
   const faq = t.blocks.find((b): b is FaqBlock => b._type === "faqBlock" && b.items.length > 0);
   const rest = t.blocks.filter((b) => b._type !== "detailsBlock" && b._type !== "faqBlock" && !(b._type === "sharedBlock" && b.kind === "testimonials"));
@@ -150,6 +160,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
       </div>
 
       {t.slug === "teeth-whitening-treatment" ? <KorSection /> : null}
+      {t.slug === "reconstructive-dentistry" ? <ReconPhotos /> : null}
       {PACKAGE_PAGE[t.slug] ? <PackageSection pkg={packages[PACKAGE_PAGE[t.slug]]} phone={settings.phone} phoneHref={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} /> : null}
 
       {baImages.length && beforeAfter ? (
@@ -423,6 +434,29 @@ function PackageSection({ pkg, phone, phoneHref }: { pkg: TreatmentPackage; phon
           .
         </p>
         <p className="mt-4 text-center text-[12.5px] leading-[1.7] text-muted">{packageFine}</p>
+      </div>
+    </section>
+  );
+}
+
+/** Reconstructive Dentistry: Dr. Jiveh's own before and after photos (Katrin and Dr. Jiveh, Dec 18). */
+function ReconPhotos() {
+  const [pair, before, after] = RECON_BA;
+  return (
+    <section id="before-after-photos" aria-label="Before and after reconstructive dentistry" className="container-x scroll-mt-28 py-8 md:py-12">
+      <div className="mx-auto grid max-w-[1000px] items-start gap-6 md:grid-cols-2 md:gap-8">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={pair.src} alt={pair.alt} width={pair.width} height={pair.height} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)] md:row-span-2" />
+        <figure className="m-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={before.src} alt={before.alt} width={before.width} height={before.height} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)]" />
+          <figcaption className="mt-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">Before</figcaption>
+        </figure>
+        <figure className="m-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={after.src} alt={after.alt} width={after.width} height={after.height} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)]" />
+          <figcaption className="mt-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">After</figcaption>
+        </figure>
       </div>
     </section>
   );
