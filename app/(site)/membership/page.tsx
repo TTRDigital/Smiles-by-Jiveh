@@ -65,7 +65,7 @@ export default function MembershipPage() {
         </div>
       </CardSection>
 
-      <CardSection label={p.chooseHeading}>
+      <CardSection id="plans" label={p.chooseHeading}>
         <Display text={p.chooseHeading} className={`text-center ${h2}`} />
         <div className="mx-auto mt-10 grid max-w-[1040px] gap-6 md:grid-cols-2 md:gap-8">
           {m.plans.map((plan, i) => (
