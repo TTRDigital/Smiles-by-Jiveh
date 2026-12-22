@@ -511,13 +511,13 @@
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(38 56 61 / 0.92) 0%, rgb(38 56 61 / 0.85) 34%, rgb(38 56 61 / 0.5) 47%, rgb(38 56 61 / 0) 58%);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.85) 34%, rgb(0 0 0 / 0.5) 47%, rgb(0 0 0 / 0) 58%);
 }
 .hero-copy {
   padding-block: 0 2.5rem;
 }
 .hero-copy :is(h1, p) {
-  text-shadow: 0 1px 18px rgb(20 34 38 / 0.45);
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.45);
 }
 /* Phones and upright tablets: a full-screen banner can't hold the wide team photo without cutting people off at the
    sides (Kia, Dec 9: never crop a face). There the photo (and the film over it) sits at its own 16:9 shape at the top,
@@ -564,7 +564,7 @@
     min-height: 560px;
   }
   .hero-scrim {
-    background: linear-gradient(to top, rgb(38 56 61 / 0.93) 0%, rgb(38 56 61 / 0.86) 28%, rgb(38 56 61 / 0.5) 37%, rgb(38 56 61 / 0) 46%);
+    background: linear-gradient(to top, rgb(0 0 0 / 0.93) 0%, rgb(0 0 0 / 0.86) 28%, rgb(0 0 0 / 0.5) 37%, rgb(0 0 0 / 0) 46%);
   }
   .hero-copy {
     width: min(1296px, calc(100% - 80px));
@@ -594,7 +594,7 @@
     font-size: clamp(38px, min(4.6vw, 7vh), 66px);
   }
   .hero-copy :is(h1, p) {
-    text-shadow: 0 1px 22px rgb(20 34 38 / 0.55);
+    text-shadow: 0 1px 22px rgb(0 0 0 / 0.55);
   }
 }
 @media (min-width: 1280px) and (orientation: landscape) {
