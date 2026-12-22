@@ -178,7 +178,7 @@ export function ContactForm({ phone, phoneHref, practice }: { phone: string; pho
       </div>
 
       <label htmlFor={`${uid}-sms`} className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-muted sm:col-span-2">
-        <input id={`${uid}-sms`} type="checkbox" checked={sms} onChange={(e) => setSms(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#81a5ac]" />
+        <input id={`${uid}-sms`} type="checkbox" checked={sms} onChange={(e) => setSms(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#bf9a68]" />
         <span id={`${uid}-sms-text`}>
           Optional: I agree to receive text messages from {practice} about my inquiry. Message and data rates may apply; reply STOP to opt out. See our{" "}
           <Link href="/privacy-policy/" className="font-semibold text-blue underline">

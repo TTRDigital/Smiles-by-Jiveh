@@ -6,7 +6,7 @@ import { StackCards } from "@/components/ui/StackCards";
 const tones = [
   { tile: "bg-mist", num: "text-teal", icon: "text-teal" },
   { tile: "bg-paper ring-1 ring-line", num: "text-teal", icon: "text-teal" },
-  { tile: "bg-[linear-gradient(165deg,#a9c4c9,#8fb1b8)]", num: "text-heading", icon: "text-heading" },
+  { tile: "bg-[linear-gradient(165deg,#dcc7a4,#c9a574)]", num: "text-heading", icon: "text-heading" },
   { tile: "bg-cream", num: "text-sand-deep", icon: "text-sand-deep" },
 ];
 

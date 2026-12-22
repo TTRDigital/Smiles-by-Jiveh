@@ -26,7 +26,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
   const address = `${settings.street}, ${settings.city}, ${settings.region} ${settings.postalCode}`;
   return (
     <footer className="relative bg-ivory text-ink">
-      <span aria-hidden="true" className="block h-1.5 bg-[linear-gradient(90deg,#8fb1b8,#81a5ac_45%,#4f6d73)]" />
+      <span aria-hidden="true" className="block h-1.5 bg-[linear-gradient(90deg,#c9a574,#bf9a68_45%,#000000)]" />
       <div className="container-x grid gap-12 pb-14 pt-16 md:grid-cols-2 md:pt-20 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-10">
         <div className="lg:pr-10">
           <Link href="/" aria-label="Jiveh Aesthetics home" className="inline-block">

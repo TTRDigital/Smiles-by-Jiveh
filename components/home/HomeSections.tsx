@@ -91,7 +91,7 @@ export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
 const pillarTones = [
   { card: "bg-paper text-ink", num: "text-teal", icon: "bg-teal text-ivory", title: "text-heading", text: "text-body" },
   { card: "on-dark teal-base text-ivory", num: "text-sand", icon: "bg-ivory text-teal", title: "text-ivory", text: "text-ivory" },
-  { card: "bg-[linear-gradient(160deg,#8fb1b8,#81a5ac)] text-ink", num: "text-heading", icon: "bg-ivory text-teal", title: "text-heading", text: "text-ink" },
+  { card: "bg-[linear-gradient(160deg,#c9a574,#bf9a68)] text-ink", num: "text-heading", icon: "bg-ivory text-teal", title: "text-heading", text: "text-ink" },
 ];
 
 /** Philosophy statement, then the three pillars as stacking cards (they pile up as you scroll). */

@@ -2,9 +2,9 @@
 
 /* ==========================================================================
    Jiveh Aesthetics design tokens (brand rules, Dec 2026):
-   - Teal leads: large areas use the gradient #8FB1B8 (top) / #81A5AC (mid) /
-     #4F6D73 (base). Text on teal is ivory and only sits on the deep base
-     (#4F6D73, 4.98:1); lighter teal carries navy headlines or ivory cards.
+   - Teal leads: large areas use the gradient #c9a574 (top) / #bf9a68 (mid) /
+     #000000 (base). Text on teal is ivory and only sits on the deep base
+     (#000000, 4.98:1); lighter teal carries navy headlines or ivory cards.
    - Navy #1A223D is for the logo and headline type only, never a background.
    - Beige #D2C7AA is a warm accent only (hairlines, numerals, accents on teal).
    - Ivory #F5F2E9 for light grounds and cards, and for type on teal.
@@ -21,7 +21,7 @@
   --color-muted: #5c5c5c;
   --color-nav: #111111;
 
-  /* Brand teal. "teal" (buttons, links) is the brand base #4F6D73 (ivory 4.98:1, white 5.57:1). */
+  /* Brand teal. "teal" (buttons, links) is the brand base #000000 (ivory 4.98:1, white 5.57:1). */
   --color-teal: #000000;
   --color-teal-hi: #1a1a1a;
   --color-teal-deep: #000000;
@@ -58,7 +58,7 @@
   --radius-card: 28px;
   --radius-panel: 32px;
   --radius-btn: 999px;
-  --shadow-card: 0 30px 60px -30px rgb(79 109 115 / 0.35);
+  --shadow-card: 0 30px 60px -30px rgb(0 0 0 / 0.35);
   --shadow-header: 0 1px 0 0 rgb(36 56 61 / 0.08);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -202,18 +202,18 @@
   /* Large teal areas: the brand gradient, light at the top, deep at the base. Text-bearing content in these bands
      is navy headlines on the light top, ivory cards, or ivory type placed on the deep base. */
   .band-teal {
-    background: linear-gradient(180deg, #8fb1b8 0%, #81a5ac 42%, #4f6d73 100%);
+    background: linear-gradient(180deg, #dcc7a4 0%, #bf9a68 42%, #1a1a1a 100%);
   }
   /* Deep teal panel: ivory type anywhere on it. */
   .teal-base {
     background:
-      radial-gradient(120% 80% at 100% 0%, rgb(143 177 184 / 0.22), transparent 55%),
-      #4f6d73;
+      radial-gradient(120% 80% at 100% 0%, rgb(168 125 72 / 0.22), transparent 55%),
+      #000000;
   }
   /* Photos sit in a white border. */
   .photo-frame {
     border: 6px solid #fff;
-    box-shadow: 0 34px 70px -40px rgb(79 109 115 / 0.55);
+    box-shadow: 0 34px 70px -40px rgb(0 0 0 / 0.55);
   }
   @media (min-width: 768px) {
     .photo-frame {
@@ -237,7 +237,7 @@
     box-shadow: var(--shadow-card);
   }
   .glass-dark {
-    background: rgb(79 109 115 / 0.82);
+    background: rgb(0 0 0 / 0.82);
     -webkit-backdrop-filter: blur(16px) saturate(1.1);
     backdrop-filter: blur(16px) saturate(1.1);
     border: 1px solid rgb(255 255 255 / 0.12);
@@ -391,7 +391,7 @@
     animation: drift 22s ease-in-out infinite alternate;
   }
   .skeleton {
-    background-image: linear-gradient(90deg, rgb(79 109 115 / 0) 0%, rgb(255 255 255 / 0.65) 50%, rgb(79 109 115 / 0) 100%);
+    background-image: linear-gradient(90deg, rgb(0 0 0 / 0) 0%, rgb(255 255 255 / 0.65) 50%, rgb(0 0 0 / 0) 100%);
     background-size: 200% 100%;
     animation: shimmer 1.6s linear infinite;
   }
@@ -403,7 +403,7 @@
   }
 }
 .skeleton {
-  background-color: rgb(79 109 115 / 0.14);
+  background-color: rgb(0 0 0 / 0.14);
 }
 
 /* Stacking cards (components/ui/StackCards.tsx): each card sticks below the header, the next slides over it. */
