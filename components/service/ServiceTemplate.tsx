@@ -70,6 +70,8 @@ const NO_TOPIC_PHOTO: Record<string, number[]> = {
   "worn-teeth-rehabilitation": [1, 2, 3, 4],
   "tmj-treatment": [1],
   "cosmetic-dentistry": [1, 2, 3, 4],
+  // The unnamed "remove photos next to 1, 2, 3 and remove before & after slider" note comes right after the reconstructive dentistry note.
+  "reconstructive-dentistry": [1, 2, 3],
 };
 
 /** Photos from Dr. Jiveh (Slack, Dec 18) that replace a page's banner photo. */
