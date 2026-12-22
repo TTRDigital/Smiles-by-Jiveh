@@ -12,6 +12,7 @@ import { RichText } from "@/components/ui/RichText";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { richLength } from "@/lib/rich";
 import { CheckColumns } from "@/components/sections/CheckColumns";
+import { PageReviews } from "@/components/sections/PageReviews";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getDoctor();
@@ -74,6 +75,8 @@ export default async function MeetDrJivehPage() {
         <Pill centered>{page.philosophy.eyebrow}</Pill>
         <blockquote className="mx-auto mt-8 max-w-[1040px] font-display text-[26px] font-light italic leading-[1.4] text-ink md:text-[38px] md:leading-[1.35]">{page.philosophy.quote}</blockquote>
       </section>
+
+      <PageReviews last />
     </div>
   );
 }

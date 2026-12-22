@@ -9,6 +9,7 @@ import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { CardSection } from "@/components/sections/Card";
+import { PageReviews } from "@/components/sections/PageReviews";
 import { HomeCtaBand } from "@/components/home/HomeSections";
 import { images } from "@/lib/data/images";
 import { fallbackSettings } from "@/lib/data/site";
@@ -28,7 +29,7 @@ export function communityMetadata(page: CommunityPage): Metadata {
   };
 }
 
-/** One community page: title beside the photo, the care we provide, why the practice, visit us, the closing band. */
+/** One community page: title beside the photo, the care we provide, why the practice, visit us, Google reviews, the closing band. */
 export function Community({ page }: { page: CommunityPage }) {
   const s = fallbackSettings;
   const band = { heading: page.close.heading, text: page.close.text, image: images.ctaBand, ctas: [{ label: page.close.book, href: "/appointment/" }, { label: page.close.call, href: callHref }] };
@@ -135,9 +136,12 @@ export function Community({ page }: { page: CommunityPage }) {
         </div>
       </section>
 
-      <div className="pt-6 md:pt-10">
-        <HomeCtaBand band={band} />
+      {/* The reviews and their heading are in English on both pages. */}
+      <div lang={page.lang === "es" ? "en" : undefined} className="pt-10 md:pt-14">
+        <PageReviews />
       </div>
+
+      <HomeCtaBand band={band} />
     </div>
   );
 }
