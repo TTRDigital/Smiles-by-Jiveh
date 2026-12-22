@@ -36,8 +36,7 @@ const beforeAfterPages = new Set([
   "teeth-whitening-treatment",
   "smile-makeovers",
   "clear-aligners",
-  "reconstructive-dentistry",
-  "dental-crowns",
+  // Reconstructive Dentistry and Dental Crowns lose the slider too (Katrin, Dec 18: the unnamed note after the reconstructive one, and "for dental crowns see above" about the bridge photo that is not a bridge).
 ]);
 
 const hubs = { general: "/general-dentistry/", cosmetic: "/cosmetic-dentistry/", restorative: "/reconstructive-dentistry/" } as const;
