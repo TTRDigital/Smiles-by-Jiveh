@@ -12,6 +12,36 @@
       "statusCode": 301
     },
     {
+      "source": "/why-choose-our-dental-office.html",
+      "destination": "/who-we-are/",
+      "permanent": true
+    },
+    {
+      "source": "/why-choose-our-dental-office.html/",
+      "destination": "/who-we-are/",
+      "permanent": true
+    },
+    {
+      "source": "/slow-dentistry.html",
+      "destination": "/who-we-are/",
+      "permanent": true
+    },
+    {
+      "source": "/slow-dentistry.html/",
+      "destination": "/who-we-are/",
+      "permanent": true
+    },
+    {
+      "source": "/all-on-4-teeth-in-a-day",
+      "destination": "/all-on-x-full-arch-restoration/",
+      "permanent": true
+    },
+    {
+      "source": "/all-on-4-teeth-in-a-day/",
+      "destination": "/all-on-x-full-arch-restoration/",
+      "permanent": true
+    },
+    {
       "source": "/api/lead.php",
       "destination": "/api/lead/",
       "statusCode": 308
