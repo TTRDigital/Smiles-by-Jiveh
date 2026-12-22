@@ -28,14 +28,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 /* Service pages that also show the home page's Before and After gallery (same photos, heading and labels), placed
-   right after the page's main treatment content (its first details section): the cosmetic and reconstructive pages.
+   right after the page's main treatment content (its first details section): only some of the cosmetic pages.
    Not Dental Veneers, whose banner already shows these same photos, nor the general dentistry pages. */
-// No before and after slider on Dental Implants, Invisalign, All-on-X, Bridges, Dentures, Full Mouth Reconstruction and Worn Teeth Rehabilitation (Katrin, Dec 18, in the review chat).
+// No before and after slider on Dental Implants, Invisalign, Clear Aligners, All-on-X, Bridges, Dentures, Full Mouth Reconstruction and Worn Teeth Rehabilitation (Katrin, Dec 18, in the review chat).
 const beforeAfterPages = new Set([
   "cosmetic-dentistry",
   "teeth-whitening-treatment",
   "smile-makeovers",
-  "clear-aligners",
   // Reconstructive Dentistry and Dental Crowns lose the slider too (Katrin, Dec 18: the unnamed note after the reconstructive one, and "for dental crowns see above" about the bridge photo that is not a bridge).
 ]);
 
