@@ -14,7 +14,7 @@ export function businessSchema(s: SiteSettings) {
     url: `${siteUrl}/`,
     telephone: s.phone,
     email: s.email,
-    logo: absoluteUrl(s.logo.src.startsWith("http") ? "/images/brand/logo.png" : s.logo.src),
+    logo: absoluteUrl(s.logo.src.startsWith("http") ? "/images/brand/logo-jiveh-aesthetics.png" : s.logo.src),
     image: absoluteUrl(images.heroVideoPoster.src),
     address: { "@type": "PostalAddress", streetAddress: s.street, addressLocality: s.city, addressRegion: s.region, postalCode: s.postalCode, addressCountry: "US" },
     openingHours: s.openingHours,
