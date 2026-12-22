@@ -628,3 +628,5 @@ h1 :is(em, i), h2 :is(em, i), h3 :is(em, i), h4 :is(em, i), blockquote :is(em, i
   font-style: normal;
   color: #a87d48;
 }
+/* Tenor Sans has no italic: every italic stays upright (the color carries the accent). */
+.italic, .font-display, :is(h1, h2, h3, h4, blockquote, p, span, em, i).italic, .hero-title, .hero-title::first-line { font-style: normal !important; }
