@@ -30,7 +30,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       <div className="container-x grid gap-12 pb-14 pt-16 md:grid-cols-2 md:pt-20 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-10">
         <div className="lg:pr-10">
           <Link href="/" aria-label="Jiveh Aesthetics home" className="inline-block">
-            <Image src={settings.logo.src} alt={settings.logo.alt || settings.name} width={482} height={230} sizes="180px" className="h-[64px] w-auto lg:h-[58px]" />
+            <Image src={settings.logo.src} alt={settings.logo.alt || settings.name} width={1000} height={331} sizes="220px" className="h-[70px] w-auto lg:h-[64px]" />
           </Link>
           <div className="mt-8 grid gap-2">
             <Contact href={settings.phoneHref} icon={<Phone className="h-4 w-4" strokeWidth={1.5} />}>

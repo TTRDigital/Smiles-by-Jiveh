@@ -3,7 +3,7 @@ import type { Img } from "../types";
 /* Local photos in /public/images, copied from the live site with metadata removed. Edit alt text here. */
 
 export const images = {
-  logo: { src: "/images/brand/logo.png", alt: "Jiveh Aesthetics", width: 482, height: 230 },
+  logo: { src: "/images/brand/logo-jiveh-aesthetics.png", alt: "Jiveh Aesthetics", width: 1000, height: 331 },
   favicon: { src: "/images/brand/favicon.png", alt: "Jiveh Aesthetics", width: 512, height: 512 },
   heroVideoPoster: { src: "/images/home/hero-team.webp", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 1280, height: 720 },
   ctaBand: { src: "/images/home/cta-banner.webp", alt: "Smiling patient at a dental checkup, with gloved hands holding dental tools", width: 1935, height: 812 },
