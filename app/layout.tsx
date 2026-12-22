@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Newsreader } from "next/font/google";
+import { Manrope, Tenor_Sans } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 
 /*
@@ -12,8 +12,7 @@ import { siteUrl } from "@/lib/site";
 // at its light weight (300), so that one weight is downloaded, upright and italic (about 25 KB each instead of a 58 KB
 // variable file). The italic is the accent phrase in headings, often in the first screen's headline, so it is
 // preloaded too: left to load late, it swapped in and moved the headline (layout shift).
-const newsreader = Newsreader({ subsets: ["latin"], display: "swap", variable: "--font-newsreader", weight: "300" });
-const newsreaderItalic = Newsreader({ subsets: ["latin"], display: "swap", variable: "--font-newsreader-italic", style: ["italic"], weight: "300" });
+const tenor = Tenor_Sans({ subsets: ["latin"], display: "swap", variable: "--font-tenor", weight: "400" });
 const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
 
 export const metadata: Metadata = {
@@ -30,7 +29,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-US" className={`${newsreader.variable} ${newsreaderItalic.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="en-US" className={`${tenor.variable} ${manrope.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

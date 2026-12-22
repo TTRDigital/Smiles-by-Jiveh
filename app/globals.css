@@ -2,9 +2,9 @@
 
 /* ==========================================================================
    Jiveh Aesthetics design tokens (brand rules, Dec 2026):
-   - Teal leads: large areas use the gradient #8FB1B8 (top) / #81A5AC (mid) /
-     #4F6D73 (base). Text on teal is ivory and only sits on the deep base
-     (#4F6D73, 4.98:1); lighter teal carries navy headlines or ivory cards.
+   - Teal leads: large areas use the gradient #c9a574 (top) / #bf9a68 (mid) /
+     #000000 (base). Text on teal is ivory and only sits on the deep base
+     (#000000, 4.98:1); lighter teal carries navy headlines or ivory cards.
    - Navy #1A223D is for the logo and headline type only, never a background.
    - Beige #D2C7AA is a warm accent only (hairlines, numerals, accents on teal).
    - Ivory #F5F2E9 for light grounds and cards, and for type on teal.
@@ -14,51 +14,51 @@
 
 @theme {
   /* Text */
-  --color-heading: #1a223d;
-  --color-hero: #1a223d;
-  --color-ink: #24383d;
-  --color-body: #33474c;
-  --color-muted: #52666b;
-  --color-nav: #24383d;
+  --color-heading: #000000;
+  --color-hero: #000000;
+  --color-ink: #111111;
+  --color-body: #2b2b2b;
+  --color-muted: #5c5c5c;
+  --color-nav: #111111;
 
-  /* Brand teal. "teal" (buttons, links) is the brand base #4F6D73 (ivory 4.98:1, white 5.57:1). */
-  --color-teal: #4f6d73;
-  --color-teal-hi: #44606a;
-  --color-teal-deep: #3d5a60;
-  --color-teal-soft: #81a5ac;
-  --color-teal-light: #8fb1b8;
-  --color-teal-mist: #e4ecea;
-  --color-sand: #d2c7aa;
-  --color-sand-hi: #c6b994;
-  --color-sand-deep: #76643c;
+  /* Brand teal. "teal" (buttons, links) is the brand base #000000 (ivory 4.98:1, white 5.57:1). */
+  --color-teal: #000000;
+  --color-teal-hi: #1a1a1a;
+  --color-teal-deep: #000000;
+  --color-teal-soft: #c9a574;
+  --color-teal-light: #c9a574;
+  --color-teal-mist: #f1e9dd;
+  --color-sand: #a87d48;
+  --color-sand-hi: #946b3a;
+  --color-sand-deep: #6e4f27;
   --color-cream: #efebe0;
   --color-ivory: #f5f2e9;
   --color-paper: #faf8f2;
-  --color-spruce: #4f6d73;
-  --color-spruce-2: #44606a;
-  --color-blue: #4f6d73;
-  --color-navy: #1a223d;
+  --color-spruce: #000000;
+  --color-spruce-2: #1a1a1a;
+  --color-blue: #000000;
+  --color-navy: #000000;
 
-  --color-mist: #e4ecea;
+  --color-mist: #f1e9dd;
 
   /* Surfaces (names kept from the first design so every component keeps working). Ivory grounds; teal wash and
      teal gradient bands. */
   --color-page: #f5f2e9;
   --color-pill: #efebe0;
-  --color-mint: #e4ecea;
-  --color-icon: #e4ecea;
+  --color-mint: #f1e9dd;
+  --color-icon: #f1e9dd;
   --color-footer: #f5f2e9;
-  --color-band: #4f6d73;
+  --color-band: #000000;
   --color-line: #dcd6c8;
   --color-field: #dcd6c8;
 
-  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-display: var(--font-tenor), "Tenor Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 28px;
   --radius-panel: 32px;
   --radius-btn: 999px;
-  --shadow-card: 0 30px 60px -30px rgb(79 109 115 / 0.35);
+  --shadow-card: 0 30px 60px -30px rgb(0 0 0 / 0.35);
   --shadow-header: 0 1px 0 0 rgb(36 56 61 / 0.08);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -202,18 +202,18 @@
   /* Large teal areas: the brand gradient, light at the top, deep at the base. Text-bearing content in these bands
      is navy headlines on the light top, ivory cards, or ivory type placed on the deep base. */
   .band-teal {
-    background: linear-gradient(180deg, #8fb1b8 0%, #81a5ac 42%, #4f6d73 100%);
+    background: linear-gradient(180deg, #dcc7a4 0%, #bf9a68 42%, #1a1a1a 100%);
   }
   /* Deep teal panel: ivory type anywhere on it. */
   .teal-base {
     background:
-      radial-gradient(120% 80% at 100% 0%, rgb(143 177 184 / 0.22), transparent 55%),
-      #4f6d73;
+      radial-gradient(120% 80% at 100% 0%, rgb(168 125 72 / 0.22), transparent 55%),
+      #000000;
   }
   /* Photos sit in a white border. */
   .photo-frame {
     border: 6px solid #fff;
-    box-shadow: 0 34px 70px -40px rgb(79 109 115 / 0.55);
+    box-shadow: 0 34px 70px -40px rgb(0 0 0 / 0.55);
   }
   @media (min-width: 768px) {
     .photo-frame {
@@ -237,7 +237,7 @@
     box-shadow: var(--shadow-card);
   }
   .glass-dark {
-    background: rgb(79 109 115 / 0.82);
+    background: rgb(0 0 0 / 0.82);
     -webkit-backdrop-filter: blur(16px) saturate(1.1);
     backdrop-filter: blur(16px) saturate(1.1);
     border: 1px solid rgb(255 255 255 / 0.12);
@@ -341,7 +341,7 @@
 /* Newsreader's italic is its own font file (app/layout.tsx); italic display text uses it. Outside the layers so it wins over the font utility. */
 .font-display.italic,
 :is(h1, h2, h3, h4, blockquote, .font-display, .display) :is(em, i) {
-  font-family: var(--font-newsreader-italic), var(--font-display);
+  font-family: var(--font-display);
 }
 
 /* --------------------------------------------------------------------------
@@ -391,7 +391,7 @@
     animation: drift 22s ease-in-out infinite alternate;
   }
   .skeleton {
-    background-image: linear-gradient(90deg, rgb(79 109 115 / 0) 0%, rgb(255 255 255 / 0.65) 50%, rgb(79 109 115 / 0) 100%);
+    background-image: linear-gradient(90deg, rgb(0 0 0 / 0) 0%, rgb(255 255 255 / 0.65) 50%, rgb(0 0 0 / 0) 100%);
     background-size: 200% 100%;
     animation: shimmer 1.6s linear infinite;
   }
@@ -403,7 +403,7 @@
   }
 }
 .skeleton {
-  background-color: rgb(79 109 115 / 0.14);
+  background-color: rgb(0 0 0 / 0.14);
 }
 
 /* Stacking cards (components/ui/StackCards.tsx): each card sticks below the header, the next slides over it. */
@@ -511,13 +511,13 @@
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(38 56 61 / 0.92) 0%, rgb(38 56 61 / 0.85) 34%, rgb(38 56 61 / 0.5) 47%, rgb(38 56 61 / 0) 58%);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.85) 34%, rgb(0 0 0 / 0.5) 47%, rgb(0 0 0 / 0) 58%);
 }
 .hero-copy {
   padding-block: 0 2.5rem;
 }
 .hero-copy :is(h1, p) {
-  text-shadow: 0 1px 18px rgb(20 34 38 / 0.45);
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.45);
 }
 /* Phones and upright tablets: a full-screen banner can't hold the wide team photo without cutting people off at the
    sides (Kia, Dec 9: never crop a face). There the photo (and the film over it) sits at its own 16:9 shape at the top,
@@ -564,7 +564,7 @@
     min-height: 560px;
   }
   .hero-scrim {
-    background: linear-gradient(to top, rgb(38 56 61 / 0.93) 0%, rgb(38 56 61 / 0.86) 28%, rgb(38 56 61 / 0.5) 37%, rgb(38 56 61 / 0) 46%);
+    background: linear-gradient(to top, rgb(0 0 0 / 0.93) 0%, rgb(0 0 0 / 0.86) 28%, rgb(0 0 0 / 0.5) 37%, rgb(0 0 0 / 0) 46%);
   }
   .hero-copy {
     width: min(1296px, calc(100% - 80px));
@@ -594,7 +594,7 @@
     font-size: clamp(38px, min(4.6vw, 7vh), 66px);
   }
   .hero-copy :is(h1, p) {
-    text-shadow: 0 1px 22px rgb(20 34 38 / 0.55);
+    text-shadow: 0 1px 22px rgb(0 0 0 / 0.55);
   }
 }
 @media (min-width: 1280px) and (orientation: landscape) {
@@ -619,3 +619,14 @@
     aspect-ratio: var(--r-lg, var(--r));
   }
 }
+
+/* Jiveh Aesthetics brand guide (Dec 2026): Black, Bronze Gold #A87D48 and White; Tenor Sans. Staging only until Jan 4, 2027.
+   Accents that were teal text are Bronze Gold; headings use Tenor Sans, which has no italic, so the italic accent
+   phrases stay upright and take the Bronze Gold color. */
+.text-teal, .text-spruce, .text-blue { color: #a87d48; }
+h1 :is(em, i), h2 :is(em, i), h3 :is(em, i), h4 :is(em, i), blockquote :is(em, i), .font-display :is(em, i), .display :is(em, i), .font-display.italic {
+  font-style: normal;
+  color: #a87d48;
+}
+/* Tenor Sans has no italic: every italic stays upright (the color carries the accent). */
+.italic, .font-display, :is(h1, h2, h3, h4, blockquote, p, span, em, i).italic, .hero-title, .hero-title::first-line { font-style: normal !important; }
