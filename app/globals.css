@@ -14,45 +14,45 @@
 
 @theme {
   /* Text */
-  --color-heading: #1a223d;
-  --color-hero: #1a223d;
-  --color-ink: #24383d;
-  --color-body: #33474c;
-  --color-muted: #52666b;
-  --color-nav: #24383d;
+  --color-heading: #000000;
+  --color-hero: #000000;
+  --color-ink: #111111;
+  --color-body: #2b2b2b;
+  --color-muted: #5c5c5c;
+  --color-nav: #111111;
 
   /* Brand teal. "teal" (buttons, links) is the brand base #4F6D73 (ivory 4.98:1, white 5.57:1). */
-  --color-teal: #4f6d73;
-  --color-teal-hi: #44606a;
-  --color-teal-deep: #3d5a60;
-  --color-teal-soft: #81a5ac;
-  --color-teal-light: #8fb1b8;
-  --color-teal-mist: #e4ecea;
-  --color-sand: #d2c7aa;
-  --color-sand-hi: #c6b994;
-  --color-sand-deep: #76643c;
+  --color-teal: #000000;
+  --color-teal-hi: #1a1a1a;
+  --color-teal-deep: #000000;
+  --color-teal-soft: #c9a574;
+  --color-teal-light: #c9a574;
+  --color-teal-mist: #f1e9dd;
+  --color-sand: #a87d48;
+  --color-sand-hi: #946b3a;
+  --color-sand-deep: #6e4f27;
   --color-cream: #efebe0;
   --color-ivory: #f5f2e9;
   --color-paper: #faf8f2;
-  --color-spruce: #4f6d73;
-  --color-spruce-2: #44606a;
-  --color-blue: #4f6d73;
-  --color-navy: #1a223d;
+  --color-spruce: #000000;
+  --color-spruce-2: #1a1a1a;
+  --color-blue: #000000;
+  --color-navy: #000000;
 
-  --color-mist: #e4ecea;
+  --color-mist: #f1e9dd;
 
   /* Surfaces (names kept from the first design so every component keeps working). Ivory grounds; teal wash and
      teal gradient bands. */
   --color-page: #f5f2e9;
   --color-pill: #efebe0;
-  --color-mint: #e4ecea;
-  --color-icon: #e4ecea;
+  --color-mint: #f1e9dd;
+  --color-icon: #f1e9dd;
   --color-footer: #f5f2e9;
-  --color-band: #4f6d73;
+  --color-band: #000000;
   --color-line: #dcd6c8;
   --color-field: #dcd6c8;
 
-  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-display: var(--font-tenor), "Tenor Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 28px;
@@ -341,7 +341,7 @@
 /* Newsreader's italic is its own font file (app/layout.tsx); italic display text uses it. Outside the layers so it wins over the font utility. */
 .font-display.italic,
 :is(h1, h2, h3, h4, blockquote, .font-display, .display) :is(em, i) {
-  font-family: var(--font-newsreader-italic), var(--font-display);
+  font-family: var(--font-display);
 }
 
 /* --------------------------------------------------------------------------
@@ -618,4 +618,13 @@
     --cap: var(--cap-lg, 70svh);
     aspect-ratio: var(--r-lg, var(--r));
   }
+}
+
+/* Jiveh Aesthetics brand guide (Dec 2026): Black, Bronze Gold #A87D48 and White; Tenor Sans. Staging only until Jan 4, 2027.
+   Accents that were teal text are Bronze Gold; headings use Tenor Sans, which has no italic, so the italic accent
+   phrases stay upright and take the Bronze Gold color. */
+.text-teal, .text-spruce, .text-blue { color: #a87d48; }
+h1 :is(em, i), h2 :is(em, i), h3 :is(em, i), h4 :is(em, i), blockquote :is(em, i), .font-display :is(em, i), .display :is(em, i), .font-display.italic {
+  font-style: normal;
+  color: #a87d48;
 }
