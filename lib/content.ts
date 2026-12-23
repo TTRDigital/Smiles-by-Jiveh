@@ -219,7 +219,11 @@ export const getAbout = cache(async (): Promise<AboutContent> => {
     {},
     ["aboutPage"],
   );
-  return merge(fallbackAbout, cms);
+  const about = merge(fallbackAbout, cms);
+  if (!onHold.reviewNumbers) return about;
+  // By label, after the merge, so that numbers typed in /cms stay off too.
+  const stats = about.specialties.stats.filter((s) => !/google|review|star/i.test(s.label));
+  return { ...about, specialties: { ...about.specialties, stats } };
 });
 
 export const getDoctor = cache(async (): Promise<DoctorContent> => {

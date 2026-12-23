@@ -69,7 +69,7 @@ export default async function WhoWeArePage() {
           <div className="mt-12 md:mt-14 [&_li]:border-ink/10 [&_ul]:border-ink/10">
             <CheckColumns items={page.specialties.items} />
           </div>
-          <ul className="mt-14 grid grid-cols-2 gap-3 md:mt-20 md:gap-5 lg:grid-cols-4">
+          <ul className={`mt-14 grid grid-cols-2 gap-3 md:mt-20 md:gap-5 ${page.specialties.stats.length > 2 ? "lg:grid-cols-4" : "mx-auto max-w-[760px]"}`}>
             {page.specialties.stats.map((s) => (
               <li key={s.label} className="rounded-[var(--radius-card)] bg-white px-3 py-9 text-center shadow-[0_24px_50px_-40px_rgb(23_46_48/0.5)] md:py-12">
                 <p className="font-display text-[36px] font-light leading-none text-teal sm:text-[44px] md:text-[52px]">{fmt(s)}</p>
