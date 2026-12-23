@@ -27,7 +27,7 @@ async function findDraftPost(slug: string) {
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const post = await findDraftPost((await props.params).slug);
   if (!post) return {};
-  return pageMetadata(post.seo?.title ? post.seo : { title: `${post.title} - Smiles By Jiveh`, description: post.excerpt ?? "" }, `/blog/${post.slug}/`, post.image);
+  return pageMetadata(post.seo?.title ? post.seo : { title: `${post.title} - Jiveh Aesthetics`, description: post.excerpt ?? "" }, `/blog/${post.slug}/`, post.image);
 }
 
 export default async function BlogDraftPreview(props: { params: Promise<{ slug: string }> }) {

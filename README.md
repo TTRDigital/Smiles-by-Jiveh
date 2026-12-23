@@ -1,10 +1,33 @@
-# Smiles By Jiveh website
+# Jiveh Aesthetics website
 
-Next.js 16 (App Router, static export) + Sanity Studio embedded at `/cms`, Tailwind CSS v4, hosted on **SiteGround** as plain files. Rebuilt from the WordPress/Elementor site at smilesbyjiveh.com by TTR Digital Marketing: same pages, same URLs, same text and photos, same look.
+Next.js 16 (App Router, static export) + Sanity Studio embedded at `/cms`, Tailwind CSS v4, hosted on **SiteGround** as plain files. Rebuilt from the WordPress/Elementor site at smilesbyjiveh.com by TTR Digital Marketing: same pages, same URLs, same text and photos, with an editorial redesign (see Design).
 
 - **Content:** everything is editable in `/cms`. Until Sanity has content (or a field is left empty), the site shows the built-in content from `lib/data`, so it never breaks.
 - **Forms:** `/appointment/` and the home page "Contact Us" section embed the practice's GoHighLevel form ("Smiles by Jiveh Main Form", `o5N2Cg1KTnReA0wS8Jh2`), so every request goes straight into GoHighLevel; nothing else to set up. Typing `off` as the form ID in `/cms` shows the website's own form instead, which posts to `/api/lead.php` (PHP on SiteGround) and on to a GoHighLevel inbound webhook (`GHL_WEBHOOK_URL`); without that webhook it asks the visitor to call (it never shows a false "thank you").
 - **Reviews:** the same Elfsight Google reviews widget as the old site (ID in Site settings). Clear the ID to show the reviews stored in `/cms` instead.
+
+## Design
+
+Premium and minimal: a full-screen film banner, generous ivory space, small-caps section labels, teal gradient bands, framed photos, quiet scroll reveals.
+
+- **Brand palette** (`app/globals.css`): teal leads. Large areas use the gradient `#8FB1B8` (top) / `#81A5AC` (mid) / `#4F6D73` (base) (`.band-teal`; `.teal-base` is the deep base). Navy `#1A223D` is for the logo and headline type only, never a background. Beige `#D2C7AA` is an accent only (hairlines, italic accents on teal). Ivory `#F5F2E9` for grounds, cards and type on teal; white for photo borders (`.photo-frame`). Ivory type only sits on the deep teal base (4.98:1); every text pairing passes WCAG AA.
+- **Logo**: the supplied file, unaltered, on light grounds (header and ivory footer).
+- **Fonts** (`app/layout.tsx`): Newsreader (light display serif, its italic for accent phrases) and Manrope for text.
+- **Headings** go through `components/ui/Display.tsx`: one-sentence headings of four words or fewer become uppercase statements; longer ones get a colour accent on their last phrase. Every heading is one plain text node (no inner tags, so every reader gets the exact words and spaces); the accent is drawn with the CSS Custom Highlight API (`lib/accent-script.ts`). The home banner headline's italic second sentence is CSS `::first-line`. Words never change.
+- **Home rhythm**: film banner (headline and both calls to action solid from the first paint, on a deep-teal scrim) → philosophy and three stacking pillar cards → consultation photo and story → services gallery → Dr. Jiveh → Why Choose cards → before & after carousel (labelled Before / After) → reviews → three-step process (stacking cards) → contact → closing banner (the live site's banner photo beside the text, nothing laid over it).
+- **Images follow the live site page by page and section by section.** Do not move a photo to another section or page, swap it, or add stock/AI images; new design touches use type, colour and shape instead.
+- **Faces are never cut or covered.** Photos with people are cropped around the faces (`lib/data/focal.ts`, generated from the faces in each photo: the crop position that keeps every head in frame whenever the frame can hold it); portrait photos in split sections and squarer page-banner photos keep their own shape; no text or overlay sits on a face. The home banner: on phones and upright tablets the film/poster is a 16:9 band with the headline under it; on landscape screens the type sits low, where the film has no faces.
+- **Words follow the live site exactly**, page by page and section by section; sections repeated from another live page (Why Choose, the process) use that page's words verbatim.
+- **Stacking cards** (`components/ui/StackCards.tsx`): each card is sticky a little lower than the one before, stays fully readable for a pause (the gap between cards, about a third of the screen) and then shrinks/dims slightly as the next one covers it. On short screens (under 600px tall, e.g. a phone held sideways) they are an ordinary list, so nothing is trapped or clipped.
+- **Motion**: headline lines rise in (always fully opaque), sections fade/slide in on scroll, photos drift and parallax gently, cards stack; all off for visitors who prefer reduced motion.
+- **No text on photos** except the banner headline (on a deep-teal fade); **less to read**: long paragraphs fold behind "Read more", treatment topics open on tap on phones; all text stays in the HTML.
+
+### Home banner video
+
+`components/home/HeroVideo.tsx` plays the banner video over the banner photo, muted, looping and inline, on phones, tablets and computers, and only fades it in once the browser reports it is actually playing; otherwise the photo stays (no black box, no spinner).
+
+- **Best: a video file.** Put `hero.mp4` (H.264) and ideally `hero.webm` (VP9) in `public/videos/` and set `heroVideoFiles` in `lib/data/images.ts` (e.g. `{ mp4: "/videos/hero.mp4", webm: "/videos/hero.webm" }`), or put an `.mp4` link in the CMS "Background video" field. Aim for 1920×1080 or 1280×720, 10–20 s, no audio, under about 6 MB.
+- **Fallback: YouTube** (the CMS link). YouTube can refuse to play an embedded video (bot checks, blockers, autoplay rules); the player plays seconds 2–47 (skipping the opening logo and closing card), has every YouTube control hidden, stays invisible until it is actually playing, and is removed only if YouTube reports an error. A video file is still the reliable path.
 
 ## Pages (URLs unchanged from WordPress)
 
@@ -77,7 +100,7 @@ In Vercel > Project > Settings > Environment Variables, set `GHL_WEBHOOK_URL` (a
 ## Editing in /cms
 
 - **Settings > Site settings:** phone, email, address, hours, menus, footer columns, reviews widget, header button.
-- **Settings > Shared sections:** "Why Choose Smiles By Jiveh", "Our Process" and the reviews heading, shown on many treatment pages.
+- **Settings > Shared sections:** "Why Choose Jiveh Aesthetics", "Our Process" and the reviews heading, shown on many treatment pages.
 - **Pages:** Home, Who We Are, Meet Dr. Jiveh, Insurance & Payment Options, Book An Appointment, Privacy Policy. On Book An Appointment and in the Home "Contact Us" section, "GoHighLevel form ID" picks the embedded GHL form; type `off` to show the website's own form instead (sent through `GHL_WEBHOOK_URL`).
 - **Treatments:** by category (General / Cosmetic / Restorative). Each page is a header plus sections: details with table of contents, cards, text and photo, FAQ, or a shared section.
 - **Reviews / FAQs / Blog posts:** collections.
@@ -113,7 +136,7 @@ Set in the Vercel project (names only; never in the repo): `PREVIEW_SECRET`, `SA
 
 ## New pages (Sanity type `page`, for TTR OS v2)
 
-TTR OS stages a new page as a draft document of type `page`; the page lives at `/<slug>/` (one part, small letters, numbers and dashes, trailing slash). Fields: `title` (the H1), `slug.current`, `body` (portable text: normal, h2, h3, h4, bullet and numbered lists, bold, italic, links), `seo.title`, `seo.description` (the meta description), `seo.schema` (optional JSON-LD text; without it the page gets a plain WebPage; review and rating markup is always removed), `seo.noIndex`, and `path` (`/<slug>/`). A document with only `path` and no `slug` is found by its path. Without `seo.title` the title tag is "<title> - Smiles By Jiveh".
+TTR OS stages a new page as a draft document of type `page`; the page lives at `/<slug>/` (one part, small letters, numbers and dashes, trailing slash). Fields: `title` (the H1), `slug.current`, `body` (portable text: normal, h2, h3, h4, bullet and numbered lists, bold, italic, links), `seo.title`, `seo.description` (the meta description), `seo.schema` (optional JSON-LD text; without it the page gets a plain WebPage; review and rating markup is always removed), `seo.noIndex`, and `path` (`/<slug>/`). A document with only `path` and no `slug` is found by its path. Without `seo.title` the title tag is "<title> - Jiveh Aesthetics".
 
 - The page is rendered by `app/(site)/[slug]/slug-page.tsx` (treatments and pages) through `components/pages/ContentPageArticle.tsx`. A treatment with the same address always wins, and the site's own addresses (`/appointment/`, `/blog/` and so on) can never be taken.
 - Two thin route files pick the behaviour per build (`next.config.ts`): `page.static.tsx` for the SiteGround export (only pages known at build time; a publish needs the rebuild, as for everything else) and `page.vercel.tsx` for Vercel (an address that was not prerendered is rendered when first asked for).

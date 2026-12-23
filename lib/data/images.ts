@@ -3,16 +3,16 @@ import type { Img } from "../types";
 /* Local photos in /public/images, copied from the live site with metadata removed. Edit alt text here. */
 
 export const images = {
-  logo: { src: "/images/brand/logo.png", alt: "Smiles By Jiveh", width: 482, height: 213 },
-  favicon: { src: "/images/brand/favicon.png", alt: "Smiles By Jiveh", width: 512, height: 512 },
-  heroVideoPoster: { src: "/images/home/hero-team.webp", alt: "Dr. Farokh Jiveh and the Smiles By Jiveh team in the office", width: 1280, height: 720 },
+  logo: { src: "/images/brand/logo-jiveh-aesthetics.png", alt: "Jiveh Aesthetics", width: 1000, height: 331 },
+  favicon: { src: "/images/brand/favicon.png", alt: "Jiveh Aesthetics", width: 512, height: 512 },
+  heroVideoPoster: { src: "/images/home/hero-team.webp", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 1280, height: 720 },
   ctaBand: { src: "/images/home/cta-banner.webp", alt: "Smiling patient at a dental checkup, with gloved hands holding dental tools", width: 1935, height: 812 },
-  homeConsultation: { src: "/images/home/consultation.webp", alt: "Smiling patient during a consultation at Smiles By Jiveh", width: 1402, height: 1122 },
+  homeConsultation: { src: "/images/home/consultation.webp", alt: "Smiling patient during a consultation at Jiveh Aesthetics", width: 1402, height: 1122 },
   drJiveh: { src: "/images/team/dr-farokh-jiveh.jpg", alt: "Dr. Farokh Jiveh", width: 1121, height: 1403 },
   drJivehTreating: { src: "/images/team/dr-jiveh-treating-patient.jpg", alt: "Dr. Farokh Jiveh wearing loupes while treating a patient", width: 1024, height: 1536 },
-  teamCollage: { src: "/images/team/team-collage.jpg", alt: "Collage of Dr. Farokh Jiveh with the Smiles By Jiveh team and patients", width: 1440, height: 1080 },
-  teamGroup: { src: "/images/team/team-group.jpg", alt: "Dr. Farokh Jiveh and the Smiles By Jiveh team in front of the office logo", width: 2000, height: 1000 },
-  hygienistTreating: { src: "/images/team/hygienist-treating-patient.webp", alt: "Smiles By Jiveh team member treating a patient", width: 1024, height: 1536 },
+  teamCollage: { src: "/images/team/team-collage.jpg", alt: "Collage of Dr. Farokh Jiveh with the Jiveh Aesthetics team and patients", width: 1440, height: 1080 },
+  teamGroup: { src: "/images/team/team-group.jpg", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in front of the office logo", width: 2000, height: 1000 },
+  hygienistTreating: { src: "/images/team/hygienist-treating-patient.webp", alt: "Jiveh Aesthetics team member treating a patient", width: 1024, height: 1536 },
   serviceCosmetic: { src: "/images/treatments/cosmetic-dentistry.webp", alt: "Smiling woman with a natural-looking smile", width: 1536, height: 1024 },
   serviceVeneers: { src: "/images/treatments/porcelain-veneers.jpg", alt: "Smiling woman with a bright, natural smile", width: 1537, height: 1023 },
   serviceAllOnX: { src: "/images/treatments/all-on-x-patient.jpg", alt: "Smiling woman with a confident smile", width: 561, height: 338 },
@@ -23,7 +23,8 @@ export const images = {
   hygieneVisit: { src: "/images/treatments/dental-cleaning.webp", alt: "Smiling patient in the dental chair with a hygienist", width: 1536, height: 1024 },
   bridgesHero: { src: "/images/treatments/dental-bridges.webp", alt: "Smiling man with before and after photos of a dental bridge closing a gap", width: 1536, height: 1024 },
   crownsHero: { src: "/images/treatments/dental-crowns.webp", alt: "Smiling man with before and after photos of a dental crown", width: 1536, height: 1024 },
-  whiteningHero: { src: "/images/treatments/teeth-whitening.webp", alt: "Patient having professional in-office teeth whitening", width: 1536, height: 1024 },
+  // Dr. Jiveh, Dec 8: no whitening-light photo anywhere (he uses KöR, not a light; the photo is deceiving). The practice's own team photo instead.
+  whiteningHero: { src: "/images/team/team-group.jpg", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in front of the office logo", width: 2000, height: 1000 },
   cosmeticCta: { src: "/images/treatments/smiling-man.webp", alt: "Smiling man with a confident smile", width: 1660, height: 947 },
   fillingsBeforeAfter: {
     src: "/images/treatments/tooth-colored-filling-before-after.jpg",
@@ -74,10 +75,10 @@ export const images = {
   baPortrait: { src: "/images/before-after/smile-makeover-woman.jpg", alt: "Smile makeover patient before and after", width: 2000, height: 1066 },
   baFrontTeeth: { src: "/images/before-after/front-teeth.jpg", alt: "Before and after: broken, discolored front teeth restored", width: 1200, height: 630 },
   baPortraitCurly: { src: "/images/before-after/portrait-woman.jpg", alt: "Patient portrait before and after her smile makeover", width: 1000, height: 1475 },
-  compare1: { src: "/images/before-after/smile-1.webp", alt: "Before and after smile transformation by Smiles By Jiveh", width: 1080, height: 1350 },
-  compare2: { src: "/images/before-after/smile-2.webp", alt: "Before and after porcelain veneers by Smiles By Jiveh", width: 1080, height: 1350 },
-  compare3: { src: "/images/before-after/smile-3.webp", alt: "Before and after smile enhancement by Smiles By Jiveh", width: 1080, height: 1350 },
-  compare4: { src: "/images/before-after/smile-4.webp", alt: "Before and after smile transformation by Smiles By Jiveh", width: 1080, height: 1350 },
+  compare1: { src: "/images/before-after/smile-1.webp", alt: "Before and after smile transformation by Jiveh Aesthetics", width: 1080, height: 1350 },
+  compare2: { src: "/images/before-after/smile-2.webp", alt: "Before and after porcelain veneers by Jiveh Aesthetics", width: 1080, height: 1350 },
+  compare3: { src: "/images/before-after/smile-3.webp", alt: "Before and after smile enhancement by Jiveh Aesthetics", width: 1080, height: 1350 },
+  compare4: { src: "/images/before-after/smile-4.webp", alt: "Before and after smile transformation by Jiveh Aesthetics", width: 1080, height: 1350 },
   veneersMobile1: { src: "/images/before-after/veneers-mobile-1.jpg", alt: "Before and after porcelain veneers", width: 900, height: 1096 },
   veneersMobile2: { src: "/images/before-after/veneers-mobile-2.jpg", alt: "Before and after smile transformation", width: 900, height: 1149 },
   veneersMobile3: { src: "/images/before-after/veneers-mobile-3.jpg", alt: "Before and after porcelain veneers", width: 900, height: 1131 },
@@ -85,3 +86,10 @@ export const images = {
 } satisfies Record<string, Img>;
 
 export type ImageKey = keyof typeof images;
+
+/*
+ * Self-hosted banner video for the home page. Leave empty to use the YouTube link from the CMS (which YouTube may
+ * refuse to play; the banner photo then stays). To use a file: put hero.mp4 (H.264) and, ideally, hero.webm (VP9)
+ * in public/videos/ and set the paths here, e.g. { mp4: "/videos/hero.mp4", webm: "/videos/hero.webm" }.
+ */
+export const heroVideoFiles: { mp4?: string; webm?: string } = {};

@@ -12,7 +12,7 @@ export const fallbackHome: HomeContent = {
     image: images.heroVideoPoster,
     ctas: [
       { label: "Book Online Appointment", href: "/appointment/" },
-      { label: "Learn More", href: "/appointment/" },
+      { label: "Learn More", href: "/who-we-are/" },
     ],
   },
   intro: {
@@ -37,7 +37,7 @@ export const fallbackHome: HomeContent = {
   },
   services: {
     heading: "Comprehensive dentistry designed around your life.",
-    text: "Whether you’re looking to enhance your smile, restore oral health, or completely rebuild your confidence, every treatment at Smiles By Jiveh is thoughtfully personalized to support your long-term health, function, and well-being. We combine advanced technology, artistic precision, and compassionate care to create results that are as beautiful as they are lasting.",
+    text: "Whether you’re looking to enhance your smile, restore oral health, or completely rebuild your confidence, every treatment at Jiveh Aesthetics is thoughtfully personalized to support your long-term health, function, and well-being. We combine advanced technology, artistic precision, and compassionate care to create results that are as beautiful as they are lasting.",
     slides: [
       {
         title: "Cosmetic Dentistry",
@@ -109,17 +109,17 @@ export const fallbackHome: HomeContent = {
     image: images.ctaBand,
   },
   seo: {
-    title: "Dentist in Royal Palm Beach, FL - Smiles By Jiveh",
+    title: "Dentist in Royal Palm Beach, FL - Jiveh Aesthetics",
     description:
-      "Elevated dentistry, personalized care: cosmetic and restorative dentistry with Dr. Farokh Jiveh in Royal Palm Beach, serving Wellington and the Palm Beaches.",
+      "Jiveh Aesthetics, formerly Smiles By Jiveh: personalized cosmetic and restorative dentistry with Dr. Farokh Jiveh in Royal Palm Beach, serving Wellington.",
   },
 };
 
 export const fallbackAbout: AboutContent = {
   hero: {
-    eyebrow: "Smiles By Jiveh · Royal Palm Beach & Wellington, FL",
+    eyebrow: "Jiveh Aesthetics · Royal Palm Beach & Wellington, FL",
     heading: "Award-Winning Dentistry Led by Dr. Farokh Jiveh",
-    text: "At Smiles By Jiveh, we believe exceptional dentistry is about more than beautiful smiles—it is about building lasting relationships, restoring health, and creating personalized experiences that improve lives. Every treatment is thoughtfully designed to combine advanced clinical expertise, artistic precision, and genuine compassion in an environment that feels calm, welcoming, and deeply personal.",
+    text: "At Jiveh Aesthetics, we believe exceptional dentistry is about more than beautiful smiles—it is about building lasting relationships, restoring health, and creating personalized experiences that improve lives. Every treatment is thoughtfully designed to combine advanced clinical expertise, artistic precision, and genuine compassion in an environment that feels calm, welcoming, and deeply personal.",
     cta: { label: "Book Appointment", href: "/appointment/" },
     image: images.teamCollage,
   },
@@ -127,7 +127,7 @@ export const fallbackAbout: AboutContent = {
     eyebrow: "Practice Philosophy",
     heading: "More than exceptional dentistry.",
     text: rich(
-      "Smiles By Jiveh was created around a simple belief: every patient deserves to feel heard, respected, and genuinely cared for. We take time to understand your goals, educate you on your options, and create personalized treatment plans that support long-term oral health, confidence, and overall well-being.",
+      "Jiveh Aesthetics was created around a simple belief: every patient deserves to feel heard, respected, and genuinely cared for. We take time to understand your goals, educate you on your options, and create personalized treatment plans that support long-term oral health, confidence, and overall well-being.",
       "Whether you are visiting us for preventive care, cosmetic dentistry, full-mouth rehabilitation, or implant treatment, our commitment remains the same—to deliver dentistry that is as functional as it is beautiful in an environment that feels comfortable, calming, and uncompromising in quality.",
     ),
     image: images.teamGroup,
@@ -152,7 +152,7 @@ export const fallbackAbout: AboutContent = {
     ],
   },
   seo: {
-    title: "Who We Are: Dentist in Royal Palm Beach - Smiles By Jiveh",
+    title: "Who We Are: Dentist in Royal Palm Beach - Jiveh Aesthetics",
     description: "Award-winning dentistry led by Dr. Farokh Jiveh in Royal Palm Beach and Wellington, FL: lasting relationships, restored health and personalized care.",
   },
 };
@@ -196,7 +196,7 @@ export const fallbackDoctor: DoctorContent = {
       "“Dentistry is never just about teeth. It's about restoring health, building confidence, and creating relationships based on trust. Every patient deserves to feel heard, understood, and cared for — and every treatment should be as functional as it is beautiful.”",
   },
   seo: {
-    title: "Meet Dr. Farokh Jiveh in Royal Palm Beach - Smiles By Jiveh",
+    title: "Meet Dr. Farokh Jiveh in Royal Palm Beach - Jiveh Aesthetics",
     description: "Dr. Farokh Jiveh has dedicated his career to the pursuit of excellence in cosmetic, restorative, and comprehensive dentistry.",
   },
 };
@@ -206,7 +206,7 @@ export const fallbackInsurance: InsuranceContent = {
     eyebrow: "Insurance & Payment Options",
     heading: "Making Exceptional Care Accessible",
     text: rich(
-      "At Smiles By Jiveh, we believe exceptional dental care should be paired with clarity, flexibility, and a truly personalized experience. By seeing one patient at a time, we are able to give you our full attention, never rush your visit, and provide the level of care and attention to detail that sets our practice apart.",
+      "At Jiveh Aesthetics, we believe exceptional dental care should be paired with clarity, flexibility, and a truly personalized experience. By seeing one patient at a time, we are able to give you our full attention, never rush your visit, and provide the level of care and attention to detail that sets our practice apart.",
       "We offer a variety of payment and financing options to help make investing in your smile simple and convenient.",
       "As an out-of-network practice, we are happy to submit insurance claims on your behalf and help you maximize your available benefits. Our team takes care of the details so you can focus on enjoying a comfortable experience and achieving a healthy, confident smile.",
     ),
@@ -216,7 +216,7 @@ export const fallbackInsurance: InsuranceContent = {
   philosophy: {
     heading: "Our Insurance Philosophy",
     text: rich(
-      "At Smiles By Jiveh, we are intentionally an out-of-network, fee-for-service practice because we believe your treatment should be guided by your individual needs, not the limitations of an insurance plan.",
+      "At Jiveh Aesthetics, we are intentionally an out-of-network, fee-for-service practice because we believe your treatment should be guided by your individual needs, not the limitations of an insurance plan.",
       "This approach allows us to provide truly personalized care, recommend what is best for your long-term oral health, and dedicate the time and attention every patient deserves. Many of our patients have in network dental benefits available elsewhere, yet choose our practice because they value the exceptional care, individualized attention, and lasting results we provide.",
       "As a courtesy, our knowledgeable team will submit your insurance claims on your behalf and help you maximize your available out-of-network benefits. We handle the paperwork and work directly with your insurance company so you can focus on your smile while we take care of the rest.",
     ),
@@ -268,7 +268,7 @@ export const fallbackInsurance: InsuranceContent = {
     image: images.drJivehTreating,
   },
   seo: {
-    title: "Insurance & Payments in Royal Palm Beach - Smiles By Jiveh",
+    title: "Insurance & Payments in Royal Palm Beach - Jiveh Aesthetics",
     description: "Out-of-network, fee-for-service care with insurance claims filed for you, plus cash, checks, cards and financing through Sunbit, Cherry and CareCredit.",
   },
 };
@@ -282,8 +282,8 @@ export const fallbackAppointment: AppointmentContent = {
   contactHeading: "Contact Info",
   contactText: "Don’t hesitate to reach out, we’ll answer all questions.",
   seo: {
-    title: "Book an Appointment in Royal Palm Beach - Smiles By Jiveh",
-    description: "Book an appointment with Smiles By Jiveh in Royal Palm Beach, FL. Our team will get back to you within 24 hours to arrange the best time for you.",
+    title: "Book an Appointment in Royal Palm Beach - Jiveh Aesthetics",
+    description: "Book an appointment with Jiveh Aesthetics in Royal Palm Beach, FL. Our team will get back to you within 24 hours to arrange the best time for you.",
   },
 };
 
@@ -296,7 +296,7 @@ export const fallbackPrivacy: LegalContent = {
   heading: "Privacy Policy",
   updated: "[PLACEHOLDER: effective date, set when the practice approves this policy]",
   body: rich(
-    "This policy explains how Smiles By Jiveh (“we”, “us”) handles information collected through this website, smilesbyjiveh.com. It does not replace the Notice of Privacy Practices that covers your dental records, which we provide in the office.",
+    "This policy explains how Jiveh Aesthetics (“we”, “us”) handles information collected through this website, smilesbyjiveh.com. It does not replace the Notice of Privacy Practices that covers your dental records, which we provide in the office.",
     "#### Information you send us",
     "When you use our appointment or contact forms, we receive the details you enter: your name, phone number, email address, preferred date and time, the service you are interested in and any comments. We use them only to answer you and to arrange your visit. Please do not include detailed medical information in the form; we will collect what we need privately once we are in touch.",
     "#### How we contact you",
@@ -308,10 +308,10 @@ export const fallbackPrivacy: LegalContent = {
     "#### Your choices",
     "To ask what information we hold about you, to correct it or to have it deleted, contact us at [admin@smilesbyjiveh.com](mailto:admin@smilesbyjiveh.com) or (561) 798-9997.",
     "#### Contact",
-    "Smiles By Jiveh, 11989 Southern Blvd, Royal Palm Beach, FL 33411. Phone (561) 798-9997.",
+    "Jiveh Aesthetics, 11989 Southern Blvd, Royal Palm Beach, FL 33411. Phone (561) 798-9997.",
   ),
   seo: {
-    title: "Privacy Policy for smilesbyjiveh.com - Smiles By Jiveh",
-    description: "How Smiles By Jiveh handles information sent through smilesbyjiveh.com, including appointment requests, text messages and analytics.",
+    title: "Privacy Policy for smilesbyjiveh.com - Jiveh Aesthetics",
+    description: "How Jiveh Aesthetics handles information sent through smilesbyjiveh.com, including appointment requests, text messages and analytics.",
   },
 };

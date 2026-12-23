@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Open_Sans, Playfair_Display } from "next/font/google";
+import { Manrope, Tenor_Sans } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 
 /*
@@ -8,28 +8,28 @@ import { siteUrl } from "@/lib/site";
  * without them.
  */
 
-// Variable fonts: every weight the old site used (Open Sans 400-700, Playfair 700-800 and italic).
-// Playfair's italic is only in a few quotes, so it is its own font and not preloaded: the preloaded files are the ones
-// every page's first screen uses, and the italic no longer competes with them (and the hero photo) for the phone's bandwidth.
-const playfair = Playfair_Display({ subsets: ["latin"], display: "swap", variable: "--font-playfair" });
-const playfairItalic = Playfair_Display({ subsets: ["latin"], display: "swap", variable: "--font-playfair-italic", style: ["italic"], preload: false });
-const openSans = Open_Sans({ subsets: ["latin"], display: "swap", variable: "--font-open-sans" });
+// Two families: Newsreader (light display serif) for headings and Manrope for text. The design draws Newsreader only
+// at its light weight (300), so that one weight is downloaded, upright and italic (about 25 KB each instead of a 58 KB
+// variable file). The italic is the accent phrase in headings, often in the first screen's headline, so it is
+// preloaded too: left to load late, it swapped in and moved the headline (layout shift).
+const tenor = Tenor_Sans({ subsets: ["latin"], display: "swap", variable: "--font-tenor", weight: "400" });
+const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Smiles By Jiveh", template: "%s - Smiles By Jiveh" },
+  title: { default: "Jiveh Aesthetics", template: "%s - Jiveh Aesthetics" },
   description: "Elevated dentistry and a personalized experience with Dr. Farokh Jiveh in Royal Palm Beach, FL.",
-  applicationName: "Smiles By Jiveh",
+  applicationName: "Jiveh Aesthetics",
   formatDetection: { telephone: false, address: false, email: false },
   // favicon-192.png is a 10 KB copy of favicon.png (154 KB), which every page used to download.
   icons: { icon: [{ url: "/images/brand/favicon-192.png", type: "image/png", sizes: "192x192" }], apple: "/images/brand/favicon-192.png" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f5ef" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-US" className={`${playfair.variable} ${playfairItalic.variable} ${openSans.variable}`} suppressHydrationWarning>
+    <html lang="en-US" className={`${tenor.variable} ${manrope.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

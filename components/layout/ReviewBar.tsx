@@ -1,4 +1,5 @@
 import { isDraftMode } from "@/lib/sanity/fetch";
+import { DeferredScript } from "@/components/layout/DeferredScript";
 
 /*
  * TTR OS's "Suggest a change" bar. It loads on Vercel previews and, on any Vercel deployment (the live site
@@ -10,5 +11,6 @@ import { isDraftMode } from "@/lib/sanity/fetch";
  */
 export async function ReviewBar() {
   const show = process.env.VERCEL_ENV === "preview" || (!!process.env.VERCEL && (await isDraftMode()));
-  return show ? <script defer src="https://ttr-portal.vercel.app/api/site/notes/bar" /> : null;
+  // Loaded after hydration: the bar changes the page, and doing that before React hydrates is a mismatch (React #418).
+  return show ? <DeferredScript src="https://ttr-portal.vercel.app/api/site/notes/bar" /> : null;
 }

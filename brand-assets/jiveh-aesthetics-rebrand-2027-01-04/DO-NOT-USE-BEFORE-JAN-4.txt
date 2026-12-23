@@ -1,0 +1,3 @@
+New Jiveh Aesthetics logo files, sent by Katrin on Dec 21, 2026.
+Do NOT use on the live site or staging before the rebrand on January 4, 2027 (Task TTR-4814).
+Not served by the site (outside public/).

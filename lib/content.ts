@@ -1,3 +1,4 @@
+import { safeTreatment } from "@/lib/safe-content";
 import "server-only";
 import { cache } from "react";
 import { sanityFetch } from "@/lib/sanity/fetch";
@@ -5,6 +6,7 @@ import { merge } from "@/lib/merge";
 import { fallbackSettings, fallbackShared, fallbackTestimonials } from "@/lib/data/site";
 import { fallbackAbout, fallbackAppointment, fallbackDoctor, fallbackHome, fallbackInsurance, fallbackPrivacy } from "@/lib/data/pages";
 import { fallbackTreatments } from "@/lib/data/treatments";
+import { onHold, WEDDING_SLUG } from "@/lib/data/on-hold";
 import type {
   AboutContent,
   AppointmentContent,
@@ -31,7 +33,7 @@ import type {
 /* ---------- GROQ fragments ---------- */
 
 // alt falls back to the asset's own alt text or title (set once per photo in the media library); components fall back to the section heading.
-const IMG = `{ "src": asset->url, "alt": coalesce(alt, asset->altText, asset->title, ""), "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height }`;
+const IMG = `{ "src": asset->url + "?f=" + coalesce(asset->originalFilename, ""), "alt": coalesce(alt, asset->altText, asset->title, ""), "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height }`;
 const SEO = `seo{ title, description, noIndex, schema, "image": ogImage${IMG} }`;
 const CTA = `{ label, href }`;
 const CARD = `{ icon, title, text, href, linkLabel }`;
@@ -62,7 +64,41 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   const s = merge(fallbackSettings, cms);
   // tel: link always follows the displayed phone number.
   const digits = s.phone.replace(/\D/g, "");
-  return { ...s, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
+  const communityLinks = [
+    { label: "Equestrian Community", href: "/equestrian-dentist-wellington/" },
+    { label: "Dentist Away from Home", href: "/dentist-away-from-home/" },
+  ];
+  // Jiveh Aesthetics: the Membership page sits in the About ("Our Practice") menu, even when the menu comes from Sanity.
+  const submenus = s.nav.map((item, i) =>
+    i === s.nav.findIndex((n) => n.href === "/who-we-are/" && n.children?.length) && !item.children?.some((c) => c.href === "/membership/")
+      ? {
+          ...item,
+          children: [
+            ...(item.children ?? []).slice(0, 2),
+            { label: "Membership", href: "/membership/" },
+            ...(item.children ?? []).slice(2),
+            // Community pages (practice's request, Dec 15): last in the same menu.
+            ...communityLinks.filter((l) => !item.children?.some((c) => c.href === l.href)),
+          ],
+        }
+      : item,
+  );
+  // Wedding Smile Package (client, Dec 18): under Cosmetic Dentistry, right after Teeth Whitening, even when the menu comes from Sanity.
+  const wedding = { label: "Wedding Smile Package", href: `/${WEDDING_SLUG}/` };
+  const withWedding = <T extends { href?: string; label: string }>(links: T[] | undefined): T[] | undefined => {
+    if (onHold.packages) return links?.filter((l) => l.href !== wedding.href);
+    if (!links || links.some((l) => l.href === wedding.href)) return links;
+    const at = links.findIndex((l) => l.href === "/teeth-whitening-treatment/");
+    return at < 0 ? links : [...links.slice(0, at + 1), wedding as T, ...links.slice(at + 1)];
+  };
+  submenus.forEach((n, i) => {
+    if (n.href === "/cosmetic-dentistry/" && n.children) submenus[i] = { ...n, children: withWedding(n.children) };
+  });
+  const footerColumns = s.footerColumns.map((c) => (c.links.some((l) => l.href === "/teeth-whitening-treatment/") ? { ...c, links: withWedding(c.links) ?? c.links } : c));
+  // Top menu (client, Dec 18): no "Home" (the logo goes home), and Membership last, right before Book An Appointment.
+  const nav = [...submenus.filter((n) => n.href !== "/" && n.href !== "/membership/"), { label: "Membership", href: "/membership/" }];
+  // Jiveh Aesthetics: always this site's own logo ("Jiveh" with "aesthetics"); the logo in Sanity is still the live site's.
+  return { ...s, nav, footerColumns, logo: fallbackSettings.logo, phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}` };
 });
 
 export const getShared = cache(async (): Promise<SharedSections> => {
@@ -91,11 +127,14 @@ export const getFaqs = cache(async (): Promise<(Faq & { treatment?: string })[]>
 
 /* ---------- Treatments ---------- */
 
+// Leaves out the Wedding Smile page while the packages are on hold, so nothing lists or links to it (sitemap, related services).
+const shown = (treatments: Treatment[]) => (onHold.packages ? treatments.filter((t) => t.slug !== WEDDING_SLUG) : treatments);
+
 const TREATMENT = `{ "slug": slug.current, title, category, order, ${PAGE_HERO}, ${BLOCKS}, ${SEO} }`;
 
 export const getTreatments = cache(async (): Promise<Treatment[]> => {
   const cms = await sanityFetch<Partial<Treatment>[]>(`*[_type == "treatment" && defined(slug.current)] | order(order asc) ${TREATMENT}`, {}, ["treatment"]);
-  if (!cms?.length) return fallbackTreatments;
+  if (!cms?.length) return shown(fallbackTreatments);
   // CMS treatments merge over the matching built-in page; new CMS-only treatments are added.
   const bySlug = new Map(fallbackTreatments.map((t) => [t.slug, t]));
   const merged = cms.map((c) => {
@@ -103,7 +142,8 @@ export const getTreatments = cache(async (): Promise<Treatment[]> => {
     return base ? merge(base, c) : merge({ ...fallbackTreatments[0], blocks: [], slug: c.slug ?? "" }, c);
   });
   const missing = fallbackTreatments.filter((f) => !cms.some((c) => c.slug === f.slug));
-  return [...merged, ...missing].sort((a, b) => a.order - b.order);
+  // Half-filled content (drafts above all) is made safe to render: no page may crash on it (Dental Cleanings, Dec 9).
+  return shown([...merged, ...missing]).map(safeTreatment).sort((a, b) => a.order - b.order);
 });
 
 export async function getTreatment(slug: string) {
@@ -143,7 +183,7 @@ export const getContentPage = cache(async (slug: string): Promise<ContentPage | 
     ["page"],
   );
   if (!cms?.title) return null;
-  return { slug, title: cms.title, body: cms.body ?? [], seo: { ...cms.seo, title: cms.seo?.title || `${cms.title} - Smiles By Jiveh`, description: cms.seo?.description ?? "" } };
+  return { slug, title: cms.title, body: cms.body ?? [], seo: { ...cms.seo, title: cms.seo?.title || `${cms.title} - Jiveh Aesthetics`, description: cms.seo?.description ?? "" } };
 });
 
 /* ---------- Pages ---------- */
@@ -179,7 +219,11 @@ export const getAbout = cache(async (): Promise<AboutContent> => {
     {},
     ["aboutPage"],
   );
-  return merge(fallbackAbout, cms);
+  const about = merge(fallbackAbout, cms);
+  if (!onHold.reviewNumbers) return about;
+  // By label, after the merge, so that numbers typed in /cms stay off too.
+  const stats = about.specialties.stats.filter((s) => !/google|review|star/i.test(s.label));
+  return { ...about, specialties: { ...about.specialties, stats } };
 });
 
 export const getDoctor = cache(async (): Promise<DoctorContent> => {

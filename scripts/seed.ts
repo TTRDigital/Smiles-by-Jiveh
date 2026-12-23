@@ -7,6 +7,9 @@
  *   npm run seed -- --force     # overwrite everything with the built-in content
  *   npm run seed -- --dry-run   # build every document without uploading or writing
  *   npm run seed -- --dry-run --out=docs.json   # ...and save them to a file to inspect
+ *   npm run seed -- --drafts    # write DRAFTS only (drafts.<id>), never published content, never over an existing
+ *                               # draft: the redesign's preview (draft mode) shows them, the live site doesn't, and
+ *                               # the client's own edit link (TTR OS) changes them before launch. Publish at launch.
  *
  * Needs SANITY_WRITE_TOKEN (an Editor token from sanity.io/manage > API >
  * Tokens) in .env.local or the environment. Writes to project 3wz2011s /
@@ -14,7 +17,7 @@
  * say otherwise. Without --force, anything an editor already changed is kept.
  */
 import { createReadStream, existsSync, readFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { join } from "node:path";
 import { createClient } from "@sanity/client";
 import { fallbackSettings, fallbackShared, fallbackTestimonials } from "../lib/data/site.ts";
 import { fallbackAbout, fallbackAppointment, fallbackDoctor, fallbackHome, fallbackInsurance, fallbackPrivacy } from "../lib/data/pages.ts";
@@ -35,6 +38,11 @@ const { dataset, projectId, apiVersion } = await import("../sanity/env.ts");
 const token = process.env.SANITY_WRITE_TOKEN;
 const force = process.argv.includes("--force");
 const dryRun = process.argv.includes("--dry-run");
+const drafts = process.argv.includes("--drafts");
+if (drafts && force) {
+  console.error("--drafts never overwrites: leave out --force.");
+  process.exit(1);
+}
 
 if (!dryRun && (!projectId || !token)) {
   console.error("Set SANITY_WRITE_TOKEN in .env.local (an Editor token from sanity.io/manage > API > Tokens).");
@@ -57,7 +65,8 @@ async function asset(src: string) {
     uploaded.set(src, `image-dry-${uploaded.size}`);
     return uploaded.get(src)!;
   }
-  const doc = await client.assets.upload("image", createReadStream(file), { filename: basename(file) });
+  // The file name keeps the local path (images__home__hero-team.jpg), so the site finds the photo's crop and kind (lib/data/focal.ts localPath).
+  const doc = await client.assets.upload("image", createReadStream(file), { filename: src.replace(/^\/+/, "").replace(/\//g, "__") });
   uploaded.set(src, doc._id);
   process.stdout.write(".");
   return doc._id;
@@ -168,8 +177,14 @@ async function build() {
   return docs;
 }
 
-console.log(`Seeding ${projectId}/${dataset}${dryRun ? " (dry run)" : force ? " (overwriting)" : " (keeping existing documents)"}. Uploading photos`);
-const docs = (await build()) as { _id: string; _type: string }[];
+console.log(`Seeding ${projectId}/${dataset}${drafts ? " as drafts" : ""}${dryRun ? " (dry run)" : force ? " (overwriting)" : " (keeping existing documents)"}. Uploading photos`);
+const built = (await build()) as { _id: string; _type: string }[];
+// Drafts: every id gets the drafts. prefix (references keep pointing at the published id, as Sanity expects).
+// A draft's reference to a document that isn't published yet is weak until publishing, as Sanity Studio does it (else Sanity refuses the draft).
+const weak = (v: unknown): unknown => Array.isArray(v) ? v.map(weak)
+  : isObj(v) ? (v._type === "reference" && typeof v._ref === "string" && !/^(image|file)-/.test(v._ref) ? { ...v, _weak: true, _strengthenOnPublish: { type: "treatment" } } : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, weak(x)])))
+  : v;
+const docs = drafts ? built.map((d) => ({ ...(weak(d) as object), _id: `drafts.${d._id}` }) as { _id: string; _type: string }) : built;
 console.log(`\n${uploaded.size} photos ${dryRun ? "checked" : "uploaded"}. ${docs.length} documents.`);
 if (dryRun) {
   const counts = docs.reduce<Record<string, number>>((a, d) => ((a[d._type] = (a[d._type] ?? 0) + 1), a), {});

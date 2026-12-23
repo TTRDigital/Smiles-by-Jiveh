@@ -1,8 +1,21 @@
 import type { ContentPage, Faq, SiteSettings, Treatment } from "@/lib/types";
-import { absoluteUrl, siteUrl } from "@/lib/site";
+import { absoluteUrl, FORMER_NAME, siteUrl } from "@/lib/site";
 import { images } from "@/lib/data/images";
 
 const BUSINESS_ID = `${siteUrl}/#dentist`;
+
+/** Home page only: the name Google shows for the site, and the name it had before. */
+export function websiteSchema(s: SiteSettings) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: s.name,
+    alternateName: [FORMER_NAME],
+    publisher: { "@id": BUSINESS_ID },
+  };
+}
 
 /** Dentist (a LocalBusiness) for the whole site, from the practice's own address, phone and hours. */
 export function businessSchema(s: SiteSettings) {
@@ -11,10 +24,11 @@ export function businessSchema(s: SiteSettings) {
     "@type": ["Dentist", "LocalBusiness"],
     "@id": BUSINESS_ID,
     name: s.name,
+    alternateName: FORMER_NAME,
     url: `${siteUrl}/`,
     telephone: s.phone,
     email: s.email,
-    logo: absoluteUrl(s.logo.src.startsWith("http") ? "/images/brand/logo.png" : s.logo.src),
+    logo: absoluteUrl(s.logo.src.startsWith("http") ? "/images/brand/logo-jiveh-aesthetics.png" : s.logo.src),
     image: absoluteUrl(images.heroVideoPoster.src),
     address: { "@type": "PostalAddress", streetAddress: s.street, addressLocality: s.city, addressRegion: s.region, postalCode: s.postalCode, addressCountry: "US" },
     openingHours: s.openingHours,
