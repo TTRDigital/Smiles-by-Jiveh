@@ -129,6 +129,18 @@ export const fallbackTreatments: Treatment[] = [
       },
       {
         _type: "splitBlock",
+        heading: "Healthy smiles begin with exceptional preventive care.",
+        text: rich(
+          "Whether you are due for a routine dental examination or require restorative treatment, we invite you to experience comprehensive dentistry that is personalized, thoughtful, and designed for lasting health.",
+        ),
+        ctas: [
+          { label: "Book An Appointment", href: "/appointment/" },
+          { label: "(561) 798-9997", href: "tel:5617989997" },
+        ],
+        image: images.generalCta,
+      },
+      {
+        _type: "splitBlock",
         heading: "Why Patients Choose Jiveh Aesthetics",
         items: [
           { icon: "check-circle", title: "Personalized Care", text: "Every treatment plan is customized around your individual needs, goals, and long-term health." },
@@ -145,19 +157,7 @@ export const fallbackTreatments: Treatment[] = [
         ],
         image: images.generalHero,
       },
-      { _type: "sharedBlock", kind: "process", hideButtons: true },
-      {
-        _type: "splitBlock",
-        heading: "Healthy smiles begin with exceptional preventive care.",
-        text: rich(
-          "Whether you are due for a routine dental examination or require restorative treatment, we invite you to experience comprehensive dentistry that is personalized, thoughtful, and designed for lasting health.",
-        ),
-        ctas: [
-          { label: "Book An Appointment", href: "/appointment/" },
-          { label: "(561) 798-9997", href: "tel:5617989997" },
-        ],
-        image: images.generalCta,
-      },
+      { _type: "sharedBlock", kind: "process" },
     ],
     seo: {
       title: "General Dentistry in Royal Palm Beach, FL - Jiveh Aesthetics",
@@ -240,8 +240,6 @@ export const fallbackTreatments: Treatment[] = [
           { icon: "hand-point-right", title: "Support your long-term overall health and well-being." },
         ],
       },
-      { _type: "sharedBlock", kind: "whyChooseUs" },
-      { _type: "sharedBlock", kind: "process" },
       {
         _type: "splitBlock",
         heading: "Healthy gums. Healthy smile. Healthier you.",
@@ -251,6 +249,8 @@ export const fallbackTreatments: Treatment[] = [
         ctas: [{ label: "Schedule Your Preventive Care Consultation", href: "/appointment/" }],
         image: images.hygienistTreating,
       },
+      { _type: "sharedBlock", kind: "whyChooseUs" },
+      { _type: "sharedBlock", kind: "process" },
     ],
     seo: {
       title: "Dental Cleanings in Royal Palm Beach, FL - Jiveh Aesthetics",
@@ -774,6 +774,18 @@ export const fallbackTreatments: Treatment[] = [
           },
         ],
       },
+      {
+        _type: "splitBlock",
+        heading: "Healthy smiles begin with exceptional preventive care.",
+        text: rich(
+          "Whether you are due for a routine dental examination or require restorative treatment, we invite you to experience comprehensive dentistry that is personalized, thoughtful, and designed for lasting health.",
+        ),
+        ctas: [
+          { label: "Book An Appointment", href: "/appointment/" },
+          { label: "(561) 798-9997", href: "tel:5617989997" },
+        ],
+        image: images.cosmeticCta,
+      },
       { _type: "sharedBlock", kind: "whyChooseUs" },
       { _type: "sharedBlock", kind: "process" },
       {
@@ -800,18 +812,6 @@ export const fallbackTreatments: Treatment[] = [
           },
           { question: "Do you offer a guarantee?", answer: "Yes — our Satisfaction Guarantee covers our treatments as long as you follow our aftercare recommendations." },
         ],
-      },
-      {
-        _type: "splitBlock",
-        heading: "Healthy smiles begin with exceptional preventive care.",
-        text: rich(
-          "Whether you are due for a routine dental examination or require restorative treatment, we invite you to experience comprehensive dentistry that is personalized, thoughtful, and designed for lasting health.",
-        ),
-        ctas: [
-          { label: "Book An Appointment", href: "/appointment/" },
-          { label: "(561) 798-9997", href: "tel:5617989997" },
-        ],
-        image: images.cosmeticCta,
       },
     ],
     seo: {
@@ -878,8 +878,90 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "testimonials" },
     ],
     seo: {
-      title: "Teeth Whitening Near Royal Palm Beach, FL - Jiveh Aesthetics",
-      description: "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Jiveh Aesthetics, we offer professional whitening solutions to…",
+      title: "KöR Teeth Whitening Near Royal Palm Beach - Jiveh Aesthetics",
+      // KöR as a keyword (Dr. Jiveh, Dec 8). The words are the page's own.
+      description: "Professional whitening solutions at Jiveh Aesthetics to safely brighten your smile, including KöR whitening, custom take-home trays, and Opalescence Go.",
+    },
+  },
+  // Asked for by the practice (Dec 15). Neutral wording, without comparisons; trays, time, gel and desensitizer are facts from
+  // KöR's own website, in our words; the rest is from the other pages here. On hold: lib/data/on-hold.ts.
+  // Its photos and its "is it right for you" section are in lib/data/kor.ts.
+  {
+    slug: "kor-whitening",
+    title: "KöR Whitening",
+    category: "cosmetic",
+    order: 12.2,
+    hero: {
+      eyebrow: "KöR Whitening",
+      heading: "Professional KöR Whitening in Royal Palm Beach",
+      text: rich(
+        "KöR is professional whitening for stubborn stains, planned by your dentist and done mostly at home. KöR uses trays shaped to your teeth and a gel you wear overnight, with touch-ups at home to help keep the result.",
+      ),
+      cta: { label: "Book An Appointment", href: "/appointment/" },
+      images: [],
+    },
+    blocks: [
+      {
+        _type: "cardsBlock",
+        heading: "How KöR Works",
+        cards: [
+          {
+            icon: "calendar-check",
+            title: "We start with you",
+            text: "Come in for a consultation and tell us what you’ve already tried. Before any whitening, Dr. Jiveh examines your teeth and tells you whether KöR or another option suits you better.",
+          },
+          {
+            icon: "smile",
+            title: "Your trays are made",
+            text: "They’re shaped to your teeth, using a mold or a digital scan. The close, thin fit holds the gel where it needs to be.",
+          },
+          {
+            icon: "clock",
+            title: "You whiten overnight",
+            text: "Most plans mean about two weeks of wearing the trays overnight at home. Plans for stubborn stains run longer, and some include a whitening visit or two at our office.",
+          },
+          {
+            icon: "sparkle",
+            title: "You keep it up",
+            text: "Coffee, tea, wine and smoking can stain teeth again. That’s why occasional touch-ups at home are part of KöR. We’ll go over them with you before you start.",
+          },
+        ],
+      },
+      { _type: "sharedBlock", kind: "whyChooseUs" },
+      { _type: "sharedBlock", kind: "process" },
+      {
+        _type: "faqBlock",
+        eyebrow: "Common Questions",
+        heading: "Questions About KöR",
+        items: [
+          {
+            question: "How is KöR different from whitening I can buy in a store?",
+            answer: "KöR only comes through a dental office. Your trays are shaped to your teeth, a dentist chooses and supervises your plan, and the gel is shipped cold so that it keeps its strength.",
+          },
+          {
+            question: "Will it make my teeth sensitive?",
+            answer: "It can. When it does, it typically passes in one to three days. KöR comes with a desensitizer to use at home after each session. If your teeth are already sensitive, tell us and we’ll plan around it.",
+          },
+          {
+            question: "Does it work on crowns, veneers or fillings?",
+            answer: "No, they keep their color. If any of them show when you smile, they may need replacing to match your whiter teeth. We’ll talk that through with you before you start.",
+          },
+          {
+            question: "How long does it take?",
+            answer: "Plan on around two weeks of nights for most people, and longer for stubborn stains. Dr. Jiveh can tell you more after seeing your teeth.",
+          },
+          {
+            question: "How long will it last?",
+            answer: "Professional whitening usually lasts 6 to 18 months. Coffee, tea, wine and smoking shorten it, touch-ups at home extend it, and it differs from person to person, so we can’t promise a number.",
+          },
+          { question: "What does it cost?", answer: "It depends on the plan you need. We give you a clear estimate at your complimentary consultation, before you decide." },
+        ],
+      },
+      { _type: "sharedBlock", kind: "testimonials" },
+    ],
+    seo: {
+      title: "KöR Whitening in Royal Palm Beach, FL - Jiveh Aesthetics",
+      description: "Is KöR whitening right for you? See who it suits, how the trays and gel work and what to expect, then book a visit with Dr. Jiveh in Royal Palm Beach.",
     },
   },
   {
@@ -1682,7 +1764,6 @@ export const fallbackTreatments: Treatment[] = [
       images: [images.baFullMouthGrid, images.baPortrait, images.baFrontTeeth],
     },
     blocks: [
-      { _type: "sharedBlock", kind: "process" },
       {
         _type: "detailsBlock",
         eyebrow: "Details",
@@ -1723,6 +1804,7 @@ export const fallbackTreatments: Treatment[] = [
         ],
       },
       { _type: "sharedBlock", kind: "whyChooseUs" },
+      { _type: "sharedBlock", kind: "process" },
       {
         _type: "faqBlock",
         eyebrow: "Common Questions",

@@ -1,8 +1,9 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { Block, DetailItem, FaqBlock, HomeContent, Img, SharedSections, SiteSettings, Testimonial, Treatment } from "@/lib/types";
 import { slugify } from "@/lib/text";
 import { richLength } from "@/lib/rich";
 import { images } from "@/lib/data/images";
+import { korPhotos } from "@/lib/data/kor";
 import { photoKey } from "@/lib/safe-content";
 import { faqSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/Button";
@@ -16,10 +17,11 @@ import { CardsSection } from "@/components/sections/CardsSection";
 import { SplitSection } from "@/components/sections/SplitSection";
 import { ProcessTimeline, ReviewsCard, WhyChooseUs, whyStats } from "@/components/sections/SharedSections";
 import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
+import { KorFit, KorGlance, KorPairs } from "@/components/service/KorWhitening";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { StackCards } from "@/components/ui/StackCards";
 import { HomeMembership } from "@/components/sections/Membership";
-import { onHold } from "@/lib/data/on-hold";
+import { KOR_SLUG, onHold } from "@/lib/data/on-hold";
 import { packages, packageGoodToKnow, packageFine, type TreatmentPackage } from "@/lib/data/packages";
 
 /*
@@ -111,7 +113,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   );
   // Before and after photos only on the pages that show the before and after section (Katrin, Dec 18: "the before & after slide ... is only
   // relevant for some of the cosmetic subpages"); elsewhere the closing band and topic rows never take one (Full Mouth Reconstruction's band did).
-  const spare = [...t.hero.images.slice(1), images.homeConsultation, images.heroVideoPoster, images.teamCollage, images.drJivehTreating, images.hygienistTreating, images.teamGroup].filter(
+  const spare = [...t.hero.images.slice(1), images.homeConsultation, images.teamFrontDesk, images.teamCollage, images.drJivehTreating, images.hygienistTreating, images.teamGroup].filter(
     (im) => !isGallery(im.src) && (beforeAfter || !photoKey(im.src).includes("before-after")),
   );
   const take = () => {
@@ -128,7 +130,8 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
       if (im) splitPhoto.set(b, im);
     }
   }
-  const ctaPhoto = take();
+  // KöR Whitening shows no patient but the KöR cases, so its closing band goes without a photo.
+  const ctaPhoto = t.slug === KOR_SLUG ? undefined : take();
   const noPhoto = NO_TOPIC_PHOTO[t.slug] ?? [];
   const rows = details.map((d, i) => ({ ...d, id: slugify(d.heading), photo: noPhoto.includes(i + 1) ? undefined : (d.image ?? take()) }));
 
@@ -137,7 +140,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
 
   return (
     <>
-      <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} intro={intro} settings={settings} shared={shared} />
+      <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} media={t.slug === KOR_SLUG ? onHold.korPagePhotos ? <KorGlance /> : <KorPairs /> : null} intro={intro} settings={settings} shared={shared} />
 
       {/* The intro in one centred column (no "on this page" list, Kia, Dec 10); then the topics, photo and text in turn. */}
       <div className="container-x">
@@ -156,6 +159,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         </section>
 
         {t.slug === "teeth-whitening-treatment" ? <KorSection /> : null}
+        {t.slug === KOR_SLUG ? <KorFit ctas={shared.process.ctas} /> : null}
 
         {rows.length ? (
           // Phones: the topics as cards that stack over one another as you scroll (the home page's card stack, Kia and
@@ -244,6 +248,7 @@ function ServiceHero({
   photo,
   pairs,
   pairsLabel,
+  media,
   intro,
   settings,
   shared,
@@ -252,6 +257,8 @@ function ServiceHero({
   photo?: Img;
   pairs: Img[] | null;
   pairsLabel: string;
+  /** Shown in the photo's place, on a page without a banner photo. */
+  media?: ReactNode;
   intro?: string;
   settings: SiteSettings;
   shared: SharedSections;
@@ -287,7 +294,9 @@ function ServiceHero({
         ) : photo ? (
           // The photo itself: cropped to a set shape only outside its faces (keep boxes), 4:3 on phones.
           <FramedPhoto img={photo} alt={photo.alt || t.hero.heading} priority hero radius="28px" frameRatio={1.1} mobileRatio={4 / 3} cap="clamp(380px, 56vh, 560px)" sizes="(min-width: 1340px) 580px, (min-width: 1024px) 45vw, 100vw" />
-        ) : null}
+        ) : (
+          media
+        )}
       </div>
       {trust.length ? (
         <div className="container-x border-t border-ink/10 py-5 md:py-6">
@@ -368,11 +377,6 @@ function CtaBand({ band, photo }: { band: HomeContent["ctaBand"]; photo?: Img })
 }
 
 /** Teeth Whitening: the KöR photos from Dr. Jiveh and the practice's KöR words, ahead of the numbered topics (Katrin, Dec 18). */
-const KOR_PHOTOS = [
-  { src: "/images/kor/kor-1.jpg", alt: "Before and after KöR professional teeth whitening, with a shade guide beside the teeth" },
-  { src: "/images/kor/kor-2.jpg", alt: "Before and after KöR professional teeth whitening on a smile" },
-  { src: "/images/kor/kor-3.jpg", alt: "Before and after KöR professional teeth whitening, with a shade guide beside the teeth" },
-];
 function KorSection() {
   return (
     <section id="kor" aria-label="Tried whitening before? Try KöR" className="scroll-mt-28 py-8 md:py-12">
@@ -383,11 +387,16 @@ function KorSection() {
         </p>
       </div>
       <div className="mx-auto mt-8 grid max-w-[1000px] gap-4 md:mt-10">
-        {KOR_PHOTOS.map((p) => (
+        {korPhotos.map((p) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={p.src} src={p.src} alt={p.alt} width={688} height={196} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)]" />
+          <img key={p.src} src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)]" />
         ))}
       </div>
+      {onHold.korPage ? null : (
+        <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
+          See who it suits and how it works on our <a href={`/${KOR_SLUG}/`} className="font-semibold text-teal underline-offset-4 hover:underline">KöR Whitening page</a>.
+        </p>
+      )}
       {onHold.packages ? null : (
         <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
           KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.

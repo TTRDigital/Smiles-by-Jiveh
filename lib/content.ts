@@ -6,7 +6,8 @@ import { merge } from "@/lib/merge";
 import { fallbackSettings, fallbackShared, fallbackTestimonials } from "@/lib/data/site";
 import { fallbackAbout, fallbackAppointment, fallbackDoctor, fallbackHome, fallbackInsurance, fallbackPrivacy } from "@/lib/data/pages";
 import { fallbackTreatments } from "@/lib/data/treatments";
-import { onHold, WEDDING_SLUG } from "@/lib/data/on-hold";
+import { heldPages, KOR_SLUG, onHold, WEDDING_SLUG } from "@/lib/data/on-hold";
+import { images } from "@/lib/data/images";
 import type {
   AboutContent,
   AppointmentContent,
@@ -83,18 +84,23 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
         }
       : item,
   );
-  // Wedding Smile Package (client, Dec 18): under Cosmetic Dentistry, right after Teeth Whitening, even when the menu comes from Sanity.
-  const wedding = { label: "Wedding Smile Package", href: `/${WEDDING_SLUG}/` };
-  const withWedding = <T extends { href?: string; label: string }>(links: T[] | undefined): T[] | undefined => {
-    if (onHold.packages) return links?.filter((l) => l.href !== wedding.href);
-    if (!links || links.some((l) => l.href === wedding.href)) return links;
-    const at = links.findIndex((l) => l.href === "/teeth-whitening-treatment/");
-    return at < 0 ? links : [...links.slice(0, at + 1), wedding as T, ...links.slice(at + 1)];
-  };
+  // Wedding Smile Package (client, Dec 18) and KöR Whitening (client, Dec 15): under Cosmetic Dentistry, right after Teeth Whitening,
+  // even when the menu comes from Sanity. A page that is on hold has no link. The last one added comes first.
+  const afterWhitening = [
+    { label: "Wedding Smile Package", slug: WEDDING_SLUG },
+    { label: "KöR Whitening", slug: KOR_SLUG },
+  ];
+  const withPages = <T extends { href?: string; label: string }>(links: T[]): T[] =>
+    afterWhitening.reduce((list, { label, slug }) => {
+      const href = `/${slug}/`;
+      if (heldPages.has(slug)) return list.filter((l) => l.href !== href);
+      const at = list.findIndex((l) => l.href === "/teeth-whitening-treatment/");
+      return at < 0 || list.some((l) => l.href === href) ? list : [...list.slice(0, at + 1), { label, href } as T, ...list.slice(at + 1)];
+    }, links);
   submenus.forEach((n, i) => {
-    if (n.href === "/cosmetic-dentistry/" && n.children) submenus[i] = { ...n, children: withWedding(n.children) };
+    if (n.href === "/cosmetic-dentistry/" && n.children) submenus[i] = { ...n, children: withPages(n.children) };
   });
-  const footerColumns = s.footerColumns.map((c) => (c.links.some((l) => l.href === "/teeth-whitening-treatment/") ? { ...c, links: withWedding(c.links) ?? c.links } : c));
+  const footerColumns = s.footerColumns.map((c) => (c.links.some((l) => l.href === "/teeth-whitening-treatment/") ? { ...c, links: withPages(c.links) } : c));
   // Top menu (client, Dec 18): no "Home" (the logo goes home), and Membership last, right before Book An Appointment.
   const nav = [...submenus.filter((n) => n.href !== "/" && n.href !== "/membership/"), { label: "Membership", href: "/membership/" }];
   // Jiveh Aesthetics: always this site's own logo ("Jiveh" with "aesthetics"); the logo in Sanity is still the live site's.
@@ -127,8 +133,8 @@ export const getFaqs = cache(async (): Promise<(Faq & { treatment?: string })[]>
 
 /* ---------- Treatments ---------- */
 
-// Leaves out the Wedding Smile page while the packages are on hold, so nothing lists or links to it (sitemap, related services).
-const shown = (treatments: Treatment[]) => (onHold.packages ? treatments.filter((t) => t.slug !== WEDDING_SLUG) : treatments);
+// Leaves out the pages that are on hold: the sitemap, related services and the page itself all read this list.
+const shown = (treatments: Treatment[]) => treatments.filter((t) => !heldPages.has(t.slug));
 
 const TREATMENT = `{ "slug": slug.current, title, category, order, ${PAGE_HERO}, ${BLOCKS}, ${SEO} }`;
 
@@ -168,15 +174,15 @@ const PAGE_SLUG = `coalesce(slug.current, string::split(path, "/")[1])`;
 
 export type ContentPageRef = { slug: string; noIndex?: boolean; updated?: string };
 
-/** Every published page: for prerendering and the sitemap. */
+/** Every published page: for prerendering and the sitemap. The address of a page on hold is never one of them. */
 export const getContentPages = cache(async (): Promise<ContentPageRef[]> => {
   const cms = await sanityFetch<Partial<ContentPageRef>[]>(`*[_type == "page" && defined(title)]{ "slug": ${PAGE_SLUG}, "noIndex": seo.noIndex, "updated": _updatedAt }`, {}, ["page"]);
-  return (cms ?? []).filter((p): p is ContentPageRef => typeof p.slug === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug));
+  return (cms ?? []).filter((p): p is ContentPageRef => typeof p.slug === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug) && !heldPages.has(p.slug));
 });
 
 /** One page by its address (the draft in draft mode), or null. */
 export const getContentPage = cache(async (slug: string): Promise<ContentPage | null> => {
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return null;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || heldPages.has(slug)) return null;
   const cms = await sanityFetch<{ title?: string; body?: ContentPage["body"]; seo?: Partial<ContentPage["seo"]> }>(
     `*[_type == "page" && defined(title) && (slug.current == $slug || (!defined(slug.current) && path == $path))][0]{ title, body, ${SEO} }`,
     { slug, path: `/${slug}/` },
@@ -205,7 +211,9 @@ export const getHome = cache(async (): Promise<HomeContent> => {
     {},
     ["homePage"],
   );
-  return merge(fallbackHome, cms);
+  const home = merge(fallbackHome, cms);
+  // The banner takes the wide copy of the team photo (lib/data/replaced-photos.ts gives the closer one).
+  return home.hero.image.src === images.teamFrontDesk.src ? { ...home, hero: { ...home.hero, image: images.heroVideoPoster } } : home;
 });
 
 export const getAbout = cache(async (): Promise<AboutContent> => {
