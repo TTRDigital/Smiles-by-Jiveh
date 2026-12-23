@@ -17,7 +17,7 @@ import { CardsSection } from "@/components/sections/CardsSection";
 import { SplitSection } from "@/components/sections/SplitSection";
 import { ProcessTimeline, ReviewsCard, WhyChooseUs, whyStats } from "@/components/sections/SharedSections";
 import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
-import { KorFit, KorPairs } from "@/components/service/KorWhitening";
+import { KorFit, KorGlance, KorPairs } from "@/components/service/KorWhitening";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { StackCards } from "@/components/ui/StackCards";
 import { HomeMembership } from "@/components/sections/Membership";
@@ -140,7 +140,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
 
   return (
     <>
-      <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} media={t.slug === KOR_SLUG ? <KorPairs /> : null} intro={intro} settings={settings} shared={shared} />
+      <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} media={t.slug === KOR_SLUG ? onHold.korPagePhotos ? <KorGlance /> : <KorPairs /> : null} intro={intro} settings={settings} shared={shared} />
 
       {/* The intro in one centred column (no "on this page" list, Kia, Dec 10); then the topics, photo and text in turn. */}
       <div className="container-x">

@@ -883,7 +883,7 @@ export const fallbackTreatments: Treatment[] = [
       description: "Professional whitening solutions at Jiveh Aesthetics to safely brighten your smile, including KöR whitening, custom take-home trays, and Opalescence Go.",
     },
   },
-  // Asked for by the practice (Dec 15). The opening is from its KöR words (Dec 18); trays, time, gel and desensitizer are facts from
+  // Asked for by the practice (Dec 15). Neutral wording, without comparisons; trays, time, gel and desensitizer are facts from
   // KöR's own website, in our words; the rest is from the other pages here. On hold: lib/data/on-hold.ts.
   // Its photos and its "is it right for you" section are in lib/data/kor.ts.
   {
@@ -895,7 +895,7 @@ export const fallbackTreatments: Treatment[] = [
       eyebrow: "KöR Whitening",
       heading: "Professional KöR Whitening in Royal Palm Beach",
       text: rich(
-        "KöR works deeper than other systems to lift stubborn stains, even when other whitening has left you disappointed. KöR is considered the gold standard in professional teeth whitening, and its results last longer than those of other systems.",
+        "KöR is professional whitening for stubborn stains, planned by your dentist and done mostly at home. KöR uses trays shaped to your teeth and a gel you wear overnight, with touch-ups at home to help keep the result.",
       ),
       cta: { label: "Book An Appointment", href: "/appointment/" },
       images: [],
@@ -952,7 +952,7 @@ export const fallbackTreatments: Treatment[] = [
           },
           {
             question: "How long will it last?",
-            answer: "Professional whitening usually lasts 6 to 18 months, and KöR’s results last longer than those of other systems. Coffee, tea, wine and smoking shorten it, touch-ups at home extend it, and it differs from person to person, so we can’t promise a number.",
+            answer: "Professional whitening usually lasts 6 to 18 months. Coffee, tea, wine and smoking shorten it, touch-ups at home extend it, and it differs from person to person, so we can’t promise a number.",
           },
           { question: "What does it cost?", answer: "It depends on the plan you need. We give you a clear estimate at your complimentary consultation, before you decide." },
         ],

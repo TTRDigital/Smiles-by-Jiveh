@@ -2,7 +2,7 @@
  * Parts of the site that are built and stay off until the practice confirms a detail.
  * To put one back, set it to false.
  */
-export const onHold: Record<"packages" | "korPage" | "reconstructivePortraits" | "reviewNumbers", boolean> = {
+export const onHold: Record<"packages" | "korPage" | "korPagePhotos" | "reconstructivePortraits" | "reviewNumbers", boolean> = {
   /** Wedding Smile Package and TMJ Relief Package: waiting for their dates (lib/data/packages.ts). */
   packages: true,
   /**
@@ -10,6 +10,8 @@ export const onHold: Record<"packages" | "korPage" | "reconstructivePortraits" |
    * On, it also gets its place in the menu, the footer and the sitemap, and a link from Teeth Whitening. Add it to public/llms.txt by hand then.
    */
   korPage: true,
+  /** The before and after photos at the top of the KöR Whitening page. Off, a short list of facts is in their place. Check their caption (KorWhitening.tsx) before they go back. */
+  korPagePhotos: true,
   /**
    * The before and after portraits on Reconstructive Dentistry. Their two files are out of public/ meanwhile. Bring them back with:
    * git checkout cbdf1b1 -- public/images/farokh/reconstructive-before-face.webp public/images/farokh/reconstructive-after-face.webp
