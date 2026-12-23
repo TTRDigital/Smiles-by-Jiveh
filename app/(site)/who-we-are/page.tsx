@@ -10,6 +10,7 @@ import { RichText } from "@/components/ui/RichText";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { richLength } from "@/lib/rich";
 import { CheckColumns } from "@/components/sections/CheckColumns";
+import { PageReviews } from "@/components/sections/PageReviews";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -61,7 +62,7 @@ export default async function WhoWeArePage() {
         </div>
       </section>
 
-      {/* Soft teal, not the dark band: the dark footer follows right after. */}
+      {/* Soft teal, not the dark band: only the reviews and then the dark footer follow. */}
       <section className="mt-20 bg-mist py-20 md:mt-28 md:py-28">
         <div className="container-x">
           <Display text={page.specialties.heading} className="text-center text-[32px] leading-[1.12] md:text-[50px]" statementClassName="md:text-[46px]!" />
@@ -78,6 +79,8 @@ export default async function WhoWeArePage() {
           </ul>
         </div>
       </section>
+
+      <PageReviews last />
     </div>
   );
 }

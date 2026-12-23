@@ -65,6 +65,8 @@ const NO_TOPIC_PHOTO: Record<string, number[]> = {
   dentures: [1, 2, 3],
   "teeth-whitening-treatment": [1, 2, 3],
   invisalign: [1, 2, 3],
+  "clear-aligners": [1, 2, 3],
+  "tooth-color-fillings": [1, 2, 3],
   "all-on-x-full-arch-restoration": [1, 2, 3],
   "full-mouth-reconstruction": [1, 2, 3],
   "worn-teeth-rehabilitation": [1, 2, 3, 4],
@@ -150,6 +152,8 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
           ) : null}
         </section>
 
+        {t.slug === "teeth-whitening-treatment" ? <KorSection /> : null}
+
         {rows.length ? (
           // Phones: the topics as cards that stack over one another as you scroll (the home page's card stack, Kia and
           // Ben, Dec 10). From 768px: full-width rows, photo and text in turn, exactly as before.
@@ -161,7 +165,6 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         ) : null}
       </div>
 
-      {t.slug === "teeth-whitening-treatment" ? <KorSection /> : null}
       {t.slug === "reconstructive-dentistry" ? <ReconPhotos /> : null}
       {PACKAGE_PAGE[t.slug] ? <PackageSection pkg={packages[PACKAGE_PAGE[t.slug]]} phone={settings.phone} phoneHref={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} /> : null}
 
@@ -369,7 +372,7 @@ const KOR_PHOTOS = [
 ];
 function KorSection() {
   return (
-    <section id="kor" aria-label="Tried whitening before? Try KöR" className="container-x scroll-mt-28 py-8 md:py-12">
+    <section id="kor" aria-label="Tried whitening before? Try KöR" className="scroll-mt-28 py-8 md:py-12">
       <div className="mx-auto max-w-[820px] text-center">
         <Display text="Tried Whitening Before? Try KöR." className="text-[30px] leading-[1.15] md:text-[44px]" statementClassName="md:text-[40px]!" />
         <p className="mt-5 text-[15px] leading-[1.8] md:text-[16.5px]">
