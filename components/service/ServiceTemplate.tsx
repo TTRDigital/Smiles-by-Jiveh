@@ -21,6 +21,7 @@ import { StackCards } from "@/components/ui/StackCards";
 import { HomeMembership } from "@/components/sections/Membership";
 import { onHold } from "@/lib/data/on-hold";
 import { packages, packageGoodToKnow, packageFine, type TreatmentPackage } from "@/lib/data/packages";
+import { whiteningKorPhotosOnHold } from "@/lib/data/on-hold";
 
 /*
  * The service page template (TTR-4016 part 4). Same words and the live page's own photos; only layout and design are
@@ -374,14 +375,16 @@ const KOR_PHOTOS = [
   { src: "/images/kor/kor-3.jpg", alt: "Before and after KöR professional teeth whitening, with a shade guide beside the teeth" },
 ];
 function KorSection() {
+  if (whiteningKorPhotosOnHold)
+    return (
+      <section id="kor" aria-label="Tried whitening before? Try KöR" className="scroll-mt-28 py-8 md:py-12">
+        <KorWords />
+        {onHold.packages ? null : <KorPackageLink />}
+      </section>
+    );
   return (
     <section id="kor" aria-label="Tried whitening before? Try KöR" className="scroll-mt-28 py-8 md:py-12">
-      <div className="mx-auto max-w-[820px] text-center">
-        <Display text="Tried Whitening Before? Try KöR." className="text-[30px] leading-[1.15] md:text-[44px]" statementClassName="md:text-[40px]!" />
-        <p className="mt-5 text-[15px] leading-[1.8] md:text-[16.5px]">
-          KöR is professional whitening for stubborn stains. Your dentist plans it, and you do most of it at home.
-        </p>
-      </div>
+      <KorWords />
       <div className="mx-auto mt-8 grid max-w-[1000px] gap-4 md:mt-10">
         {KOR_PHOTOS.map((p) => (
           // eslint-disable-next-line @next/next/no-img-element
@@ -389,11 +392,28 @@ function KorSection() {
         ))}
       </div>
       {onHold.packages ? null : (
-        <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
-          KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.
-        </p>
+        <KorPackageLink />
       )}
     </section>
+  );
+}
+
+function KorWords() {
+  return (
+    <div className="mx-auto max-w-[820px] text-center">
+      <Display text="Tried Whitening Before? Try KöR." className="text-[30px] leading-[1.15] md:text-[44px]" statementClassName="md:text-[40px]!" />
+      <p className="mt-5 text-[15px] leading-[1.8] md:text-[16.5px]">
+        KöR is professional whitening for stubborn stains. Your dentist plans it, and you do most of it at home.
+      </p>
+    </div>
+  );
+}
+
+function KorPackageLink() {
+  return (
+    <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
+      KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.
+    </p>
   );
 }
 

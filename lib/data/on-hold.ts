@@ -14,6 +14,12 @@ export const onHold: Record<"packages" | "reconstructivePortraits" | "reviewNumb
   reviewNumbers: true,
 };
 
+/**
+ * The three KöR photos on Teeth Whitening; the heading and the words above them stay. Their files are out of public/ meanwhile.
+ * To put them back, set this to false and bring the files back with: git checkout 792854c -- public/images/kor
+ */
+export const whiteningKorPhotosOnHold: boolean = true;
+
 /** The Wedding Smile page: while the packages are on hold, its address opens Cosmetic Dentistry. */
 export const WEDDING_SLUG = "wedding-smile-package";
 export const WEDDING_ON_HOLD_PATH = "/cosmetic-dentistry/";
