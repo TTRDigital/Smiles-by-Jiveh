@@ -39,13 +39,15 @@ const heroHref = (ctas: HomeContent["hero"]["ctas"], i: number) =>
 export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
   preconnect("https://www.youtube-nocookie.com");
   preconnect("https://i.ytimg.com");
+  const wide = (hero.image.width ?? 0) > 2.2 * (hero.image.height ?? 1);
   return (
     <section className="hero on-dark relative isolate overflow-hidden bg-spruce text-ivory">
       {/* data-full-bleed: the full-screen film banner is meant to fill the screen; the photo checks only ask that every
           face stays in it (scripts/check-photo-crops.mjs). */}
-      <div className="hero-media" data-full-bleed="" data-hero-photo="">
-        <div className="drift absolute inset-0 origin-top">
-          <Image src={hero.image.src} alt={hero.image.alt ?? ""} fill priority fetchPriority="high" sizes="(orientation: portrait) 100vw, 110vw" className="object-cover" style={{ objectPosition: focal(hero.image.src) }} />
+      <div className="hero-media" data-full-bleed="">
+        {/* A photo much wider than the screen fills only the top of a landscape banner (else the type would cover the faces), and shows only its middle on phones, so it loads larger. */}
+        <div data-hero-photo="" className={`${wide ? "hero-photo-wide " : ""}drift absolute inset-0 origin-top`}>
+          <Image src={hero.image.src} alt={hero.image.alt ?? ""} fill priority fetchPriority="high" sizes={wide ? "(max-width: 899px) 170vw, (orientation: portrait) 170vw, 130vw" : "(orientation: portrait) 100vw, 110vw"} className="object-cover" style={{ objectPosition: focal(hero.image.src) }} />
         </div>
         <div className="absolute inset-0">
           <HeroVideo url={hero.videoUrl} files={heroVideoFiles} />
@@ -270,7 +272,8 @@ export function HomeApproach({ data }: { data: SharedSections["whyChooseUs"] }) 
 
 /**
  * Before and after carousel. Each photo is a pair (before on top, after below); a divider band across the seam labels
- * both halves, and also covers the watermark that sat on one patient's lip.
+ * both halves, and also covers the watermark that sat on one patient's lip. The frame shows a photo from its top: a full-length copy from
+ * Sanity (1080 by 1350) loses its bottom, where the old logo is printed.
  */
 export function HomeBeforeAfter({ data }: { data: HomeContent["beforeAfter"] }) {
   return (
@@ -283,9 +286,9 @@ export function HomeBeforeAfter({ data }: { data: HomeContent["beforeAfter"] }) 
         <div data-reveal="up" className="mt-12 md:mt-16">
           <Slider label={data.heading} slide="basis-full sm:basis-[calc(50%-10px)] md:basis-[calc(50%-12px)] lg:basis-[calc(25%-18px)]" gap="gap-5 md:gap-6" arrows="below">
             {data.images.map((img) => (
-              <figure key={img.src} className="photo-frame relative aspect-[1080/1350] overflow-hidden rounded-[var(--radius-card)]">
-                <Image src={img.src} alt={img.alt || data.heading} fill sizes="(min-width: 1340px) 380px, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, 80vw" className="object-cover" style={{ objectPosition: focal(img.src) }} />
-                <figcaption className="absolute inset-x-0 top-[40.5%] flex h-[11.5%] items-center justify-between bg-ivory/95 px-4 text-[12px] font-bold uppercase tracking-[0.18em] text-teal shadow-[0_8px_20px_-12px_rgb(0_0_0/0.4)] md:px-5 md:text-[12px]">
+              <figure key={img.src} className="photo-frame relative aspect-[1080/1184] overflow-hidden rounded-[var(--radius-card)]">
+                <Image src={img.src} alt={img.alt || data.heading} fill sizes="(min-width: 1340px) 380px, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, 80vw" className="object-cover object-top" />
+                <figcaption className="absolute inset-x-0 top-[46.2%] flex h-[13.1%] items-center justify-between bg-ivory/95 px-4 text-[12px] font-bold uppercase tracking-[0.18em] text-teal shadow-[0_8px_20px_-12px_rgb(0_0_0/0.4)] md:px-5 md:text-[12px]">
                   <span className="flex items-center gap-1.5">
                     <ArrowUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                     Before
