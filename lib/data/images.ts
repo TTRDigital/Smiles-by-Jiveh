@@ -4,7 +4,7 @@ import type { Img } from "../types";
 
 export const images = {
   logo: { src: "/images/brand/logo-jiveh-aesthetics.png", alt: "Jiveh Aesthetics", width: 1000, height: 331 },
-  favicon: { src: "/images/brand/favicon.png", alt: "Jiveh Aesthetics", width: 512, height: 512 },
+  favicon: { src: "/images/brand/icon-jiveh-aesthetics-192.png", alt: "Jiveh Aesthetics", width: 192, height: 192 },
   heroVideoPoster: { src: "/images/home/hero-team.webp", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 1280, height: 720 },
   ctaBand: { src: "/images/home/cta-banner.webp", alt: "Smiling patient at a dental checkup, with gloved hands holding dental tools", width: 1935, height: 812 },
   homeConsultation: { src: "/images/home/consultation.webp", alt: "Smiling patient during a consultation at Jiveh Aesthetics", width: 1402, height: 1122 },

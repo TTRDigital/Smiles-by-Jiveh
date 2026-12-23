@@ -878,8 +878,9 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "testimonials" },
     ],
     seo: {
-      title: "Teeth Whitening Near Royal Palm Beach, FL - Jiveh Aesthetics",
-      description: "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Jiveh Aesthetics, we offer professional whitening solutions to…",
+      title: "KöR Teeth Whitening Near Royal Palm Beach, FL - Jiveh Aesthetics",
+      // KöR as a keyword (Dr. Jiveh, Dec 8). The words are the page's own.
+      description: "Professional whitening solutions at Jiveh Aesthetics to safely brighten your smile, including KöR whitening, custom take-home trays, and Opalescence Go.",
     },
   },
   {
@@ -1682,7 +1683,6 @@ export const fallbackTreatments: Treatment[] = [
       images: [images.baFullMouthGrid, images.baPortrait, images.baFrontTeeth],
     },
     blocks: [
-      { _type: "sharedBlock", kind: "process" },
       {
         _type: "detailsBlock",
         eyebrow: "Details",
@@ -1723,6 +1723,7 @@ export const fallbackTreatments: Treatment[] = [
         ],
       },
       { _type: "sharedBlock", kind: "whyChooseUs" },
+      { _type: "sharedBlock", kind: "process" },
       {
         _type: "faqBlock",
         eyebrow: "Common Questions",
