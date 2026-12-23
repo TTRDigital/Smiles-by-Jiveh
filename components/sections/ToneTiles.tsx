@@ -40,7 +40,9 @@ export function ToneTiles({ cards, columns = 3, label }: { cards: Card[]; column
               <span aria-hidden="true" className={`font-display text-[20px] italic before:content-[attr(data-n)] ${t.num}`} data-n={String(i + 1).padStart(2, "0")} />
               {c.icon ? <Icon name={c.icon} className={`h-6 w-6 ${t.icon}`} strokeWidth={1.2} /> : null}
             </div>
-            <h3 className="mt-auto pt-10 text-[25px] leading-[1.15] md:pt-14 md:text-[30px]">{c.title}</h3>
+            {/* Two or more rows (Dental Cleanings: 6 boxes): every heading starts at the same height, so the boxes and their text line up across a row
+                (Katrin, Dec 18: "boxes 2 and 5 are out of alignment, box 6 the text is out of alignment"). One row keeps the words at the bottom. */}
+            <h3 className={`${cards.length > n ? "" : "mt-auto "}pt-10 text-[25px] leading-[1.15] md:pt-14 md:text-[30px]`}>{c.title}</h3>
             <span aria-hidden="true" className="mt-5 block h-px w-12 bg-ink/25" />
             {c.text ? <p className="mt-5 text-[14.5px] leading-[1.75] text-ink">{c.text}</p> : null}
             {c.href ? (

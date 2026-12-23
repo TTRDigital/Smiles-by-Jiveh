@@ -35,7 +35,7 @@ const beforeAfterPages = new Set([
   "cosmetic-dentistry",
   "teeth-whitening-treatment",
   "smile-makeovers",
-  "clear-aligners",
+  // Clear Aligner Therapy loses the slider (Katrin, Dec 18: "clear aligner therapy ... remove the before & after slider").
   // Reconstructive Dentistry and Dental Crowns lose the slider too (Katrin, Dec 18: the unnamed note after the reconstructive one, and "for dental crowns see above" about the bridge photo that is not a bridge).
 ]);
 

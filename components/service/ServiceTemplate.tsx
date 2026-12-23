@@ -72,6 +72,9 @@ const NO_TOPIC_PHOTO: Record<string, number[]> = {
   "cosmetic-dentistry": [1, 2, 3, 4],
   // The unnamed "remove photos next to 1, 2, 3 and remove before & after slider" note comes right after the reconstructive dentistry note.
   "reconstructive-dentistry": [1, 2, 3],
+  // Katrin, Dec 18: "clear aligner therapy remove photos next to 1, 2, 3" and "tooth colored fillings remove photos next to 1, 2, 3"
+  "clear-aligners": [1, 2, 3],
+  "tooth-color-fillings": [1, 2, 3],
 };
 
 /** Photos from Dr. Jiveh (Slack, Dec 18) that replace a page's banner photo. */
@@ -106,8 +109,10 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   const used = new Set<string>(
     [WHY_PHOTO, ...t.hero.images.slice(0, 1), ...(heroPairs ?? []), ...baImages, ...details.flatMap((d) => (d.image ? [d.image] : []))].map((im) => photoKey(im.src)),
   );
+  // Before and after photos only on the pages that show the before and after section (Katrin, Dec 18: "the before & after slide ... is only
+  // relevant for some of the cosmetic subpages"); elsewhere the closing band and topic rows never take one (Full Mouth Reconstruction's band did).
   const spare = [...t.hero.images.slice(1), images.homeConsultation, images.heroVideoPoster, images.teamCollage, images.drJivehTreating, images.hygienistTreating, images.teamGroup].filter(
-    (im) => !isGallery(im.src),
+    (im) => !isGallery(im.src) && (beforeAfter || !photoKey(im.src).includes("before-after")),
   );
   const take = () => {
     const im = spare.find((x) => !used.has(photoKey(x.src)));
