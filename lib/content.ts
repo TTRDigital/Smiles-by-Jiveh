@@ -7,6 +7,7 @@ import { fallbackSettings, fallbackShared, fallbackTestimonials } from "@/lib/da
 import { fallbackAbout, fallbackAppointment, fallbackDoctor, fallbackHome, fallbackInsurance, fallbackPrivacy } from "@/lib/data/pages";
 import { fallbackTreatments } from "@/lib/data/treatments";
 import { onHold, WEDDING_SLUG } from "@/lib/data/on-hold";
+import { images } from "@/lib/data/images";
 import type {
   AboutContent,
   AppointmentContent,
@@ -205,7 +206,9 @@ export const getHome = cache(async (): Promise<HomeContent> => {
     {},
     ["homePage"],
   );
-  return merge(fallbackHome, cms);
+  const home = merge(fallbackHome, cms);
+  // The banner takes the wide copy of the team photo (lib/data/replaced-photos.ts gives the closer one).
+  return home.hero.image.src === images.teamFrontDesk.src ? { ...home, hero: { ...home.hero, image: images.heroVideoPoster } } : home;
 });
 
 export const getAbout = cache(async (): Promise<AboutContent> => {

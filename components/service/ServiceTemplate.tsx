@@ -21,6 +21,7 @@ import { StackCards } from "@/components/ui/StackCards";
 import { HomeMembership } from "@/components/sections/Membership";
 import { onHold } from "@/lib/data/on-hold";
 import { packages, packageGoodToKnow, packageFine, type TreatmentPackage } from "@/lib/data/packages";
+import { whiteningKorPhotosOnHold } from "@/lib/data/on-hold";
 
 /*
  * The service page template (TTR-4016 part 4). Same words and the live page's own photos; only layout and design are
@@ -111,7 +112,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   );
   // Before and after photos only on the pages that show the before and after section (Katrin, Dec 18: "the before & after slide ... is only
   // relevant for some of the cosmetic subpages"); elsewhere the closing band and topic rows never take one (Full Mouth Reconstruction's band did).
-  const spare = [...t.hero.images.slice(1), images.homeConsultation, images.heroVideoPoster, images.teamCollage, images.drJivehTreating, images.hygienistTreating, images.teamGroup].filter(
+  const spare = [...t.hero.images.slice(1), images.homeConsultation, images.teamFrontDesk, images.teamCollage, images.drJivehTreating, images.hygienistTreating, images.teamGroup].filter(
     (im) => !isGallery(im.src) && (beforeAfter || !photoKey(im.src).includes("before-after")),
   );
   const take = () => {
@@ -374,14 +375,16 @@ const KOR_PHOTOS = [
   { src: "/images/kor/kor-3.jpg", alt: "Before and after KöR professional teeth whitening, with a shade guide beside the teeth" },
 ];
 function KorSection() {
+  if (whiteningKorPhotosOnHold)
+    return (
+      <section id="kor" aria-label="Tried whitening before? Try KöR" className="scroll-mt-28 py-8 md:py-12">
+        <KorWords />
+        {onHold.packages ? null : <KorPackageLink />}
+      </section>
+    );
   return (
     <section id="kor" aria-label="Tried whitening before? Try KöR" className="scroll-mt-28 py-8 md:py-12">
-      <div className="mx-auto max-w-[820px] text-center">
-        <Display text="Tried Whitening Before? Try KöR." className="text-[30px] leading-[1.15] md:text-[44px]" statementClassName="md:text-[40px]!" />
-        <p className="mt-5 text-[15px] leading-[1.8] md:text-[16.5px]">
-          KöR is considered the gold standard in professional teeth whitening. It works deeper than other systems to lift stubborn stains, and its results last longer, even for patients other treatments have left disappointed.
-        </p>
-      </div>
+      <KorWords />
       <div className="mx-auto mt-8 grid max-w-[1000px] gap-4 md:mt-10">
         {KOR_PHOTOS.map((p) => (
           // eslint-disable-next-line @next/next/no-img-element
@@ -389,11 +392,28 @@ function KorSection() {
         ))}
       </div>
       {onHold.packages ? null : (
-        <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
-          KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.
-        </p>
+        <KorPackageLink />
       )}
     </section>
+  );
+}
+
+function KorWords() {
+  return (
+    <div className="mx-auto max-w-[820px] text-center">
+      <Display text="Tried Whitening Before? Try KöR." className="text-[30px] leading-[1.15] md:text-[44px]" statementClassName="md:text-[40px]!" />
+      <p className="mt-5 text-[15px] leading-[1.8] md:text-[16.5px]">
+        KöR is professional whitening for stubborn stains. Your dentist plans it, and you do most of it at home.
+      </p>
+    </div>
+  );
+}
+
+function KorPackageLink() {
+  return (
+    <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
+      KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.
+    </p>
   );
 }
 

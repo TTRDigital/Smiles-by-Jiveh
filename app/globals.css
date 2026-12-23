@@ -558,13 +558,18 @@
 }
 /* Landscape screens (900px and wider): the film fills the banner and the type sits in a low two-column row along
    the bottom, over a scrim that only covers the bottom of the picture. Faces in the film are in its upper and
-   middle part (the bottom quarter has a face in 2 of the 46 seconds played), and the poster's are in its top 40%. */
+   middle part (the bottom quarter has a face in 2 of the 46 seconds played), and the photo's end above the scrim. */
 @media (min-width: 900px) and (orientation: landscape) {
   .hero {
     min-height: 560px;
   }
   .hero-scrim {
     background: linear-gradient(to top, rgb(0 0 0 / 0.93) 0%, rgb(0 0 0 / 0.86) 28%, rgb(0 0 0 / 0.5) 37%, rgb(0 0 0 / 0) 46%);
+  }
+  /* The team photo is cut just above the old logo that was printed on it, so it is wide and low: it fills the top 68% and fades into the black below. */
+  .hero-photo-wide {
+    bottom: 32%;
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
   }
   .hero-copy {
     width: min(1296px, calc(100% - 80px));
