@@ -19,6 +19,7 @@ import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { StackCards } from "@/components/ui/StackCards";
 import { HomeMembership } from "@/components/sections/Membership";
+import { onHold } from "@/lib/data/on-hold";
 import { packages, packageGoodToKnow, packageFine, type TreatmentPackage } from "@/lib/data/packages";
 
 /*
@@ -65,6 +66,8 @@ const NO_TOPIC_PHOTO: Record<string, number[]> = {
   dentures: [1, 2, 3],
   "teeth-whitening-treatment": [1, 2, 3],
   invisalign: [1, 2, 3],
+  "clear-aligners": [1, 2, 3],
+  "tooth-color-fillings": [1, 2, 3],
   "all-on-x-full-arch-restoration": [1, 2, 3],
   "full-mouth-reconstruction": [1, 2, 3],
   "worn-teeth-rehabilitation": [1, 2, 3, 4],
@@ -150,6 +153,8 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
           ) : null}
         </section>
 
+        {t.slug === "teeth-whitening-treatment" ? <KorSection /> : null}
+
         {rows.length ? (
           // Phones: the topics as cards that stack over one another as you scroll (the home page's card stack, Kia and
           // Ben, Dec 10). From 768px: full-width rows, photo and text in turn, exactly as before.
@@ -161,9 +166,8 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
         ) : null}
       </div>
 
-      {t.slug === "teeth-whitening-treatment" ? <KorSection /> : null}
       {t.slug === "reconstructive-dentistry" ? <ReconPhotos /> : null}
-      {PACKAGE_PAGE[t.slug] ? <PackageSection pkg={packages[PACKAGE_PAGE[t.slug]]} phone={settings.phone} phoneHref={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} /> : null}
+      {!onHold.packages && PACKAGE_PAGE[t.slug] ? <PackageSection pkg={packages[PACKAGE_PAGE[t.slug]]} phone={settings.phone} phoneHref={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} /> : null}
 
       {baImages.length && beforeAfter ? (
         <section id="before-after" aria-label={beforeAfter.heading} className="mt-8 scroll-mt-24 bg-mist py-12 md:mt-10 md:py-14">
@@ -369,7 +373,7 @@ const KOR_PHOTOS = [
 ];
 function KorSection() {
   return (
-    <section id="kor" aria-label="Tried whitening before? Try KöR" className="container-x scroll-mt-28 py-8 md:py-12">
+    <section id="kor" aria-label="Tried whitening before? Try KöR" className="scroll-mt-28 py-8 md:py-12">
       <div className="mx-auto max-w-[820px] text-center">
         <Display text="Tried Whitening Before? Try KöR." className="text-[30px] leading-[1.15] md:text-[44px]" statementClassName="md:text-[40px]!" />
         <p className="mt-5 text-[15px] leading-[1.8] md:text-[16.5px]">
@@ -382,9 +386,11 @@ function KorSection() {
           <img key={p.src} src={p.src} alt={p.alt} width={688} height={196} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)]" />
         ))}
       </div>
-      <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
-        KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.
-      </p>
+      {onHold.packages ? null : (
+        <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
+          KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.
+        </p>
+      )}
     </section>
   );
 }
@@ -444,6 +450,13 @@ function PackageSection({ pkg, phone, phoneHref }: { pkg: TreatmentPackage; phon
 /** Reconstructive Dentistry: Dr. Jiveh's own before and after photos (Katrin and Dr. Jiveh, Dec 18). */
 function ReconPhotos() {
   const [pair, before, after] = RECON_BA;
+  if (onHold.reconstructivePortraits)
+    return (
+      <section id="before-after-photos" aria-label="Before and after reconstructive dentistry" className="container-x scroll-mt-28 py-8 md:py-12">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={pair.src} alt={pair.alt} width={pair.width} height={pair.height} loading="lazy" className="mx-auto h-auto w-full max-w-[484px] rounded-[var(--radius-card)]" />
+      </section>
+    );
   return (
     <section id="before-after-photos" aria-label="Before and after reconstructive dentistry" className="container-x scroll-mt-28 py-8 md:py-12">
       <div className="mx-auto grid max-w-[1000px] items-start gap-6 md:grid-cols-2 md:gap-8">

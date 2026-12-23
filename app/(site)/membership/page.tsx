@@ -8,12 +8,15 @@ import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { CardSection } from "@/components/sections/Card";
+import { MembershipPlanCard } from "@/components/sections/Membership";
+import { PageReviews } from "@/components/sections/PageReviews";
 import { membership as m } from "@/lib/data/membership";
 
 /*
  * The membership page, word for word from the practice's "Jiveh Aesthetics Membership — Website Copy"
- * (Dec 16, 2026): hero, introduction, dentistry without the middleman, the two plans, the comparison,
- * what the membership is worth, which plan, founding member offer, how to join, questions, fine print.
+ * (Dec 16, 2026): hero, introduction, dentistry without the middleman, the two plans, which plan, founding
+ * member offer, how to join, questions, fine print. The copy's plan comparison and "What your membership is
+ * worth" are left out, as the practice asked in its review (Dec 18). The Google reviews close the page.
  */
 
 export const metadata: Metadata = pageMetadata(m.seo, "/membership/");
@@ -59,6 +62,15 @@ export default function MembershipPage() {
               ))}
             </ul>
           </div>
+        </div>
+      </CardSection>
+
+      <CardSection id="plans" label={p.chooseHeading}>
+        <Display text={p.chooseHeading} className={`text-center ${h2}`} />
+        <div className="mx-auto mt-10 grid max-w-[1040px] gap-6 md:grid-cols-2 md:gap-8">
+          {m.plans.map((plan, i) => (
+            <MembershipPlanCard key={plan.id} plan={plan} deep={i === 1} />
+          ))}
         </div>
       </CardSection>
 
@@ -116,6 +128,8 @@ export default function MembershipPage() {
           </p>
         </div>
       </section>
+
+      <PageReviews last />
     </>
   );
 }

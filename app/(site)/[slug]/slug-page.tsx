@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getContentPage, getContentPages, getHome, getShared, getSiteSettings, getTestimonials, getTreatment, getTreatments } from "@/lib/content";
+import { onHold, WEDDING_ON_HOLD_PATH, WEDDING_SLUG } from "@/lib/data/on-hold";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, treatmentSchema } from "@/lib/schema";
 import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
@@ -16,7 +17,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
   const [treatments, pages] = await Promise.all([getTreatments(), getContentPages()]);
-  return [...new Set([...treatments.map((t) => t.slug), ...pages.map((p) => p.slug)])].map((slug) => ({ slug }));
+  return [...new Set([...treatments.map((t) => t.slug), ...pages.map((p) => p.slug), WEDDING_SLUG])].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -28,14 +29,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 /* Service pages that also show the home page's Before and After gallery (same photos, heading and labels), placed
-   right after the page's main treatment content (its first details section): the cosmetic and reconstructive pages.
+   right after the page's main treatment content (its first details section): only some of the cosmetic pages.
    Not Dental Veneers, whose banner already shows these same photos, nor the general dentistry pages. */
-// No before and after slider on Dental Implants, Invisalign, All-on-X, Bridges, Dentures, Full Mouth Reconstruction and Worn Teeth Rehabilitation (Katrin, Dec 18, in the review chat).
+// No before and after slider on Dental Implants, Invisalign, Clear Aligners, All-on-X, Bridges, Dentures, Full Mouth Reconstruction and Worn Teeth Rehabilitation (Katrin, Dec 18, in the review chat).
 const beforeAfterPages = new Set([
   "cosmetic-dentistry",
   "teeth-whitening-treatment",
   "smile-makeovers",
-  "clear-aligners",
   // Reconstructive Dentistry and Dental Crowns lose the slider too (Katrin, Dec 18: the unnamed note after the reconstructive one, and "for dental crowns see above" about the bridge photo that is not a bridge).
 ]);
 
@@ -44,6 +44,8 @@ const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry",
 
 export default async function SlugPage(props: Props) {
   const { slug } = await props.params;
+  // Someone may already have this address. Temporary, so that no browser remembers it once the page is back.
+  if (onHold.packages && slug === WEDDING_SLUG) redirect(WEDDING_ON_HOLD_PATH);
   const [t, shared, settings, reviews, home] = await Promise.all([getTreatment(slug), getShared(), getSiteSettings(), getTestimonials(), getHome()]);
   if (!t) {
     const page = await getContentPage(slug);

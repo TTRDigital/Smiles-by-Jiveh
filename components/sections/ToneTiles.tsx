@@ -20,7 +20,8 @@ const cols = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" } a
  */
 export function ToneTiles({ cards, columns = 3, label }: { cards: Card[]; columns?: 2 | 3 | 4; label?: string }) {
   const n = Math.min(4, Math.max(2, cards.length === 4 ? 4 : columns)) as 2 | 3 | 4;
-  // One row only is staggered; with two or more rows (Dental Cleanings: 6 cards) the boxes line up (Katrin, Dec 18).
+  // One row only is staggered; with two or more rows (Dental Cleanings: 6 cards) the boxes line up and every title
+  // starts at the same height, however short the text under it is (Katrin, Dec 18).
   const stagger = n > 2 && cards.length <= n;
   return (
     <StackCards
@@ -40,7 +41,7 @@ export function ToneTiles({ cards, columns = 3, label }: { cards: Card[]; column
               <span aria-hidden="true" className={`font-display text-[20px] italic before:content-[attr(data-n)] ${t.num}`} data-n={String(i + 1).padStart(2, "0")} />
               {c.icon ? <Icon name={c.icon} className={`h-6 w-6 ${t.icon}`} strokeWidth={1.2} /> : null}
             </div>
-            <h3 className="mt-auto pt-10 text-[25px] leading-[1.15] md:pt-14 md:text-[30px]">{c.title}</h3>
+            <h3 className={`pt-10 text-[25px] leading-[1.15] md:pt-14 md:text-[30px] ${stagger ? "mt-auto" : ""}`}>{c.title}</h3>
             <span aria-hidden="true" className="mt-5 block h-px w-12 bg-ink/25" />
             {c.text ? <p className="mt-5 text-[14.5px] leading-[1.75] text-ink">{c.text}</p> : null}
             {c.href ? (

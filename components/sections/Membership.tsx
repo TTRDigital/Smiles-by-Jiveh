@@ -80,7 +80,7 @@ export function HomeMembership() {
         </p>
         <div className="mt-9 flex flex-col items-center gap-5">
           <Button href={m.phoneHref}>{h.mainButton}</Button>
-          <Link href="/membership/" className="inline-flex items-center gap-2 text-[14px] font-semibold text-teal underline-offset-4 hover:underline">
+          <Link href="/membership/#plans" className="inline-flex items-center gap-2 text-[14px] font-semibold text-teal underline-offset-4 hover:underline">
             {h.secondary}
             <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           </Link>

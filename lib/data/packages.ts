@@ -1,7 +1,7 @@
 /*
  * The two treatment packages from the practice's "Jiveh Aesthetics Specials" one-pager (Katrin, Dec 18, 2026, in
  * Slack). Words and prices as on the one-pager. The one-pager's offer dates are still blank ([START DATE] through
- * [END DATE]), so no dates are shown until the practice sends them.
+ * [END DATE]), so both packages stay off the site until the practice sends them (lib/data/on-hold.ts).
  */
 export type TreatmentPackage = {
   name: string;

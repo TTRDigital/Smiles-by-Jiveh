@@ -111,7 +111,7 @@ export const fallbackHome: HomeContent = {
   seo: {
     title: "Dentist in Royal Palm Beach, FL - Jiveh Aesthetics",
     description:
-      "Elevated dentistry, personalized care: cosmetic and restorative dentistry with Dr. Farokh Jiveh in Royal Palm Beach, serving Wellington and the Palm Beaches.",
+      "Jiveh Aesthetics, formerly Smiles By Jiveh: personalized cosmetic and restorative dentistry with Dr. Farokh Jiveh in Royal Palm Beach, serving Wellington.",
   },
 };
 

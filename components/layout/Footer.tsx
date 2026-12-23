@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
+import { FORMER_NAME } from "@/lib/site";
 import { FooterColumn } from "@/components/layout/FooterColumn";
 
 function Contact({ href, icon, children }: { href?: string; icon: React.ReactNode; children: React.ReactNode }) {
@@ -54,6 +55,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <div className="flex flex-col items-center gap-2 py-6 text-center text-[13px] text-muted md:flex-row md:justify-between">
           <p>
             {settings.copyright.replace("{year}", String(year))}{" "}
+            <span className="whitespace-nowrap">Formerly {FORMER_NAME}.</span>{" "}
             <Link href="/privacy-policy/" className="ml-1 text-ink underline decoration-teal/40 underline-offset-4 hover:text-teal hover:decoration-teal">
               Privacy Policy
             </Link>

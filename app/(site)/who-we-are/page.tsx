@@ -10,6 +10,7 @@ import { RichText } from "@/components/ui/RichText";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { richLength } from "@/lib/rich";
 import { CheckColumns } from "@/components/sections/CheckColumns";
+import { PageReviews } from "@/components/sections/PageReviews";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -61,14 +62,14 @@ export default async function WhoWeArePage() {
         </div>
       </section>
 
-      {/* Soft teal, not the dark band: the dark footer follows right after. */}
+      {/* Soft teal, not the dark band: only the reviews and then the dark footer follow. */}
       <section className="mt-20 bg-mist py-20 md:mt-28 md:py-28">
         <div className="container-x">
           <Display text={page.specialties.heading} className="text-center text-[32px] leading-[1.12] md:text-[50px]" statementClassName="md:text-[46px]!" />
           <div className="mt-12 md:mt-14 [&_li]:border-ink/10 [&_ul]:border-ink/10">
             <CheckColumns items={page.specialties.items} />
           </div>
-          <ul className="mt-14 grid grid-cols-2 gap-3 md:mt-20 md:gap-5 lg:grid-cols-4">
+          <ul className={`mt-14 grid grid-cols-2 gap-3 md:mt-20 md:gap-5 ${page.specialties.stats.length > 2 ? "lg:grid-cols-4" : "mx-auto max-w-[760px]"}`}>
             {page.specialties.stats.map((s) => (
               <li key={s.label} className="rounded-[var(--radius-card)] bg-white px-3 py-9 text-center shadow-[0_24px_50px_-40px_rgb(23_46_48/0.5)] md:py-12">
                 <p className="font-display text-[36px] font-light leading-none text-teal sm:text-[44px] md:text-[52px]">{fmt(s)}</p>
@@ -78,6 +79,8 @@ export default async function WhoWeArePage() {
           </ul>
         </div>
       </section>
+
+      <PageReviews last />
     </div>
   );
 }
