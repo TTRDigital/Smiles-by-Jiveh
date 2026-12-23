@@ -47,7 +47,8 @@ export async function sanityFetch<T>(query: string, params: Record<string, unkno
  * live smilesbyjiveh.com, which still says "Smiles By Jiveh", so the content stays as it is in Sanity and this site
  * swaps the name as it reads it. Slugs, ids and the smilesbyjiveh.com domain and email are untouched (no spaces).
  */
-const OLD_NAME = /smiles by jiveh(?! main form)/gi;
+// "formerly Smiles By Jiveh" keeps the old name.
+const OLD_NAME = /(?<!formerly )smiles by jiveh(?! main form)/gi;
 function renamePractice<T>(value: T): T {
   if (typeof value === "string") return value.replace(OLD_NAME, "Jiveh Aesthetics") as T;
   if (Array.isArray(value)) return value.map(renamePractice) as T;
