@@ -450,6 +450,13 @@ function PackageSection({ pkg, phone, phoneHref }: { pkg: TreatmentPackage; phon
 /** Reconstructive Dentistry: Dr. Jiveh's own before and after photos (Katrin and Dr. Jiveh, Dec 18). */
 function ReconPhotos() {
   const [pair, before, after] = RECON_BA;
+  if (onHold.reconstructivePortraits)
+    return (
+      <section id="before-after-photos" aria-label="Before and after reconstructive dentistry" className="container-x scroll-mt-28 py-8 md:py-12">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={pair.src} alt={pair.alt} width={pair.width} height={pair.height} loading="lazy" className="mx-auto h-auto w-full max-w-[484px] rounded-[var(--radius-card)]" />
+      </section>
+    );
   return (
     <section id="before-after-photos" aria-label="Before and after reconstructive dentistry" className="container-x scroll-mt-28 py-8 md:py-12">
       <div className="mx-auto grid max-w-[1000px] items-start gap-6 md:grid-cols-2 md:gap-8">
