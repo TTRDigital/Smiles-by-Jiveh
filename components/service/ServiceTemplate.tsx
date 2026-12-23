@@ -19,6 +19,7 @@ import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { StackCards } from "@/components/ui/StackCards";
 import { HomeMembership } from "@/components/sections/Membership";
+import { onHold } from "@/lib/data/on-hold";
 import { packages, packageGoodToKnow, packageFine, type TreatmentPackage } from "@/lib/data/packages";
 
 /*
@@ -166,7 +167,7 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
       </div>
 
       {t.slug === "reconstructive-dentistry" ? <ReconPhotos /> : null}
-      {PACKAGE_PAGE[t.slug] ? <PackageSection pkg={packages[PACKAGE_PAGE[t.slug]]} phone={settings.phone} phoneHref={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} /> : null}
+      {!onHold.packages && PACKAGE_PAGE[t.slug] ? <PackageSection pkg={packages[PACKAGE_PAGE[t.slug]]} phone={settings.phone} phoneHref={settings.phoneHref ?? `tel:${settings.phone.replace(/\D/g, "")}`} /> : null}
 
       {baImages.length && beforeAfter ? (
         <section id="before-after" aria-label={beforeAfter.heading} className="mt-8 scroll-mt-24 bg-mist py-12 md:mt-10 md:py-14">
@@ -385,9 +386,11 @@ function KorSection() {
           <img key={p.src} src={p.src} alt={p.alt} width={688} height={196} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)]" />
         ))}
       </div>
-      <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
-        KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.
-      </p>
+      {onHold.packages ? null : (
+        <p className="mx-auto mt-8 max-w-[820px] text-center text-[15px] leading-[1.8] md:text-[16.5px]">
+          KöR whitening is included in our <a href="/wedding-smile-package/" className="font-semibold text-teal underline-offset-4 hover:underline">Wedding Smile Package</a>.
+        </p>
+      )}
     </section>
   );
 }

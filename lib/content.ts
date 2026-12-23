@@ -6,6 +6,7 @@ import { merge } from "@/lib/merge";
 import { fallbackSettings, fallbackShared, fallbackTestimonials } from "@/lib/data/site";
 import { fallbackAbout, fallbackAppointment, fallbackDoctor, fallbackHome, fallbackInsurance, fallbackPrivacy } from "@/lib/data/pages";
 import { fallbackTreatments } from "@/lib/data/treatments";
+import { onHold, WEDDING_SLUG } from "@/lib/data/on-hold";
 import type {
   AboutContent,
   AppointmentContent,
@@ -83,8 +84,9 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       : item,
   );
   // Wedding Smile Package (client, Dec 18): under Cosmetic Dentistry, right after Teeth Whitening, even when the menu comes from Sanity.
-  const wedding = { label: "Wedding Smile Package", href: "/wedding-smile-package/" };
+  const wedding = { label: "Wedding Smile Package", href: `/${WEDDING_SLUG}/` };
   const withWedding = <T extends { href?: string; label: string }>(links: T[] | undefined): T[] | undefined => {
+    if (onHold.packages) return links?.filter((l) => l.href !== wedding.href);
     if (!links || links.some((l) => l.href === wedding.href)) return links;
     const at = links.findIndex((l) => l.href === "/teeth-whitening-treatment/");
     return at < 0 ? links : [...links.slice(0, at + 1), wedding as T, ...links.slice(at + 1)];
@@ -125,11 +127,14 @@ export const getFaqs = cache(async (): Promise<(Faq & { treatment?: string })[]>
 
 /* ---------- Treatments ---------- */
 
+// Leaves out the Wedding Smile page while the packages are on hold, so nothing lists or links to it (sitemap, related services).
+const shown = (treatments: Treatment[]) => (onHold.packages ? treatments.filter((t) => t.slug !== WEDDING_SLUG) : treatments);
+
 const TREATMENT = `{ "slug": slug.current, title, category, order, ${PAGE_HERO}, ${BLOCKS}, ${SEO} }`;
 
 export const getTreatments = cache(async (): Promise<Treatment[]> => {
   const cms = await sanityFetch<Partial<Treatment>[]>(`*[_type == "treatment" && defined(slug.current)] | order(order asc) ${TREATMENT}`, {}, ["treatment"]);
-  if (!cms?.length) return fallbackTreatments;
+  if (!cms?.length) return shown(fallbackTreatments);
   // CMS treatments merge over the matching built-in page; new CMS-only treatments are added.
   const bySlug = new Map(fallbackTreatments.map((t) => [t.slug, t]));
   const merged = cms.map((c) => {
@@ -138,7 +143,7 @@ export const getTreatments = cache(async (): Promise<Treatment[]> => {
   });
   const missing = fallbackTreatments.filter((f) => !cms.some((c) => c.slug === f.slug));
   // Half-filled content (drafts above all) is made safe to render: no page may crash on it (Dental Cleanings, Dec 9).
-  return [...merged, ...missing].map(safeTreatment).sort((a, b) => a.order - b.order);
+  return shown([...merged, ...missing]).map(safeTreatment).sort((a, b) => a.order - b.order);
 });
 
 export async function getTreatment(slug: string) {
