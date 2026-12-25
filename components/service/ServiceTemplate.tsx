@@ -21,7 +21,7 @@ import { StackCards } from "@/components/ui/StackCards";
 import { HomeMembership } from "@/components/sections/Membership";
 import { onHold } from "@/lib/data/on-hold";
 import { packages, packageGoodToKnow, packageFine, type TreatmentPackage } from "@/lib/data/packages";
-import { whiteningKorPhotosOnHold } from "@/lib/data/on-hold";
+import { fullMouthBannerOnHold, reconstructiveCloseUpOnHold, whiteningKorPhotosOnHold } from "@/lib/data/on-hold";
 
 /*
  * The service page template (TTR-4016 part 4). Same words and the live page's own photos; only layout and design are
@@ -78,8 +78,8 @@ const NO_TOPIC_PHOTO: Record<string, number[]> = {
   "reconstructive-dentistry": [1, 2, 3],
 };
 
-/** Photos from Dr. Jiveh (Slack, Dec 18) that replace a page's banner photo. */
-const HERO_PHOTO: Record<string, Img> = {
+/** Photos that replace a page's banner photo: Dr. Jiveh's own (Slack, Dec 18), or a live site photo while his is on hold (lib/data/on-hold.ts). */
+const HERO_PHOTO: Record<string, Img> = fullMouthBannerOnHold ? { "full-mouth-reconstruction": images.implantModel } : {
   "full-mouth-reconstruction": { src: "/images/farokh/full-mouth-smile.webp", alt: "Close-up of a patient's smile after full mouth reconstruction, with natural-looking, evenly shaped teeth", width: 1600, height: 1565 },
 };
 /** Pages that show a before and after pair from Dr. Jiveh under the topics. */
@@ -469,10 +469,13 @@ function PackageSection({ pkg, phone, phoneHref }: { pkg: TreatmentPackage; phon
   );
 }
 
-/** Reconstructive Dentistry: Dr. Jiveh's own before and after photos (Katrin and Dr. Jiveh, Dec 18). */
+/** Reconstructive Dentistry: Dr. Jiveh's own before and after photos (Katrin and Dr. Jiveh, Dec 18); each part has its switch in lib/data/on-hold.ts. */
 function ReconPhotos() {
   const [pair, before, after] = RECON_BA;
-  if (onHold.reconstructivePortraits)
+  const closeUp = !reconstructiveCloseUpOnHold;
+  const portraits = !onHold.reconstructivePortraits;
+  if (!closeUp && !portraits) return null;
+  if (!portraits)
     return (
       <section id="before-after-photos" aria-label="Before and after reconstructive dentistry" className="container-x scroll-mt-28 py-8 md:py-12">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -482,8 +485,10 @@ function ReconPhotos() {
   return (
     <section id="before-after-photos" aria-label="Before and after reconstructive dentistry" className="container-x scroll-mt-28 py-8 md:py-12">
       <div className="mx-auto grid max-w-[1000px] items-start gap-6 md:grid-cols-2 md:gap-8">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={pair.src} alt={pair.alt} width={pair.width} height={pair.height} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)] md:row-span-2" />
+        {closeUp ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={pair.src} alt={pair.alt} width={pair.width} height={pair.height} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)] md:row-span-2" />
+        ) : null}
         <figure className="m-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={before.src} alt={before.alt} width={before.width} height={before.height} loading="lazy" className="h-auto w-full rounded-[var(--radius-card)]" />

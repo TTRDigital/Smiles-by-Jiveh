@@ -20,6 +20,18 @@ export const onHold: Record<"packages" | "reconstructivePortraits" | "reviewNumb
  */
 export const whiteningKorPhotosOnHold: boolean = true;
 
+/**
+ * The before and after close-up on Reconstructive Dentistry. Its file is out of public/ meanwhile.
+ * To put it back, set this to false and: git checkout 792854c -- public/images/farokh/reconstructive-before-after.webp
+ */
+export const reconstructiveCloseUpOnHold: boolean = true;
+
+/**
+ * The close-up in the banner of Full Mouth Reconstruction; meanwhile the banner has the model photo of Dental Implants. Its file is out of public/.
+ * To put it back, set this to false and: git checkout 792854c -- public/images/farokh/full-mouth-smile.webp
+ */
+export const fullMouthBannerOnHold: boolean = true;
+
 /** The Wedding Smile page: while the packages are on hold, its address opens Cosmetic Dentistry. */
 export const WEDDING_SLUG = "wedding-smile-package";
 export const WEDDING_ON_HOLD_PATH = "/cosmetic-dentistry/";
