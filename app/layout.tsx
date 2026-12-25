@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   description: "Elevated dentistry and a personalized experience with Dr. Farokh Jiveh in Royal Palm Beach, FL.",
   applicationName: "Jiveh Aesthetics",
   formatDetection: { telephone: false, address: false, email: false },
-  // favicon-192.png is a 10 KB copy of favicon.png (154 KB), which every page used to download.
-  icons: { icon: [{ url: "/images/brand/favicon-192.png", type: "image/png", sizes: "192x192" }], apple: "/images/brand/favicon-192.png" },
+  // The practice's own J in a circle, the version its logo kit names for the browser tab (Katrin, Dec 21). The J is filled white, so it also shows on a dark tab.
+  icons: { icon: [{ url: "/images/brand/icon-jiveh-aesthetics-192.png", type: "image/png", sizes: "192x192" }], apple: "/images/brand/icon-jiveh-aesthetics-192.png" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f5ef" };

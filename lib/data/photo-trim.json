@@ -4,5 +4,5 @@
     "treatments/dental-crowns": [0, 0.026, 0.021, 0.021]
   },
   "_backdrops": "Photos whose own picture is white or very light at an edge (a studio backdrop, a bright wall or a white counter: part of the photo, not a margin; checked by eye, TTR-4036): the edge check notes a light strip on these instead of failing. Add a photo here only after looking at it.",
-  "backdrops": ["home/hero-team", "treatments/dentures", "treatments/clear-aligners", "treatments/dental-bridges", "treatments/root-canal"]
+  "backdrops": ["home/team-banner", "home/team-front-desk", "treatments/dentures", "treatments/clear-aligners", "treatments/dental-bridges", "treatments/root-canal"]
 }

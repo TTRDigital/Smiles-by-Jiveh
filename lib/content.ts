@@ -7,6 +7,9 @@ import { fallbackSettings, fallbackShared, fallbackTestimonials } from "@/lib/da
 import { fallbackAbout, fallbackAppointment, fallbackDoctor, fallbackHome, fallbackInsurance, fallbackPrivacy } from "@/lib/data/pages";
 import { fallbackTreatments } from "@/lib/data/treatments";
 import { onHold, WEDDING_SLUG } from "@/lib/data/on-hold";
+import { images } from "@/lib/data/images";
+import { equestrianEs } from "@/lib/data/communities";
+import { spanishEquestrianOnHold } from "@/lib/data/on-hold";
 import type {
   AboutContent,
   AppointmentContent,
@@ -50,6 +53,17 @@ const BLOCKS = `blocks[]{
 
 /* ---------- Settings ---------- */
 
+/** The menu and the footer without the Spanish Equestrian page while it is on hold, even when they come from Sanity. */
+function withoutHeldLinks<T extends Pick<SiteSettings, "nav" | "footerColumns">>(s: T): T {
+  if (!spanishEquestrianOnHold) return s;
+  const listed = <L extends { href: string }>(links: L[]) => links.filter((l) => l.href !== equestrianEs.path);
+  return {
+    ...s,
+    nav: listed(s.nav).map((n) => (n.children ? { ...n, children: listed(n.children) } : n)),
+    footerColumns: s.footerColumns.map((c) => ({ ...c, links: listed(c.links) })),
+  };
+}
+
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   const cms = await sanityFetch<Partial<SiteSettings>>(
     `*[_id == "siteSettings"][0]{
@@ -61,7 +75,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     {},
     ["siteSettings"],
   );
-  const s = merge(fallbackSettings, cms);
+  const s = withoutHeldLinks(merge(fallbackSettings, cms));
   // tel: link always follows the displayed phone number.
   const digits = s.phone.replace(/\D/g, "");
   const communityLinks = [
@@ -205,7 +219,9 @@ export const getHome = cache(async (): Promise<HomeContent> => {
     {},
     ["homePage"],
   );
-  return merge(fallbackHome, cms);
+  const home = merge(fallbackHome, cms);
+  // The banner takes the wide copy of the team photo (lib/data/replaced-photos.ts gives the closer one).
+  return home.hero.image.src === images.teamFrontDesk.src ? { ...home, hero: { ...home.hero, image: images.heroVideoPoster } } : home;
 });
 
 export const getAbout = cache(async (): Promise<AboutContent> => {
