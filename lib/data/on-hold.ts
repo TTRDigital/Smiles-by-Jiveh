@@ -32,6 +32,12 @@ export const reconstructiveCloseUpOnHold: boolean = true;
  */
 export const fullMouthBannerOnHold: boolean = true;
 
+/**
+ * The Spanish Equestrian page (equestrianEs in lib/data/communities.ts): its wording is still to be confirmed.
+ * Meanwhile nothing links to it or lists it, and its address opens the English page. To put it back, set this to false.
+ */
+export const spanishEquestrianOnHold: boolean = true;
+
 /** The Wedding Smile page: while the packages are on hold, its address opens Cosmetic Dentistry. */
 export const WEDDING_SLUG = "wedding-smile-package";
 export const WEDDING_ON_HOLD_PATH = "/cosmetic-dentistry/";

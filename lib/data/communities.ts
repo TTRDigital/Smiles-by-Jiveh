@@ -1,5 +1,6 @@
 import type { Img, Seo } from "@/lib/types";
-import { images } from "@/lib/data/images";
+import { images } from "./images.ts";
+import { spanishEquestrianOnHold } from "./on-hold.ts";
 
 /*
  * Community pages the practice asked for (Katrin, Dec 15, 2026): an Equestrian community page in English and
@@ -60,7 +61,7 @@ const emergency = { title: "Emergency care", text: "If a tooth is broken, painfu
 export const equestrian: CommunityPage = {
   path: "/equestrian-dentist-wellington/",
   lang: "en",
-  other: { path: "/es/dentista-ecuestre-wellington/", label: "Leer en español" },
+  other: spanishEquestrianOnHold ? undefined : { path: "/es/dentista-ecuestre-wellington/", label: "Leer en español" },
   eyebrow: "Wellington Equestrian Community",
   heading: "Dental Care for Wellington’s Equestrian Community",
   intro: [
