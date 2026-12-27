@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
-import { FORMER_NAME } from "@/lib/site";
+import { FORMER_NAME, LICENSE_LINE } from "@/lib/site";
 import { FooterColumn } from "@/components/layout/FooterColumn";
 
 function Contact({ href, icon, children }: { href?: string; icon: React.ReactNode; children: React.ReactNode }) {
@@ -59,6 +59,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             <Link href="/privacy-policy/" className="ml-1 text-ink underline decoration-teal/40 underline-offset-4 hover:text-teal hover:decoration-teal">
               Privacy Policy
             </Link>
+            <span className="mt-1 block md:text-left">{LICENSE_LINE}</span>
           </p>
           {settings.credit.href ? (
             <a href={settings.credit.href} target="_blank" rel="noopener" className="hover:text-teal hover:underline">
