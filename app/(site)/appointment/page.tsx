@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { Clock4, Mail, MapPin, Phone } from "lucide-react";
 import { getAppointment, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
+import { appointmentSafety } from "@/lib/data/safety";
 import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
 import { GhlFormEmbed } from "@/components/forms/GhlFormEmbed";
 import { Display } from "@/components/ui/Display";
+import { SafetyNoteBox } from "@/components/sections/SafetyNoteBox";
 import { PageReviews } from "@/components/sections/PageReviews";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,6 +42,7 @@ export default async function AppointmentPage() {
           <Display as="h1" text={page.heading} className="text-[length:min(40px,calc((100vw-40px)/8.6))] leading-[1.06] md:text-[60px]" statementClassName="md:text-[54px]!" />
           <span aria-hidden="true" className="mt-7 block h-px w-20 bg-sand" />
           {page.text ? <p className="mt-6 max-w-[620px] text-[15px] leading-[1.8] md:text-[16.5px]">{page.text}</p> : null}
+          <SafetyNoteBox note={appointmentSafety} className="mt-6 max-w-[620px]" />
           <div className={`mt-8 ${ghl ? "" : "rounded-[var(--radius-card)] bg-white p-3 shadow-[0_40px_80px_-50px_rgb(23_46_48/0.45)] sm:p-6 md:p-8"}`}>
             {ghl ? (
               // GoHighLevel's script takes the iframe out of the layout while the form loads, which used to collapse this card and

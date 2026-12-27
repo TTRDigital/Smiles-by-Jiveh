@@ -9,6 +9,7 @@ import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { CardSection } from "@/components/sections/Card";
+import { SafetyNoteBox } from "@/components/sections/SafetyNoteBox";
 import { PageReviews } from "@/components/sections/PageReviews";
 import { HomeCtaBand } from "@/components/home/HomeSections";
 import { images } from "@/lib/data/images";
@@ -50,11 +51,13 @@ export function Community({ page }: { page: CommunityPage }) {
             <Pill>{page.eyebrow}</Pill>
             <Display as="h1" text={page.heading} className="mt-6 text-[36px] leading-[1.08] md:text-[50px] lg:text-[58px] lg:leading-[1.05]" />
             <span aria-hidden="true" className="mt-8 block h-px w-20 bg-sand" />
+            {page.safety.first ? <SafetyNoteBox note={page.safety.note} className="mt-7" /> : null}
             <div className="mt-7 space-y-4 text-[15px] leading-[1.8] md:text-[16.5px]">
               {page.intro.map((t) => (
                 <p key={t.slice(0, 24)}>{t}</p>
               ))}
             </div>
+            {page.safety.first ? null : <SafetyNoteBox note={page.safety.note} className="mt-8" />}
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
               <Button href="/appointment/" bold className="w-full sm:w-auto">
                 {page.close.book}

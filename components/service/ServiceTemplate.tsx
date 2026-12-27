@@ -18,6 +18,8 @@ import { ProcessTimeline, ReviewsCard, WhyChooseUs, whyStats } from "@/component
 import { BeforeAfterCompare } from "@/components/service/BeforeAfterCompare";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { StackCards } from "@/components/ui/StackCards";
+import { SafetyNoteBox } from "@/components/sections/SafetyNoteBox";
+import { treatmentSafety } from "@/lib/data/safety";
 import { HomeMembership } from "@/components/sections/Membership";
 import { onHold } from "@/lib/data/on-hold";
 import { packages, packageGoodToKnow, packageFine, type TreatmentPackage } from "@/lib/data/packages";
@@ -139,6 +141,12 @@ export function ServiceTemplate({ t, shared, settings, reviews, beforeAfter, gal
   return (
     <>
       <ServiceHero t={t} photo={photo} pairs={heroPairs} pairsLabel={galleryText.heading} intro={intro} settings={settings} shared={shared} />
+
+      {treatmentSafety[t.slug] ? (
+        <div className="container-x pt-8 md:pt-12">
+          <SafetyNoteBox note={treatmentSafety[t.slug]} className="mx-auto max-w-[760px]" />
+        </div>
+      ) : null}
 
       {/* The intro in one centred column (no "on this page" list, Kia, Dec 10); then the topics, photo and text in turn. */}
       <div className="container-x">
