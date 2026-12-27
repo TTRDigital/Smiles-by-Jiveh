@@ -60,7 +60,7 @@ const enClose = {
   call: "Call Our Office",
 };
 
-const emergency = { title: "Emergency care", text: "If a tooth is broken, painful, or injured, call our office at (561) 798-9997. If you’ve had a hard blow to the head or jaw, have trouble breathing or swallowing, or have a swollen face with a fever, go to an emergency room or call 911.", href: callHref, link: "Call (561) 798-9997" };
+const emergency = { title: "Emergency care", text: "If a tooth is broken, painful, or injured, call our office at (561) 798-9997. If you have trouble breathing or swallowing, call 911. After a hard blow to the head or jaw, or if you have a swollen face with a fever, go to an emergency room first.", href: callHref, link: "Call (561) 798-9997" };
 
 export const equestrian: CommunityPage = {
   path: "/equestrian-dentist-wellington/",
@@ -70,7 +70,7 @@ export const equestrian: CommunityPage = {
   heading: "Dental Care for Wellington’s Equestrian Community",
   intro: [
     "For more than 25 years, Jiveh Aesthetics has cared for the riders, polo players, grooms and trainers who make Wellington one of the world’s great equestrian destinations. Dr. Farokh Jiveh and our team know that life in the saddle comes with its own risks and a demanding schedule. A fall, a kick or a stray mallet can turn into a dental emergency overnight, and in season there’s little time to spare. That’s why we offer prompt emergency care, along with general, periodontal and cosmetic dentistry, just minutes away in Royal Palm Beach.",
-    "We also make custom-fitted sports guards, which protect your teeth far better than store-bought guards and are comfortable enough to wear every time you ride. A sports guard isn’t proven to prevent a concussion, so always wear a riding helmet too. Whether you’re here for the winter circuit or all year, we’ll keep your smile ready for whatever the day brings.",
+    "We also make custom-fitted sports guards, which protect your teeth far better than store-bought guards and are comfortable enough to wear every time you ride. A sports guard isn’t proven to prevent a concussion. Always wear a riding helmet too. Whether you’re here for the winter circuit or all year, we’ll keep your smile ready for whatever the day brings.",
   ],
   safety: { note: equestrianSafety, first: true },
   photo: images.drJivehTreating,
@@ -110,7 +110,7 @@ export const equestrianEs: CommunityPage = {
     note: "Las páginas de cada servicio están en inglés.",
     items: [
       { title: "Atención dental", text: "Chequeos, limpiezas y el cuidado diario que mantiene su sonrisa sana, con el enfoque en prevenir enfermedades y conservar sus dientes naturales.", href: "/general-dentistry/", link: "Ver más" },
-      { title: "Atención de emergencias", text: "Si tiene un diente roto, con dolor o lesionado, llame a nuestra oficina al (561) 798-9997. Si recibió un golpe fuerte en la cabeza o la mandíbula, si le cuesta respirar o tragar, o si tiene la cara hinchada y fiebre, vaya a una sala de emergencias o llame al 911.", href: callHref, link: "Llame al (561) 798-9997" },
+      { title: "Atención de emergencias", text: "Si tiene un diente roto, con dolor o lesionado, llame a nuestra oficina al (561) 798-9997. Si le cuesta respirar o tragar, llame al 911. Después de un golpe fuerte en la cabeza o la mandíbula, o si tiene la cara hinchada y fiebre, vaya primero a una sala de emergencias.", href: callHref, link: "Llame al (561) 798-9997" },
       { title: "Atención periodontal", text: "Un enfoque integral y basado en la ciencia para la salud de las encías, que reduce la inflamación y ayuda a proteger su salud general.", href: "/gum-therapy/", link: "Ver más" },
       { title: "Odontología estética", text: "Sonrisas de aspecto natural con blanqueamiento, carillas de porcelana, diseño de sonrisa y más, adaptados a la salud y la función de su sonrisa.", href: "/cosmetic-dentistry/", link: "Ver más" },
     ],

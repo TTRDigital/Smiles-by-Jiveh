@@ -5,7 +5,7 @@ import { appointmentSafety, SAFETY_PHONE, treatmentSafety, type SafetyNote } fro
 import { fallbackSettings } from "../lib/data/site.ts";
 import { fallbackTreatments } from "../lib/data/treatments.ts";
 
-const words = (n: SafetyNote) => [n.heading, ...n.items.flatMap((i) => [i.title ?? "", i.text])].join(" ");
+const words = (n: SafetyNote) => [n.heading, ...n.items.flatMap((i) => [i.title ?? "", i.text].flat())].join(" ");
 
 test("the safety notes print the practice's own phone number", () => {
   assert.equal(SAFETY_PHONE, fallbackSettings.phone);
@@ -34,5 +34,6 @@ test("the Equestrian pages open with the head injury line, above everything abou
     assert.match(page.safety.note.items[0].title ?? "", /911/);
   }
   // The held Spanish page has the same points as the English one.
-  assert.equal(equestrianEs.safety.note.items.length, equestrian.safety.note.items.length);
+  const shape = (n: SafetyNote) => n.items.map((i) => (Array.isArray(i.text) ? i.text.length : 1));
+  assert.deepEqual(shape(equestrianEs.safety.note), shape(equestrian.safety.note));
 });
