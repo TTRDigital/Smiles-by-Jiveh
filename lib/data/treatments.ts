@@ -240,8 +240,6 @@ export const fallbackTreatments: Treatment[] = [
           { icon: "hand-point-right", title: "Support your long-term overall health and well-being." },
         ],
       },
-      { _type: "sharedBlock", kind: "whyChooseUs" },
-      { _type: "sharedBlock", kind: "process" },
       {
         _type: "splitBlock",
         heading: "Healthy gums. Healthy smile. Healthier you.",
@@ -251,6 +249,8 @@ export const fallbackTreatments: Treatment[] = [
         ctas: [{ label: "Schedule Your Preventive Care Consultation", href: "/appointment/" }],
         image: images.hygienistTreating,
       },
+      { _type: "sharedBlock", kind: "whyChooseUs" },
+      { _type: "sharedBlock", kind: "process" },
     ],
     seo: {
       title: "Dental Cleanings in Royal Palm Beach, FL - Jiveh Aesthetics",
@@ -1682,7 +1682,6 @@ export const fallbackTreatments: Treatment[] = [
       images: [images.baFullMouthGrid, images.baPortrait, images.baFrontTeeth],
     },
     blocks: [
-      { _type: "sharedBlock", kind: "process" },
       {
         _type: "detailsBlock",
         eyebrow: "Details",
@@ -1723,6 +1722,7 @@ export const fallbackTreatments: Treatment[] = [
         ],
       },
       { _type: "sharedBlock", kind: "whyChooseUs" },
+      { _type: "sharedBlock", kind: "process" },
       {
         _type: "faqBlock",
         eyebrow: "Common Questions",
