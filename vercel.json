@@ -157,6 +157,16 @@
       "source": "/dentures.html/",
       "destination": "/dentures/",
       "permanent": true
+    },
+    {
+      "source": "/general-dentistry.html",
+      "destination": "/general-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/general-dentistry.html/",
+      "destination": "/general-dentistry/",
+      "permanent": true
     }
   ],
   "headers": [
