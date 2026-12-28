@@ -297,6 +297,16 @@
       "source": "/laser-dental-treatment.html/",
       "destination": "/laser-dental-treatment/",
       "permanent": true
+    },
+    {
+      "source": "/reconstructive-dentistry.html",
+      "destination": "/reconstructive-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/reconstructive-dentistry.html/",
+      "destination": "/reconstructive-dentistry/",
+      "permanent": true
     }
   ],
   "headers": [
