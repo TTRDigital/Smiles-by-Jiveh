@@ -217,6 +217,16 @@
       "source": "/tooth-color-filling.html/",
       "destination": "/tooth-color-fillings/",
       "permanent": true
+    },
+    {
+      "source": "/all-on-4-teeth-in-a-day",
+      "destination": "/all-on-x-full-arch-restoration/",
+      "permanent": true
+    },
+    {
+      "source": "/all-on-4-teeth-in-a-day/",
+      "destination": "/all-on-x-full-arch-restoration/",
+      "permanent": true
     }
   ],
   "headers": [
