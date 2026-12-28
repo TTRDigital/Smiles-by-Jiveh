@@ -117,6 +117,16 @@
       "source": "/contact.html/",
       "destination": "/appointment/",
       "permanent": true
+    },
+    {
+      "source": "/dental-bridges.html",
+      "destination": "/dental-bridges/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-bridges.html/",
+      "destination": "/dental-bridges/",
+      "permanent": true
     }
   ],
   "headers": [
