@@ -107,6 +107,16 @@
       "source": "/worn-teeth-rehabilitation.html/",
       "destination": "/worn-teeth-rehabilitation/",
       "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/appointment/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html/",
+      "destination": "/appointment/",
+      "permanent": true
     }
   ],
   "headers": [
