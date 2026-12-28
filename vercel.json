@@ -177,6 +177,16 @@
       "source": "/invisalign.html/",
       "destination": "/invisalign/",
       "permanent": true
+    },
+    {
+      "source": "/oral-surgery.html",
+      "destination": "/oral-surgery/",
+      "permanent": true
+    },
+    {
+      "source": "/oral-surgery.html/",
+      "destination": "/oral-surgery/",
+      "permanent": true
     }
   ],
   "headers": [
