@@ -237,6 +237,16 @@
       "source": "/cosmetic-dentistry.html/",
       "destination": "/cosmetic-dentistry/",
       "permanent": true
+    },
+    {
+      "source": "/dental-cleanings.html",
+      "destination": "/dental-cleanings/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-cleanings.html/",
+      "destination": "/dental-cleanings/",
+      "permanent": true
     }
   ],
   "headers": [
