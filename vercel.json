@@ -127,6 +127,16 @@
       "source": "/dental-bridges.html/",
       "destination": "/dental-bridges/",
       "permanent": true
+    },
+    {
+      "source": "/dental-crowns.html",
+      "destination": "/dental-crowns/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-crowns.html/",
+      "destination": "/dental-crowns/",
+      "permanent": true
     }
   ],
   "headers": [
