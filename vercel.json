@@ -137,6 +137,16 @@
       "source": "/dental-crowns.html/",
       "destination": "/dental-crowns/",
       "permanent": true
+    },
+    {
+      "source": "/dental-implants.html",
+      "destination": "/dental-implants/",
+      "permanent": true
+    },
+    {
+      "source": "/dental-implants.html/",
+      "destination": "/dental-implants/",
+      "permanent": true
     }
   ],
   "headers": [
