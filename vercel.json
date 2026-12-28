@@ -267,6 +267,16 @@
       "source": "/dental-veneers.html/",
       "destination": "/dental-veneers/",
       "permanent": true
+    },
+    {
+      "source": "/full-mouth-reconstruction.html",
+      "destination": "/full-mouth-reconstruction/",
+      "permanent": true
+    },
+    {
+      "source": "/full-mouth-reconstruction.html/",
+      "destination": "/full-mouth-reconstruction/",
+      "permanent": true
     }
   ],
   "headers": [
