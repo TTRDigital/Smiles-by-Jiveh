@@ -167,6 +167,16 @@
       "source": "/general-dentistry.html/",
       "destination": "/general-dentistry/",
       "permanent": true
+    },
+    {
+      "source": "/invisalign.html",
+      "destination": "/invisalign/",
+      "permanent": true
+    },
+    {
+      "source": "/invisalign.html/",
+      "destination": "/invisalign/",
+      "permanent": true
     }
   ],
   "headers": [
