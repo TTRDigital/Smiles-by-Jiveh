@@ -97,6 +97,16 @@
       "source": "/all-on-4-teeth-in-a-day.html/",
       "destination": "/all-on-x-full-arch-restoration/",
       "permanent": true
+    },
+    {
+      "source": "/worn-teeth-rehabilitation.html",
+      "destination": "/worn-teeth-rehabilitation/",
+      "permanent": true
+    },
+    {
+      "source": "/worn-teeth-rehabilitation.html/",
+      "destination": "/worn-teeth-rehabilitation/",
+      "permanent": true
     }
   ],
   "headers": [
