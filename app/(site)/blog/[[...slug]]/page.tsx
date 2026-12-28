@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getPosts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PostArticle } from "@/components/blog/PostArticle";
+import { PageJsonLd } from "@/components/ui/JsonLd";
 
 /*
  * Blog: /blog/ lists the posts published in /cms > Blog posts, /blog/<url>/
@@ -46,29 +47,32 @@ export default async function BlogPage(props: PageProps<"/blog/[[...slug]]">) {
   }
 
   return (
-    <section className="container-x py-[25px]">
-      <div className="card px-5 py-10 md:p-[50px]">
-        <h1 className="text-[32px] leading-[1.2] md:text-[45px]">Blog</h1>
-        {posts.length ? (
-          <ul className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/blog/${p.slug}/`} className="group block">
-                  {p.image ? (
-                    <span className="relative block aspect-[16/10] overflow-hidden rounded-[15px]">
-                      <Image src={p.image.src} alt={p.image.alt || p.title} fill sizes="400px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                    </span>
-                  ) : null}
-                  <span className="mt-4 block font-display text-xl font-bold group-hover:text-teal-deep">{p.title}</span>
-                  {p.excerpt ? <span className="mt-2 block text-[15px] text-muted">{p.excerpt}</span> : null}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-6 text-[15px]">Articles are coming soon.</p>
-        )}
-      </div>
-    </section>
+    <>
+      <PageJsonLd path="/blog/" />
+        <section className="container-x py-[25px]">
+        <div className="card px-5 py-10 md:p-[50px]">
+          <h1 className="text-[32px] leading-[1.2] md:text-[45px]">Blog</h1>
+          {posts.length ? (
+            <ul className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {posts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}/`} className="group block">
+                    {p.image ? (
+                      <span className="relative block aspect-[16/10] overflow-hidden rounded-[15px]">
+                        <Image src={p.image.src} alt={p.image.alt || p.title} fill sizes="400px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                      </span>
+                    ) : null}
+                    <span className="mt-4 block font-display text-xl font-bold group-hover:text-teal-deep">{p.title}</span>
+                    {p.excerpt ? <span className="mt-2 block text-[15px] text-muted">{p.excerpt}</span> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-6 text-[15px]">Articles are coming soon.</p>
+          )}
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import { breadcrumbSchema, contentPageSchema } from "@/lib/schema";
 import type { ContentPage } from "@/lib/types";
-import { JsonLd, parseSchemaText } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd, parseSchemaText } from "@/components/ui/JsonLd";
 import { SanityPageLayout } from "@/components/pages/SanityPageLayout";
 
 // Never on this site: review or rating markup. Removed from the CMS text wherever it sits.
@@ -32,6 +32,7 @@ export function ContentPageArticle({ page }: { page: ContentPage }) {
   const schemas = custom?.length ? custom : [contentPageSchema(page, path)];
   return (
     <>
+      <PageJsonLd path={path} />
       {schemas.map((data, i) => (
         <JsonLd key={i} data={data} />
       ))}

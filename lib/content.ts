@@ -1,7 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { sanityFetch } from "@/lib/sanity/fetch";
-import { merge } from "@/lib/merge";
+import { merge as mergeOver } from "@/lib/merge";
+import { fillMissingAlt } from "@/lib/seo-overrides";
 import { fallbackSettings, fallbackShared, fallbackTestimonials } from "@/lib/data/site";
 import { fallbackAbout, fallbackAppointment, fallbackDoctor, fallbackHome, fallbackInsurance, fallbackPrivacy } from "@/lib/data/pages";
 import { fallbackTreatments } from "@/lib/data/treatments";
@@ -20,6 +21,9 @@ import type {
   Testimonial,
   Treatment,
 } from "@/lib/types";
+
+/** CMS content over the built-in content, then alt text from seo/overrides.json on pictures that have none (an empty file changes nothing). */
+const merge = <T,>(fallback: T, cms: unknown): T => fillMissingAlt(mergeOver(fallback, cms));
 
 /* ==========================================================================
    Content layer
@@ -103,7 +107,7 @@ export const getTreatments = cache(async (): Promise<Treatment[]> => {
     return base ? merge(base, c) : merge({ ...fallbackTreatments[0], blocks: [], slug: c.slug ?? "" }, c);
   });
   const missing = fallbackTreatments.filter((f) => !cms.some((c) => c.slug === f.slug));
-  return [...merged, ...missing].sort((a, b) => a.order - b.order);
+  return fillMissingAlt([...merged, ...missing].sort((a, b) => a.order - b.order));
 });
 
 export async function getTreatment(slug: string) {
@@ -118,7 +122,7 @@ export const getPosts = cache(async (): Promise<Post[]> => {
     {},
     ["post"],
   );
-  return cms ?? [];
+  return fillMissingAlt(cms ?? []);
 });
 
 /* ---------- New pages (Sanity type "page", shown at /<slug>/) ---------- */
