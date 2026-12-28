@@ -30,7 +30,7 @@ Next.js 16 (App Router, static export) + Sanity Studio embedded at `/cms`, Tailw
 
 `npm run build` writes the whole site to `out/`: HTML pages, `_next/` scripts, `_img/` WebP photos, `api/lead.php` (the form) and `.htaccess` (redirects, security headers, caching). Upload the **contents** of `out/` into `public_html`.
 
-Automatic deploys (`.github/workflows/deploy-siteground.yml`) build and upload over FTPS on every push to `main` (and the development branch), when Sanity publishes, and from Actions > "Deploy to SiteGround" > Run workflow. Only changed files are uploaded. The upload is skipped until the FTP secrets exist; every run keeps a zip of the site as an artifact.
+The site is served by Vercel now. The old SiteGround upload job (`.github/workflows/deploy-siteground.yml`) was removed on Dec 28, 2026 (TTR-5687); it is in the git history if it is ever needed again.
 
 | Secret / variable | Value |
 |---|---|
