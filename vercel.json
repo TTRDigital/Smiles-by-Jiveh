@@ -187,6 +187,16 @@
       "source": "/oral-surgery.html/",
       "destination": "/oral-surgery/",
       "permanent": true
+    },
+    {
+      "source": "/sleep-apnea-treatment.html",
+      "destination": "/sleep-apnea-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/sleep-apnea-treatment.html/",
+      "destination": "/sleep-apnea-treatment/",
+      "permanent": true
     }
   ],
   "headers": [
