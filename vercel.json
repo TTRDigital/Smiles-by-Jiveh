@@ -307,6 +307,16 @@
       "source": "/reconstructive-dentistry.html/",
       "destination": "/reconstructive-dentistry/",
       "permanent": true
+    },
+    {
+      "source": "/sedation-dentistry.html",
+      "destination": "/sedation-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/sedation-dentistry.html/",
+      "destination": "/sedation-dentistry/",
+      "permanent": true
     }
   ],
   "headers": [
