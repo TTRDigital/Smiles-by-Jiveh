@@ -227,6 +227,16 @@
       "source": "/all-on-4-teeth-in-a-day/",
       "destination": "/all-on-x-full-arch-restoration/",
       "permanent": true
+    },
+    {
+      "source": "/cosmetic-dentistry.html",
+      "destination": "/cosmetic-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/cosmetic-dentistry.html/",
+      "destination": "/cosmetic-dentistry/",
+      "permanent": true
     }
   ],
   "headers": [
