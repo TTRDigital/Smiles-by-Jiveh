@@ -87,6 +87,16 @@
       "source": "/smiles-makeovers.html/",
       "destination": "/smile-makeovers/",
       "permanent": true
+    },
+    {
+      "source": "/all-on-4-teeth-in-a-day.html",
+      "destination": "/all-on-x-full-arch-restoration/",
+      "permanent": true
+    },
+    {
+      "source": "/all-on-4-teeth-in-a-day.html/",
+      "destination": "/all-on-x-full-arch-restoration/",
+      "permanent": true
     }
   ],
   "headers": [
