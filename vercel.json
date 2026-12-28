@@ -197,6 +197,16 @@
       "source": "/sleep-apnea-treatment.html/",
       "destination": "/sleep-apnea-treatment/",
       "permanent": true
+    },
+    {
+      "source": "/teeth-whitening.html",
+      "destination": "/teeth-whitening-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/teeth-whitening.html/",
+      "destination": "/teeth-whitening-treatment/",
+      "permanent": true
     }
   ],
   "headers": [
