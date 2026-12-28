@@ -277,6 +277,16 @@
       "source": "/full-mouth-reconstruction.html/",
       "destination": "/full-mouth-reconstruction/",
       "permanent": true
+    },
+    {
+      "source": "/gum-therapy.html",
+      "destination": "/gum-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/gum-therapy.html/",
+      "destination": "/gum-therapy/",
+      "permanent": true
     }
   ],
   "headers": [
