@@ -287,6 +287,16 @@
       "source": "/gum-therapy.html/",
       "destination": "/gum-therapy/",
       "permanent": true
+    },
+    {
+      "source": "/laser-dental-treatment.html",
+      "destination": "/laser-dental-treatment/",
+      "permanent": true
+    },
+    {
+      "source": "/laser-dental-treatment.html/",
+      "destination": "/laser-dental-treatment/",
+      "permanent": true
     }
   ],
   "headers": [
