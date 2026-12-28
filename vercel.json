@@ -207,6 +207,16 @@
       "source": "/teeth-whitening.html/",
       "destination": "/teeth-whitening-treatment/",
       "permanent": true
+    },
+    {
+      "source": "/tooth-color-filling.html",
+      "destination": "/tooth-color-fillings/",
+      "permanent": true
+    },
+    {
+      "source": "/tooth-color-filling.html/",
+      "destination": "/tooth-color-fillings/",
+      "permanent": true
     }
   ],
   "headers": [
