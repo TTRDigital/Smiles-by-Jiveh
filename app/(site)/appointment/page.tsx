@@ -5,7 +5,7 @@ import { getAppointment, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { appointmentSafety } from "@/lib/data/safety";
 import { breadcrumbSchema } from "@/lib/schema";
-import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
 import { GhlFormEmbed } from "@/components/forms/GhlFormEmbed";
 import { Display } from "@/components/ui/Display";
@@ -35,6 +35,7 @@ export default async function AppointmentPage() {
   return (
     <>
       <section className="container-x grid gap-8 pb-24 pt-8 md:pt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+        <PageJsonLd path="/appointment/" />
         <SeoSchema seo={page.seo} />
         <JsonLd data={breadcrumbSchema([{ name: "Book An Appointment", path: "/appointment/" }])} />
         <div className="self-start">

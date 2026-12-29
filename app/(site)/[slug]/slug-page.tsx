@@ -4,7 +4,7 @@ import { getContentPage, getContentPages, getHome, getShared, getSiteSettings, g
 import { onHold, WEDDING_ON_HOLD_PATH, WEDDING_SLUG } from "@/lib/data/on-hold";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, treatmentSchema } from "@/lib/schema";
-import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { ContentPageArticle } from "@/components/pages/ContentPageArticle";
 import { ServiceTemplate } from "@/components/service/ServiceTemplate";
 
@@ -67,6 +67,8 @@ export default async function SlugPage(props: Props) {
       <SeoSchema seo={t.seo} fallback={treatmentSchema(t, path)} />
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <ServiceTemplate t={t} shared={shared} settings={settings} reviews={reviews} beforeAfter={ba} galleryText={home.beforeAfter} ctaBand={home.ctaBand} />
+      {/* Last, so the ids React gives the parts above stay as they were. */}
+      <PageJsonLd path={path} />
     </>
   );
 }

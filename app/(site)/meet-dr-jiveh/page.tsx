@@ -4,7 +4,7 @@ import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { getDoctor, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, doctorSchema } from "@/lib/schema";
-import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Display } from "@/components/ui/Display";
 import { Pill } from "@/components/ui/Pill";
@@ -23,6 +23,7 @@ export default async function MeetDrJivehPage() {
   const [page, settings] = await Promise.all([getDoctor(), getSiteSettings()]);
   return (
     <div>
+      <PageJsonLd path="/meet-dr-jiveh/" />
       <SeoSchema seo={page.seo} fallback={doctorSchema(settings)} />
       <JsonLd data={breadcrumbSchema([{ name: "Meet Dr. Jiveh", path: "/meet-dr-jiveh/" }])} />
       <section className="container-x grid items-center gap-10 pb-16 pt-8 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-16 md:pb-24 md:pt-14 lg:gap-24">

@@ -3,7 +3,7 @@ import { getHome, getShared, getSiteSettings, getTestimonials } from "@/lib/cont
 import { pageMetadata } from "@/lib/seo";
 import { HomeAbout, HomeApproach, HomeBeforeAfter, HomeContact, HomeCtaBand, HomeDoctor, HomeHero, HomeIntro, HomeServices } from "@/components/home/HomeSections";
 import { Process } from "@/components/sections/SharedSections";
-import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { websiteSchema } from "@/lib/schema";
 import { Display } from "@/components/ui/Display";
 import { Pill } from "@/components/ui/Pill";
@@ -19,6 +19,7 @@ export default async function HomePage() {
   const [home, settings, reviews, shared] = await Promise.all([getHome(), getSiteSettings(), getTestimonials(), getShared()]);
   return (
     <>
+      <PageJsonLd path="/" />
       <JsonLd data={websiteSchema(settings)} />
       <SeoSchema seo={home.seo} />
       <HomeHero hero={home.hero} />
