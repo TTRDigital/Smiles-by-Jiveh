@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
-import { JsonLd } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd } from "@/components/ui/JsonLd";
 import { Display } from "@/components/ui/Display";
 import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
@@ -27,6 +27,7 @@ export default function MembershipPage() {
   const p = m.page;
   return (
     <>
+      <PageJsonLd path="/membership/" />
       <JsonLd data={breadcrumbSchema([{ name: p.heading, path: "/membership/" }])} />
       <JsonLd data={faqSchema(p.faqs)} />
 

@@ -5,6 +5,7 @@ Next.js 16 (App Router, static export) + Sanity Studio embedded at `/cms`, Tailw
 - **Content:** everything is editable in `/cms`. Until Sanity has content (or a field is left empty), the site shows the built-in content from `lib/data`, so it never breaks.
 - **Forms:** `/appointment/` and the home page "Contact Us" section embed the practice's GoHighLevel form ("Smiles by Jiveh Main Form", `o5N2Cg1KTnReA0wS8Jh2`), so every request goes straight into GoHighLevel; nothing else to set up. Typing `off` as the form ID in `/cms` shows the website's own form instead, which posts to `/api/lead.php` (PHP on SiteGround) and on to a GoHighLevel inbound webhook (`GHL_WEBHOOK_URL`); without that webhook it asks the visitor to call (it never shows a false "thank you").
 - **Reviews:** the same Elfsight Google reviews widget as the old site (ID in Site settings). Clear the ID to show the reviews stored in `/cms` instead.
+- **SEO fields outside the CMS:** `seo/overrides.json` can hold a page's title, description, canonical, structured data and missing alt text, by page address; it wins over the CMS and the built-in content (`lib/seo-overrides.ts`). TTR OS writes it by pull request. To go back to the page's own fields, take its entry out.
 
 ## Design
 
@@ -53,7 +54,7 @@ Premium and minimal: a full-screen film banner, generous ivory space, small-caps
 
 `npm run build` writes the whole site to `out/`: HTML pages, `_next/` scripts, `_img/` WebP photos, `api/lead.php` (the form) and `.htaccess` (redirects, security headers, caching). Upload the **contents** of `out/` into `public_html`.
 
-Automatic deploys (`.github/workflows/deploy-siteground.yml`) build and upload over FTPS on every push to `main` (and the development branch), when Sanity publishes, and from Actions > "Deploy to SiteGround" > Run workflow. Only changed files are uploaded. The upload is skipped until the FTP secrets exist; every run keeps a zip of the site as an artifact.
+The site is served by Vercel now. The old SiteGround upload job (`.github/workflows/deploy-siteground.yml`) was removed on Dec 28, 2026 (TTR-5687); it is in the git history if it is ever needed again.
 
 | Secret / variable | Value |
 |---|---|
