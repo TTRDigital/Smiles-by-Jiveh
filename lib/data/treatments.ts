@@ -129,6 +129,18 @@ export const fallbackTreatments: Treatment[] = [
       },
       {
         _type: "splitBlock",
+        heading: "Healthy smiles begin with exceptional preventive care.",
+        text: rich(
+          "Whether you are due for a routine dental examination or require restorative treatment, we invite you to experience comprehensive dentistry that is personalized, thoughtful, and designed for lasting health.",
+        ),
+        ctas: [
+          { label: "Book An Appointment", href: "/appointment/" },
+          { label: "(561) 798-9997", href: "tel:5617989997" },
+        ],
+        image: images.generalCta,
+      },
+      {
+        _type: "splitBlock",
         heading: "Why Patients Choose Jiveh Aesthetics",
         items: [
           { icon: "check-circle", title: "Personalized Care", text: "Every treatment plan is customized around your individual needs, goals, and long-term health." },
@@ -146,18 +158,6 @@ export const fallbackTreatments: Treatment[] = [
         image: images.generalHero,
       },
       { _type: "sharedBlock", kind: "process", hideButtons: true },
-      {
-        _type: "splitBlock",
-        heading: "Healthy smiles begin with exceptional preventive care.",
-        text: rich(
-          "Whether you are due for a routine dental examination or require restorative treatment, we invite you to experience comprehensive dentistry that is personalized, thoughtful, and designed for lasting health.",
-        ),
-        ctas: [
-          { label: "Book An Appointment", href: "/appointment/" },
-          { label: "(561) 798-9997", href: "tel:5617989997" },
-        ],
-        image: images.generalCta,
-      },
     ],
     seo: {
       title: "General Dentistry in Royal Palm Beach, FL - Jiveh Aesthetics",
@@ -240,8 +240,6 @@ export const fallbackTreatments: Treatment[] = [
           { icon: "hand-point-right", title: "Support your long-term overall health and well-being." },
         ],
       },
-      { _type: "sharedBlock", kind: "whyChooseUs" },
-      { _type: "sharedBlock", kind: "process" },
       {
         _type: "splitBlock",
         heading: "Healthy gums. Healthy smile. Healthier you.",
@@ -251,6 +249,8 @@ export const fallbackTreatments: Treatment[] = [
         ctas: [{ label: "Schedule Your Preventive Care Consultation", href: "/appointment/" }],
         image: images.hygienistTreating,
       },
+      { _type: "sharedBlock", kind: "whyChooseUs" },
+      { _type: "sharedBlock", kind: "process" },
     ],
     seo: {
       title: "Dental Cleanings in Royal Palm Beach, FL - Jiveh Aesthetics",
@@ -774,6 +774,18 @@ export const fallbackTreatments: Treatment[] = [
           },
         ],
       },
+      {
+        _type: "splitBlock",
+        heading: "Healthy smiles begin with exceptional preventive care.",
+        text: rich(
+          "Whether you are due for a routine dental examination or require restorative treatment, we invite you to experience comprehensive dentistry that is personalized, thoughtful, and designed for lasting health.",
+        ),
+        ctas: [
+          { label: "Book An Appointment", href: "/appointment/" },
+          { label: "(561) 798-9997", href: "tel:5617989997" },
+        ],
+        image: images.cosmeticCta,
+      },
       { _type: "sharedBlock", kind: "whyChooseUs" },
       { _type: "sharedBlock", kind: "process" },
       {
@@ -800,18 +812,6 @@ export const fallbackTreatments: Treatment[] = [
           },
           { question: "Do you offer a guarantee?", answer: "Yes — our Satisfaction Guarantee covers our treatments as long as you follow our aftercare recommendations." },
         ],
-      },
-      {
-        _type: "splitBlock",
-        heading: "Healthy smiles begin with exceptional preventive care.",
-        text: rich(
-          "Whether you are due for a routine dental examination or require restorative treatment, we invite you to experience comprehensive dentistry that is personalized, thoughtful, and designed for lasting health.",
-        ),
-        ctas: [
-          { label: "Book An Appointment", href: "/appointment/" },
-          { label: "(561) 798-9997", href: "tel:5617989997" },
-        ],
-        image: images.cosmeticCta,
       },
     ],
     seo: {
@@ -1682,7 +1682,6 @@ export const fallbackTreatments: Treatment[] = [
       images: [images.baFullMouthGrid, images.baPortrait, images.baFrontTeeth],
     },
     blocks: [
-      { _type: "sharedBlock", kind: "process" },
       {
         _type: "detailsBlock",
         eyebrow: "Details",
@@ -1723,6 +1722,7 @@ export const fallbackTreatments: Treatment[] = [
         ],
       },
       { _type: "sharedBlock", kind: "whyChooseUs" },
+      { _type: "sharedBlock", kind: "process" },
       {
         _type: "faqBlock",
         eyebrow: "Common Questions",
