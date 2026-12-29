@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getContentPage, getContentPages, getShared, getSiteSettings, getTestimonials, getTreatment, getTreatments } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, treatmentSchema } from "@/lib/schema";
-import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Blocks } from "@/components/sections/Blocks";
 import { ContentPageArticle } from "@/components/pages/ContentPageArticle";
@@ -53,6 +53,8 @@ export default async function SlugPage(props: Props) {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero hero={t.hero} />
       <Blocks blocks={t.blocks} shared={shared} settings={settings} reviews={reviews} />
+      {/* Last, so the ids React gives the parts above stay as they were. */}
+      <PageJsonLd path={path} />
     </>
   );
 }

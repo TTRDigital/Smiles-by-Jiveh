@@ -3,7 +3,7 @@ import { Clock4, Mail, MapPin, Phone } from "lucide-react";
 import { getAppointment, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
-import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
 import { GhlFormEmbed } from "@/components/forms/GhlFormEmbed";
 
@@ -29,6 +29,7 @@ export default async function AppointmentPage() {
   const ghl = page.ghlFormId && page.ghlFormId.toLowerCase() !== "off" ? page.ghlFormId.trim() : "";
   return (
     <section className="container-x grid gap-5 py-[25px] lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]">
+      <PageJsonLd path="/appointment/" />
       <SeoSchema seo={page.seo} />
       <JsonLd data={breadcrumbSchema([{ name: "Book An Appointment", path: "/appointment/" }])} />
       <div className="card self-start px-5 py-8 md:p-[30px]">
