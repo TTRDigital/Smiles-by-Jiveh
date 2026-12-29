@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
   // /api/ routes answer without the slash (TTR OS calls /api/revalidate).
   skipTrailingSlashRedirect: onVercel,
   poweredByHeader: false,
+  experimental: {
+    // The site's CSS (about 12 KB) goes in the page itself instead of two files the browser must fetch before it can paint
+    // (PageSpeed: "Stop styles and scripts from holding up the page"; TTR-5687). Same styles, nothing on screen changes.
+    inlineCss: true,
+  },
   images: {
     loader: "custom",
     loaderFile: "./lib/image-loader.ts",

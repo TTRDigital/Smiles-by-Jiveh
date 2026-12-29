@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getAbout } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
-import { JsonLd, SeoSchema } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Display } from "@/components/ui/Display";
 import { Pill } from "@/components/ui/Pill";
@@ -25,6 +25,7 @@ export default async function WhoWeArePage() {
   const page = await getAbout();
   return (
     <div>
+      <PageJsonLd path="/who-we-are/" />
       <SeoSchema seo={page.seo} />
       <JsonLd data={breadcrumbSchema([{ name: "Who We Are", path: "/who-we-are/" }])} />
       <section className="container-x grid items-center gap-10 pb-16 pt-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16 md:pb-24 md:pt-14 lg:gap-20">

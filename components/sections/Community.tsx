@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
-import { JsonLd } from "@/components/ui/JsonLd";
+import { JsonLd, PageJsonLd } from "@/components/ui/JsonLd";
 import { Display } from "@/components/ui/Display";
 import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
@@ -36,6 +36,7 @@ export function Community({ page }: { page: CommunityPage }) {
   return (
     // "contents" keeps the wrapper out of the layout; lang marks the Spanish page for screen readers and search.
     <div lang={page.lang === "es" ? "es" : undefined} className="contents">
+      <PageJsonLd path={page.path} />
       <JsonLd data={breadcrumbSchema([{ name: page.breadcrumb, path: page.path }])} />
 
       <section className="container-x pb-14 pt-6 md:pb-20 md:pt-14">

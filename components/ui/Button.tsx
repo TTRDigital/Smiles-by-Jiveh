@@ -16,6 +16,15 @@ const styles: Record<Variant, string> = {
   ghost: "border border-teal/25 bg-paper/70 text-ink hover:border-teal hover:text-teal-deep",
 };
 
+/** Link words that say nothing alone (Lighthouse "Links do not have descriptive text", the phone SEO score; TTR-5687). */
+const GENERIC = /^(learn more|read more|more|click here|here|go|start|continue|details|more info)$/i;
+/** For a generic label: hidden words for screen readers and search engines naming where the link goes ("appointment"). Nothing changes on screen. */
+function where(label: ReactNode, href: string): string | null {
+  if (typeof label !== "string" || !GENERIC.test(label.trim()) || /^(https?:|tel:|mailto:)/.test(href)) return null;
+  const seg = href.split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop() || "";
+  return seg ? ` about ${seg.replace(/-/g, " ")}` : " about Jiveh Aesthetics";
+}
+
 /** Pill buttons: small tracked capitals, small arrow. External and tel: links render as plain anchors. */
 export function Button({
   href,
@@ -37,9 +46,11 @@ export function Button({
   const cls = `group/btn inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full px-7 py-4 text-center text-[0.75rem] uppercase leading-tight tracking-[0.1em] sm:tracking-[0.16em] transition-[background-color,color,border-color,box-shadow] duration-300 ${
     bold ? "font-extrabold" : "font-bold"
   } ${styles[variant]} ${className}`;
+  const hidden = where(children, href);
   const inner = (
     <>
       {children}
+      {hidden ? <span className="sr-only">{hidden}</span> : null}
       {arrow ? (
         <ArrowUpRight
           className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"

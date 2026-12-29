@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getPrivacy } from "@/lib/content";
-import { SeoSchema } from "@/components/ui/JsonLd";
+import { PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { isPlaceholder } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
 import { RichText } from "@/components/ui/RichText";
@@ -13,6 +13,7 @@ export default async function PrivacyPage() {
   const page = await getPrivacy();
   return (
     <section className="container-x pb-24 pt-10 md:pb-32 md:pt-16">
+      <PageJsonLd path="/privacy-policy/" />
       <SeoSchema seo={page.seo} />
       <div className="mx-auto max-w-[860px]">
         <h1 className="text-[40px] leading-[1.06] md:text-[60px]">{page.heading}</h1>
