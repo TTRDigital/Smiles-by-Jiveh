@@ -36,7 +36,7 @@ const theme = buildLegacyTheme({
 
 export default defineConfig({
   name: "smiles-by-jiveh",
-  title: "Smiles By Jiveh",
+  title: "Jiveh Aesthetics",
   basePath: "/cms",
   projectId,
   dataset,

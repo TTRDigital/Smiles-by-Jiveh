@@ -1,4 +1,4 @@
-/** The script "J" from the Smiles By Jiveh logo, for the studio's top bar. */
+/** The script "J" from the Jiveh Aesthetics logo, for the studio's top bar. */
 export function StudioIcon() {
   return (
     <svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true">

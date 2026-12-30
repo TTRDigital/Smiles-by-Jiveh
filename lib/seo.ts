@@ -3,17 +3,20 @@ import type { Img, Seo } from "@/lib/types";
 import { images } from "@/lib/data/images";
 import { overrideFor } from "@/lib/seo-overrides";
 
-const SITE_NAME = "Smiles By Jiveh";
+const SITE_NAME = "Jiveh Aesthetics";
 
 /**
- * One place for title, description, canonical, Open Graph and Twitter tags. Titles name the service and the town ("Service in Royal Palm Beach, FL - Smiles By Jiveh"), 50 to 60 characters.
+ * One place for title, description, canonical, Open Graph and Twitter tags. Titles name the service and the town ("Service in Royal Palm Beach, FL - Jiveh Aesthetics"), 50 to 60 characters.
  * What seo/overrides.json holds for the page wins over the page's own.
  */
 export function pageMetadata(own: Seo, path: string, fallbackImage?: Img): Metadata {
   const override = overrideFor(path);
   const seo = { ...own, title: override.title || own.title, description: override.description || own.description };
   const canonical = override.canonical || path;
-  const image = seo.image ?? fallbackImage ?? images.heroVideoPoster;
+  // A page without a photo of its own shares the Jiveh Aesthetics logo (the rebrand, Jan 4, 2027).
+  const photo = seo.image ?? fallbackImage ?? images.shareLogo;
+  // The home banner's photo is too wide for a link preview: the logo stands in for it.
+  const image = photo.src === images.heroVideoPoster.src ? images.shareLogo : photo;
   const og = { url: image.src, width: image.width, height: image.height, alt: image.alt };
   return {
     title: { absolute: seo.title },

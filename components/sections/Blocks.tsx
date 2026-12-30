@@ -1,12 +1,12 @@
-import type { Block, SharedSections, SiteSettings, Testimonial } from "@/lib/types";
+import type { Block, Img, SharedSections, SiteSettings, Testimonial } from "@/lib/types";
 import { DetailsSection } from "@/components/sections/DetailsSection";
 import { CardsSection } from "@/components/sections/CardsSection";
 import { SplitSection } from "@/components/sections/SplitSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Process, ReviewsCard, WhyChooseUs } from "@/components/sections/SharedSections";
 
-/** Renders a page's sections in order. */
-export function Blocks({ blocks, shared, settings, reviews }: { blocks: Block[]; shared: SharedSections; settings: SiteSettings; reviews: Testimonial[] }) {
+/** Renders a page's sections in order. `photo` is one of the page's own photos, for the Why Choose section. */
+export function Blocks({ blocks, shared, settings, reviews, photo }: { blocks: Block[]; shared: SharedSections; settings: SiteSettings; reviews: Testimonial[]; photo?: Img }) {
   return (
     <>
       {blocks.map((b, i) => {
@@ -21,7 +21,7 @@ export function Blocks({ blocks, shared, settings, reviews }: { blocks: Block[];
           case "faqBlock":
             return <FaqSection key={key} block={b} />;
           case "sharedBlock":
-            if (b.kind === "whyChooseUs") return <WhyChooseUs key={key} data={shared.whyChooseUs} />;
+            if (b.kind === "whyChooseUs") return <WhyChooseUs key={key} data={shared.whyChooseUs} photo={photo} />;
             if (b.kind === "process") return <Process key={key} data={shared.process} showCtas={!b.hideButtons} />;
             return <ReviewsCard key={key} data={shared.testimonials} settings={settings} reviews={reviews} />;
           default:

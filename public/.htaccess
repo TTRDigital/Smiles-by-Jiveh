@@ -1,4 +1,4 @@
-# Smiles By Jiveh: static Next.js export on SiteGround (Apache).
+# Jiveh Aesthetics: static Next.js export on SiteGround (Apache).
 # Redirects, security headers and caching (what a Node server would do).
 
 Options -Indexes

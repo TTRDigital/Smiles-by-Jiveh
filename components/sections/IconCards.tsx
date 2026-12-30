@@ -3,18 +3,29 @@ import { Icon } from "@/components/ui/Icon";
 
 const cols = { 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" } as const;
 
-/** Icon cards separated by thin lines (Why Choose Us, Our Comprehensive Approach, financing options). */
-export function IconCards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 | 4 }) {
+/**
+ * Icon cards (Why Choose Us, Our Comprehensive Approach, financing options): a hairline grid on desktop; on phones
+ * the cards swipe sideways instead of stacking into a long column.
+ */
+export function IconCards({ cards, columns = 3, label }: { cards: Card[]; columns?: 2 | 3 | 4; label?: string }) {
   return (
-    <ul className={`grid gap-px overflow-hidden bg-[#eceef1] ${cols[columns]}`}>
+    <ul
+      // On phones the row scrolls sideways: focusable so keyboard users can scroll it too.
+      tabIndex={0}
+      aria-label={label}
+      className={`no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:gap-px md:overflow-hidden md:rounded-[var(--radius-card)] md:border md:border-line md:bg-line md:px-0 md:pb-0 ${cols[columns]}`}
+    >
       {cards.map((c) => (
-        <li key={c.title} className="flex flex-col items-start bg-white px-2.5 py-6 text-left md:items-center md:p-[30px] md:text-center">
-          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-teal text-white">
-            <Icon name={c.icon} className="h-10 w-10" strokeWidth={1.75} />
+        <li
+          key={c.title}
+          className="group flex w-[80%] shrink-0 snap-center flex-col items-start rounded-[22px] border border-line bg-white px-6 py-8 text-left transition-colors duration-300 hover:bg-mist/60 md:w-auto md:rounded-none md:border-0 md:px-9 md:py-10"
+        >
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-mist text-teal transition-colors duration-300 group-hover:bg-teal group-hover:text-white">
+            <Icon name={c.icon} className="h-6 w-6" strokeWidth={1.4} />
           </span>
-          <h3 className="mt-5 text-base leading-[1.5] text-black md:text-lg">{c.title}</h3>
+          <h3 className="mt-7 text-[22px] leading-[1.25] md:text-[24px]">{c.title}</h3>
           {c.text ? (
-            <p className="mt-1.5 text-sm leading-[1.65] text-muted">
+            <p className="mt-3 text-[14.5px] leading-[1.75] text-muted">
               {c.text}
               {c.href ? " " : null}
               {c.href ? <LinkOut card={c} /> : null}
@@ -29,7 +40,7 @@ export function IconCards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 |
 function LinkOut({ card }: { card: Card }) {
   const external = card.href!.startsWith("http");
   return (
-    <a href={card.href} {...(external ? { target: "_blank", rel: "nofollow noopener" } : {})} className="font-semibold text-navy underline underline-offset-2">
+    <a href={card.href} {...(external ? { target: "_blank", rel: "nofollow noopener" } : {})} className="font-semibold text-teal underline decoration-1 underline-offset-4 hover:text-teal-deep">
       {card.linkLabel || "Learn more →"}
     </a>
   );

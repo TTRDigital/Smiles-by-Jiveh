@@ -1,0 +1,66 @@
+# TTR-4016 (Kia, Dec 9): no image may appear on the redesign unless it already exists somewhere on the
+# live site (smilesbyjiveh.com). When Vercel finishes a preview deployment of the redesign branch, this
+# collects every image on every live page, then fails if any page on the preview shows an image that is
+# not among them. Exceptions (kept empty): scripts/live-images-exceptions.json. Run it by hand from
+# Actions > "Live images check" > Run workflow (any preview URL).
+name: Live images check
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      staging_url:
+        description: Site to compare with live
+        default: https://smiles-by-jiveh-git-claude-redesign-staging-ttr15.vercel.app
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    # Only a finished preview of the redesign branch, never the live site's own deploys.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment != 'Production' &&
+       github.event.deployment.ref == 'claude/redesign-staging')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # At job level so the preview step's `if:` can see whether the secret exists.
+    env:
+      PREVIEW_SECRET: ${{ secrets.PREVIEW_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Playwright (Chromium)
+        run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+
+      - name: Compare images with live
+        env:
+          STAGING_URL: ${{ github.event.deployment_status.target_url || github.event.deployment_status.environment_url || inputs.staging_url }}
+        run: node scripts/compare-live-images.mjs --md=live-images.md
+
+      - name: No people photo cropped (375, 390, 1440)
+        if: always()
+        env:
+          STAGING_URL: ${{ github.event.deployment_status.target_url || github.event.deployment_status.environment_url || inputs.staging_url }}
+        run: node scripts/check-photo-crops.mjs
+
+      # Preview (draft) mode, as the client reviews it. Runs once PREVIEW_SECRET (the site's preview secret, the same
+      # value as in Vercel) is added under Settings > Secrets and variables > Actions; skipped until then.
+      - name: Preview mode (drafts) - every page loads, images and crops
+        if: always() && env.PREVIEW_SECRET != ''
+        env:
+          STAGING_URL: ${{ github.event.deployment_status.target_url || github.event.deployment_status.environment_url || inputs.staging_url }}
+        run: npm run check:preview
+
+      - name: Report
+        if: always()
+        run: test -f live-images.md && cat live-images.md >> "$GITHUB_STEP_SUMMARY" || true

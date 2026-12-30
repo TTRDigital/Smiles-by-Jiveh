@@ -35,6 +35,14 @@ test("one tap on a phone link sends one phone_call_click, with no number in it",
   assert.equal(p.dataLayer.length, 0);
 });
 
+test("a tap on 911 is not a call to the practice, and a later call to the practice still counts", () => {
+  const p = page(true);
+  p.click("tel:911");
+  assert.equal(p.calls.length, 0);
+  p.click("tel:+15555550100");
+  assert.equal(p.calls.length, 1);
+});
+
 test("more taps in the same page view are the same call", () => {
   const p = page(true);
   p.click("tel:+15555550100");

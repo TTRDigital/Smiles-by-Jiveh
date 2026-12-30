@@ -1,5 +1,6 @@
 import type { HomeContent, Img, Rich, Treatment } from "@/lib/types";
 import { images } from "@/lib/data/images";
+import { localPath } from "@/lib/data/focal";
 
 /*
  * What the smiles-v2 content template (pages and posts written in Sanity, by
@@ -56,7 +57,7 @@ export const words = {
     relatedText: "",
     learnMore: "Learn more",
     meet: "Meet Dr. Jiveh",
-    bylineRole: "Smiles By Jiveh, Royal Palm Beach, FL",
+    bylineRole: "Jiveh Aesthetics, Royal Palm Beach, FL",
     baEyebrow: "Transformations that Inspire Confidence",
     baHeading: "Before and After",
     ctaHeading: "",
@@ -76,11 +77,11 @@ export const words = {
     relatedText: "Páginas de la práctica, en inglés.",
     learnMore: "Ver más",
     meet: "Conozca al Dr. Jiveh",
-    bylineRole: "Smiles By Jiveh, Royal Palm Beach, FL",
+    bylineRole: "Jiveh Aesthetics, Royal Palm Beach, FL",
     baEyebrow: "Antes y después",
     baHeading: "Antes y después",
     ctaHeading: "Su sonrisa empieza aquí.",
-    ctaText: "Pida su cita en Smiles By Jiveh, 11989 Southern Blvd, Royal Palm Beach, FL.",
+    ctaText: "Pida su cita en Jiveh Aesthetics, 11989 Southern Blvd, Royal Palm Beach, FL.",
     ctaBook: "Pida su cita",
     ctaCall: "Llame a la oficina",
     visit: "Visítenos",
@@ -114,14 +115,14 @@ export function closestTreatment(slug: string, treatments: Treatment[]): Treatme
 
 /* ---------- Photos ---------- */
 
-const isBeforeAfter = (img: Img) => /before-after/.test(img.src);
+const isBeforeAfter = (img: Img) => /before-after/.test(localPath(img.src));
 
 /**
  * Photos a TTR OS page or post never shows, in its hero or its cards: the teeth whitening lamp photo
  * (a device shot, not a smile; TTR-3791). The live treatment pages still show their own photos.
  */
 export const EXCLUDED_PHOTOS = ["/images/treatments/teeth-whitening.webp"];
-const allowed = (img: Img | undefined): img is Img => !!img && !EXCLUDED_PHOTOS.includes(img.src);
+const allowed = (img: Img | undefined): img is Img => !!img && !EXCLUDED_PHOTOS.includes(localPath(img.src));
 
 /** Every photo a treatment page shows, in page order. */
 function photosOf(t: Treatment): Img[] {
@@ -130,7 +131,7 @@ function photosOf(t: Treatment): Img[] {
     if (Array.isArray(v)) return v.forEach(walk);
     if (!v || typeof v !== "object") return;
     const o = v as Record<string, unknown>;
-    if (typeof o.src === "string" && typeof o.alt === "string" && o.src.startsWith("/images/")) found.push(o as unknown as Img);
+    if (typeof o.src === "string" && typeof o.alt === "string" && localPath(o.src).startsWith("/images/")) found.push(o as unknown as Img);
     else Object.values(o).forEach(walk);
   };
   walk(t.hero.images);
@@ -141,11 +142,11 @@ function photosOf(t: Treatment): Img[] {
 /** The page's main photo: the treatment page's own photo (not a before and after), else the home services photo, else the team. Never an excluded photo. */
 export function heroPhoto(match: Treatment | null, home: Pick<HomeContent, "services">, own?: Img): Img {
   if (own) return own;
-  if (!match) return images.heroVideoPoster;
+  if (!match) return images.teamFrontDesk;
   const plain = photosOf(match).find((img) => !isBeforeAfter(img) && (img.width ?? 2) >= (img.height ?? 1));
   if (plain) return plain;
   const slide = home.services.slides.find((s) => s.href === `/${match.slug}/`);
-  return allowed(slide?.image) ? slide.image : images.heroVideoPoster;
+  return allowed(slide?.image) ? slide.image : images.teamFrontDesk;
 }
 
 /** Before and after photos: only those the matching treatment page already shows, at most four. */
@@ -169,7 +170,7 @@ export function relatedServices(match: Treatment | null, treatments: Treatment[]
     // The home page's first three services, as their own pages.
     return home.services.slides.slice(0, 3).map((s) => {
       const t = treatments.find((x) => `/${x.slug}/` === s.href);
-      return t ? card(t) : { title: s.title, text: s.text, href: s.href, image: allowed(s.image) ? s.image : images.heroVideoPoster };
+      return t ? card(t) : { title: s.title, text: s.text, href: s.href, image: allowed(s.image) ? s.image : images.teamFrontDesk };
     });
   }
   const group = treatments.filter((t) => t.category === match.category && t.slug !== match.slug);
@@ -207,7 +208,7 @@ export function parseBody(body: Rich) {
     if (f) faq = f;
     else rest.push({ id: anchor(s.heading), heading: s.heading, body: s.body });
   }
-  // A typed byline line at the top ("Dr. Farokh Jiveh, Smiles By Jiveh, ...") gives way to the template's byline.
+  // A typed byline line at the top ("Dr. Farokh Jiveh, Jiveh Aesthetics, ...") gives way to the template's byline.
   const lead = (intro as Block[]).filter((b) => !(/^dr\.? farokh jiveh\b/i.test(textOf(b)) && textOf(b).length < 160));
   return { intro: lead as Rich, sections: rest, faq };
 }

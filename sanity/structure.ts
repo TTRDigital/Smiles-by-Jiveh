@@ -37,7 +37,7 @@ const treatments = (S: Parameters<StructureResolver>[0], category: string, title
 /** Grouped sidebar: Settings, Pages, Treatments (by category), Reviews, FAQs, Blog, More pages. */
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title("Smiles By Jiveh")
+    .title("Jiveh Aesthetics")
     .items([
       S.listItem()
         .title("Settings")

@@ -9,3 +9,9 @@ export const absoluteUrl = (path = "/") => {
   const p = path.startsWith("/") ? path : `/${path}`;
   return `${siteUrl}${p.endsWith("/") || /\.[a-z0-9]+$/i.test(p) ? p : `${p}/`}`;
 };
+
+/** The practice's name until January 2027. People still search for it, so the footer and the page data say that both names are one practice. */
+export const FORMER_NAME = "Smiles By Jiveh";
+
+/** Shown at the foot of every page, so that the site names the dentist and the license. */
+export const LICENSE_LINE = "Dr. Farokh Jiveh, licensed dentist, Florida license DN14120";
