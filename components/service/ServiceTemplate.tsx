@@ -268,7 +268,8 @@ function ServiceHero({
   const stats = whyStats(shared.whyChooseUs);
   // No review count: a typed-in number goes stale against Google (Ben, Dec 9).
   const trust = [
-    ...(settings.googleRating ? [{ value: settings.googleRating.toFixed(1), label: "on Google" }] : []),
+    // The Google rating is a review number: off while the review numbers are on hold (Kia, Dec 30: nothing unready on the site).
+    ...(settings.googleRating && !onHold.reviewNumbers ? [{ value: settings.googleRating.toFixed(1), label: "on Google" }] : []),
     ...stats,
   ];
   return (

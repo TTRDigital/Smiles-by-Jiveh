@@ -10,7 +10,8 @@ export const onHold: Record<"packages" | "reconstructivePortraits" | "reviewNumb
    * git checkout cbdf1b1 -- public/images/farokh/reconstructive-before-face.webp public/images/farokh/reconstructive-after-face.webp
    */
   reconstructivePortraits: false,
-  /** Average Google rating and number of five-star reviews on Who We Are (specialties.stats in lib/data/pages.ts, or Who We Are in /cms). */
+  /** Average Google rating and number of five-star reviews on Who We Are (specialties.stats in lib/data/pages.ts, or Who We Are in /cms), the
+   *  "on Google" rating in each service page's banner, and the rating and count beside the reviews. */
   reviewNumbers: true,
 };
 
