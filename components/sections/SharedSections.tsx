@@ -50,7 +50,7 @@ export function WhyChooseUs({ data, photo, id }: { data: SharedSections["whyChoo
               {stats.map((s, i) => (
                 <div key={s.label} className={`flex flex-col py-5 ${i ? "border-l border-line pl-4 md:pl-6" : "pr-4"}`}>
                   <dt className="order-2 mt-1 text-[10.5px] font-bold uppercase leading-snug tracking-[0.14em] text-muted md:text-[11px]">{s.label}</dt>
-                  <dd className="order-1 font-display text-[30px] font-light leading-none text-teal md:text-[44px]">{s.value}</dd>
+                  <dd className="order-1 font-display text-[24px] font-light leading-none text-teal min-[440px]:text-[30px] md:text-[44px]">{s.value}</dd>
                 </div>
               ))}
             </dl>
