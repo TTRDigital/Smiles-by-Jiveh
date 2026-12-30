@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getPosts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PostArticle } from "@/components/blog/PostArticle";
@@ -45,6 +45,9 @@ export default async function BlogPage(props: PageProps<"/blog/[[...slug]]">) {
     if (!post) notFound();
     return <PostArticle post={post} />;
   }
+  // No posts yet: no empty "coming soon" page (Kia, Dec 30). The address opens the home page until the first post is published (a temporary redirect,
+  // so it starts working by itself then).
+  if (!posts.length) redirect("/");
 
   return (
     <>
@@ -69,9 +72,7 @@ export default async function BlogPage(props: PageProps<"/blog/[[...slug]]">) {
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="mt-8 font-display text-[24px] font-light italic text-teal">Articles are coming soon.</p>
-          )}
+          ) : null}
         </div>
       </section>
     </>

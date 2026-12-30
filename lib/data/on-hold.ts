@@ -9,7 +9,7 @@ export const onHold: Record<"packages" | "reconstructivePortraits" | "reviewNumb
    * The before and after portraits on Reconstructive Dentistry. Their two files are out of public/ meanwhile. Bring them back with:
    * git checkout cbdf1b1 -- public/images/farokh/reconstructive-before-face.webp public/images/farokh/reconstructive-after-face.webp
    */
-  reconstructivePortraits: true,
+  reconstructivePortraits: false,
   /** Average Google rating and number of five-star reviews on Who We Are (specialties.stats in lib/data/pages.ts, or Who We Are in /cms). */
   reviewNumbers: true,
 };
@@ -18,19 +18,19 @@ export const onHold: Record<"packages" | "reconstructivePortraits" | "reviewNumb
  * The three KöR photos on Teeth Whitening; the heading and the words above them stay. Their files are out of public/ meanwhile.
  * To put them back, set this to false and bring the files back with: git checkout 792854c -- public/images/kor
  */
-export const whiteningKorPhotosOnHold: boolean = true;
+export const whiteningKorPhotosOnHold: boolean = false;
 
 /**
  * The before and after close-up on Reconstructive Dentistry. Its file is out of public/ meanwhile.
  * To put it back, set this to false and: git checkout 792854c -- public/images/farokh/reconstructive-before-after.webp
  */
-export const reconstructiveCloseUpOnHold: boolean = true;
+export const reconstructiveCloseUpOnHold: boolean = false;
 
 /**
  * The close-up in the banner of Full Mouth Reconstruction; meanwhile the banner has the model photo of Dental Implants. Its file is out of public/.
  * To put it back, set this to false and: git checkout 792854c -- public/images/farokh/full-mouth-smile.webp
  */
-export const fullMouthBannerOnHold: boolean = true;
+export const fullMouthBannerOnHold: boolean = false;
 
 /**
  * The Spanish Equestrian page (equestrianEs in lib/data/communities.ts): its wording is still to be confirmed.
@@ -38,6 +38,7 @@ export const fullMouthBannerOnHold: boolean = true;
  */
 export const spanishEquestrianOnHold: boolean = true;
 
-/** The Wedding Smile page: while the packages are on hold, its address opens Cosmetic Dentistry. */
+/** The Wedding Smile page: while the packages are on hold, its address opens Cosmetic Dentistry (a 301 in vercel.json too: remove those two lines
+ *  when the packages come back, and the two for the Spanish page when it does). */
 export const WEDDING_SLUG = "wedding-smile-package";
 export const WEDDING_ON_HOLD_PATH = "/cosmetic-dentistry/";
