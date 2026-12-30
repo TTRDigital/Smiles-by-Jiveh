@@ -13,9 +13,10 @@ export function pageMetadata(own: Seo, path: string, fallbackImage?: Img): Metad
   const override = overrideFor(path);
   const seo = { ...own, title: override.title || own.title, description: override.description || own.description };
   const canonical = override.canonical || path;
-  const photo = seo.image ?? fallbackImage ?? images.teamFrontDesk;
-  // The home banner's photo is too wide for a link preview: its closer copy (1200 by 630) stands in for it.
-  const image = photo.src === images.heroVideoPoster.src ? images.teamFrontDesk : photo;
+  // A page without a photo of its own shares the Jiveh Aesthetics logo (the rebrand, Jan 4, 2027).
+  const photo = seo.image ?? fallbackImage ?? images.shareLogo;
+  // The home banner's photo is too wide for a link preview: the logo stands in for it.
+  const image = photo.src === images.heroVideoPoster.src ? images.shareLogo : photo;
   const og = { url: image.src, width: image.width, height: image.height, alt: image.alt };
   return {
     title: { absolute: seo.title },

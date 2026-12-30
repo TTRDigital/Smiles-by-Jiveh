@@ -4,11 +4,15 @@ import type { Img } from "../types";
 
 export const images = {
   logo: { src: "/images/brand/logo-jiveh-aesthetics.png", alt: "Jiveh Aesthetics", width: 1000, height: 331 },
+  // The main logo, with the tagline (Katrin, Dec 28: "The main logo is this:"): the header from tablets up. Phones keep the name-only logo above, where the tagline would be too small to read.
+  logoMain: { src: "/images/brand/logo-jiveh-aesthetics-main.png", alt: "Jiveh Aesthetics", width: 1000, height: 431 },
   favicon: { src: "/images/brand/icon-jiveh-aesthetics-192.png", alt: "Jiveh Aesthetics", width: 192, height: 192 },
   // The team photo's file had the old "Smiles By Jiveh" logo printed across its lower part (Dec 23, 2026): both copies below are cut above it.
   // Wide, for the home banner only.
   heroVideoPoster: { src: "/images/home/team-banner.webp", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 2560, height: 888 },
   // The same photo closer in, for the pages, and for link previews and Google (1200 by 630).
+  // The link preview for pages without a photo of their own: the Jiveh Aesthetics main logo on black (brand kit, color-on-dark), 1200 by 630
+  shareLogo: { src: "/images/brand/share-jiveh-aesthetics.png", alt: "Jiveh Aesthetics: cosmetic, implant and biological dentistry", width: 1200, height: 630 },
   teamFrontDesk: { src: "/images/home/team-front-desk.jpg", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 1200, height: 630 },
   ctaBand: { src: "/images/home/cta-banner.webp", alt: "Smiling patient at a dental checkup, with gloved hands holding dental tools", width: 1935, height: 812 },
   homeConsultation: { src: "/images/home/consultation.webp", alt: "Smiling patient during a consultation at Jiveh Aesthetics", width: 1402, height: 1122 },
