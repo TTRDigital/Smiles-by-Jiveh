@@ -60,9 +60,17 @@ test("the All-on-4 address of the first new site goes to the All-on-X page", () 
   for (const from of ["/all-on-4-teeth-in-a-day", "/all-on-4-teeth-in-a-day/"]) assert.equal(target.get(from), "/all-on-x-full-arch-restoration/", from);
 });
 
+// Pages on hold (TTR-4738): the wedding package and the Spanish page come back when Katrin sends the package dates, so their forwards are temporary (307).
+// A browser remembers a 301 and would keep skipping the page after it is back. Only these; every real old-address move stays permanent.
+const ON_HOLD = new Set(["/wedding-smile-package", "/wedding-smile-package/", "/es/dentista-ecuestre-wellington", "/es/dentista-ecuestre-wellington/"]);
+
+test("the pages on hold forward temporarily (307), never permanently", () => {
+  for (const src of ON_HOLD) { const r = plain.find((x) => x.source === src); assert.ok(r, src); assert.equal(r!.statusCode, 307, src); assert.notEqual(r!.permanent, true, src); }
+});
+
 test("every forward is permanent and lands in one step on a page of this site", () => {
   for (const r of plain) {
-    assert.ok(r.permanent === true || r.statusCode === 301 || r.statusCode === 308, `${r.source} is not permanent`);
+    if (!ON_HOLD.has(r.source)) assert.ok(r.permanent === true || r.statusCode === 301 || r.statusCode === 308, `${r.source} is not permanent`);
     if (r.destination.startsWith("/api/")) continue; // the form handler, not a page
     assert.ok(r.destination.endsWith("/"), `${r.source}: ${r.destination} would need a second step for its slash`);
     assert.ok(isPage(r.destination), `${r.source}: there is no page at ${r.destination}`);

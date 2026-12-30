@@ -4,22 +4,22 @@
     {
       "source": "/wedding-smile-package",
       "destination": "/cosmetic-dentistry/",
-      "statusCode": 301
+      "statusCode": 307
     },
     {
       "source": "/wedding-smile-package/",
       "destination": "/cosmetic-dentistry/",
-      "statusCode": 301
+      "statusCode": 307
     },
     {
       "source": "/es/dentista-ecuestre-wellington",
       "destination": "/equestrian-dentist-wellington/",
-      "statusCode": 301
+      "statusCode": 307
     },
     {
       "source": "/es/dentista-ecuestre-wellington/",
       "destination": "/equestrian-dentist-wellington/",
-      "statusCode": 301
+      "statusCode": 307
     },
     {
       "source": "/appoinment",
