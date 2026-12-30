@@ -21,6 +21,7 @@ import { join } from "node:path";
 import { createClient } from "@sanity/client";
 import { fallbackSettings, fallbackShared, fallbackTestimonials } from "../lib/data/site.ts";
 import { fallbackAbout, fallbackAppointment, fallbackDoctor, fallbackHome, fallbackInsurance, fallbackPrivacy } from "../lib/data/pages.ts";
+import { KOR_SLUG, onHold } from "../lib/data/on-hold.ts";
 import { fallbackTreatments } from "../lib/data/treatments.ts";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -149,6 +150,8 @@ async function build() {
   await page("privacyPage", fallbackPrivacy);
 
   for (const t of fallbackTreatments) {
+    // The KöR Whitening page stays out while it is on hold: Sanity is shared with the live site, which shows every treatment published there.
+    if (onHold.korPage && t.slug === KOR_SLUG) continue;
     const { slug, seo: s, ...rest } = t;
     docs.push({
       _id: `treatment-${slug}`,
