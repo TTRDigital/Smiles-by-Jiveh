@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getContentPages, getPosts, getTreatments } from "@/lib/content";
+import { spanishEquestrianOnHold } from "@/lib/data/on-hold";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -14,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/meet-dr-jiveh/", 0.8),
     entry("/membership/", 0.8),
     entry("/equestrian-dentist-wellington/", 0.7),
-    entry("/es/dentista-ecuestre-wellington/", 0.6),
+    ...(spanishEquestrianOnHold ? [] : [entry("/es/dentista-ecuestre-wellington/", 0.6)]),
     entry("/dentist-away-from-home/", 0.7),
     entry("/insurance-payment-options/", 0.7),
     entry("/appointment/", 0.9),

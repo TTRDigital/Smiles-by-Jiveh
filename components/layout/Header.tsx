@@ -45,7 +45,7 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
 
   return (
     <>
-      <div className="hidden bg-spruce xl:block">
+      <div className="on-dark hidden bg-spruce xl:block">
         <div className="container-x flex h-[38px] items-center justify-end gap-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-ivory">
           <a
             href={mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}

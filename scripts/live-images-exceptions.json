@@ -1,6 +1,13 @@
 {
   "_note": "Images allowed on the redesign although they are not on the live site (smilesbyjiveh.com). Kia, Dec 9: this should stay empty. Each entry: \"folder/name\": \"reason\".",
   "images": {
+    "home/team-banner": "The live home banner's own team photo, cut above the old logo that is printed on it, Dec 23, 2026",
+    "home/team-front-desk": "The live home banner's own team photo, cut above the old logo that is printed on it, Dec 23, 2026",
+    "before-after/smile-pair-1": "The live before and after photo smile-1, cut above the old logo that is printed on it, Dec 23, 2026",
+    "before-after/smile-pair-2": "The live before and after photo smile-2, cut above the old logo that is printed on it, Dec 23, 2026",
+    "before-after/smile-pair-3": "The live before and after photo smile-3, cut above the old logo that is printed on it, Dec 23, 2026",
+    "before-after/smile-pair-4": "The live before and after photo smile-4, cut above the old logo that is printed on it, Dec 23, 2026",
+    "treatments/general-dentistry-visit": "The live General Dentistry photo, cut left of a cup and a book with the old name on them, Dec 23, 2026",
     "kor/kor-1": "Whitening photo sent by Dr. Jiveh in Slack, Dec 18, 2026, for the Teeth Whitening page (Katrin's review notes)",
     "kor/kor-2": "Whitening photo sent by Dr. Jiveh in Slack, Dec 18, 2026, for the Teeth Whitening page (Katrin's review notes)",
     "kor/kor-3": "Whitening photo sent by Dr. Jiveh in Slack, Dec 18, 2026, for the Teeth Whitening page (Katrin's review notes)",

@@ -1,5 +1,7 @@
 import type { Img, Seo } from "@/lib/types";
-import { images } from "@/lib/data/images";
+import { images } from "./images.ts";
+import { spanishEquestrianOnHold } from "./on-hold.ts";
+import { equestrianSafety, equestrianSafetyEs, snowbirdSafety, type SafetyNote } from "./safety.ts";
 
 /*
  * Community pages the practice asked for (Katrin, Dec 15, 2026): an Equestrian community page in English and
@@ -8,6 +10,7 @@ import { images } from "@/lib/data/images";
  * Polo Riders from the Wellington community and deliver dental care, emergency care, periodontal care, and cosmetic
  * care") and facts already on the site (since 1997, Dr. Farokh Jiveh, longer appointments, complimentary
  * consultations, financing, bilingual support, address and hours). No new offers or claims.
+ * The safety lines are ours, from clinical sources (lib/data/safety.ts).
  */
 
 export type CommunityLang = "en" | "es";
@@ -20,6 +23,8 @@ export type CommunityPage = {
   eyebrow: string;
   heading: string;
   intro: string[];
+  /** When to go to an emergency room. "first": above the intro, otherwise right below it. */
+  safety: { note: SafetyNote; first?: boolean };
   photo: Img;
   care: { heading: string; note?: string; items: { title: string; text: string; href: string; link: string }[] };
   why: { heading: string; points: string[] };
@@ -55,18 +60,19 @@ const enClose = {
   call: "Call Our Office",
 };
 
-const emergency = { title: "Emergency care", text: "If a tooth is broken, painful, or injured, call our office at (561) 798-9997.", href: callHref, link: "Call (561) 798-9997" };
+const emergency = { title: "Emergency care", text: "If a tooth is broken, painful, or injured, call our office at (561) 798-9997. If you have trouble breathing or swallowing, call 911. After a hard blow to the head or jaw, or if you have a swollen face with a fever, go to an emergency room first.", href: callHref, link: "Call (561) 798-9997" };
 
 export const equestrian: CommunityPage = {
   path: "/equestrian-dentist-wellington/",
   lang: "en",
-  other: { path: "/es/dentista-ecuestre-wellington/", label: "Leer en español" },
+  other: spanishEquestrianOnHold ? undefined : { path: "/es/dentista-ecuestre-wellington/", label: "Leer en español" },
   eyebrow: "Wellington Equestrian Community",
   heading: "Dental Care for Wellington’s Equestrian Community",
   intro: [
     "For more than 25 years, Jiveh Aesthetics has cared for the riders, polo players, grooms and trainers who make Wellington one of the world’s great equestrian destinations. Dr. Farokh Jiveh and our team know that life in the saddle comes with its own risks and a demanding schedule. A fall, a kick or a stray mallet can turn into a dental emergency overnight, and in season there’s little time to spare. That’s why we offer prompt emergency care, along with general, periodontal and cosmetic dentistry, just minutes away in Royal Palm Beach.",
-    "We also make custom-fitted sports guards, which protect your teeth far better than store-bought guards and are comfortable enough to wear every time you ride. Whether you’re here for the winter circuit or all year, we’ll keep your smile ready for whatever the day brings.",
+    "We also make custom-fitted sports guards, which protect your teeth far better than store-bought guards and are comfortable enough to wear every time you ride. A sports guard isn’t proven to prevent a concussion. Always wear a riding helmet too. Whether you’re here for the winter circuit or all year, we’ll keep your smile ready for whatever the day brings.",
   ],
+  safety: { note: equestrianSafety, first: true },
   photo: images.drJivehTreating,
   care: {
     heading: "The care we provide",
@@ -97,13 +103,14 @@ export const equestrianEs: CommunityPage = {
     "Muchos de nuestros pacientes son jinetes y jugadores de polo de la comunidad de Wellington. En Jiveh Aesthetics, el Dr. Farokh Jiveh y nuestro equipo les brindan atención dental, atención de emergencias, atención periodontal y odontología estética.",
     "Nuestra oficina está en Royal Palm Beach, y atendemos a Wellington y a las comunidades cercanas desde 1997.",
   ],
+  safety: { note: equestrianSafetyEs, first: true },
   photo: { ...images.drJivehTreating, alt: "El Dr. Farokh Jiveh atendiendo a un paciente" },
   care: {
     heading: "La atención que ofrecemos",
     note: "Las páginas de cada servicio están en inglés.",
     items: [
       { title: "Atención dental", text: "Chequeos, limpiezas y el cuidado diario que mantiene su sonrisa sana, con el enfoque en prevenir enfermedades y conservar sus dientes naturales.", href: "/general-dentistry/", link: "Ver más" },
-      { title: "Atención de emergencias", text: "Si tiene un diente roto, con dolor o lesionado, llame a nuestra oficina al (561) 798-9997.", href: callHref, link: "Llame al (561) 798-9997" },
+      { title: "Atención de emergencias", text: "Si tiene un diente roto, con dolor o lesionado, llame a nuestra oficina al (561) 798-9997. Si le cuesta respirar o tragar, llame al 911. Después de un golpe fuerte en la cabeza o la mandíbula, o si tiene la cara hinchada y fiebre, vaya primero a una sala de emergencias.", href: callHref, link: "Llame al (561) 798-9997" },
       { title: "Atención periodontal", text: "Un enfoque integral y basado en la ciencia para la salud de las encías, que reduce la inflamación y ayuda a proteger su salud general.", href: "/gum-therapy/", link: "Ver más" },
       { title: "Odontología estética", text: "Sonrisas de aspecto natural con blanqueamiento, carillas de porcelana, diseño de sonrisa y más, adaptados a la salud y la función de su sonrisa.", href: "/cosmetic-dentistry/", link: "Ver más" },
     ],
@@ -147,9 +154,10 @@ export const snowbirds: CommunityPage = {
   heading: "Your Dentist Away from Home",
   intro: [
     "Spending the season in Wellington, Palm Beach or West Palm Beach? Jiveh Aesthetics can be your dentist away from home. Dr. Farokh Jiveh and our team have cared for patients in Wellington, Royal Palm Beach and the surrounding communities since 1997, and every winter we welcome back many seasonal residents and snowbirds who’ve made us part of their Florida routine.",
-    "Several months is a long time to go without dental care, so we make it easy to stay on schedule while you’re here. We offer cleanings and checkups, periodontal care to keep your gums healthy, and cosmetic treatments for anyone who wants to look their best for the season. We’re happy to coordinate with your dentist back home.",
+    "Several months is a long time to go without dental care, so we make it easy to stay on schedule while you’re here. We offer cleanings and checkups, periodontal care to keep your gums healthy, and cosmetic treatments for anyone who wants to look their best for the season. We’re happy to coordinate with your dentist back home. Please bring a list of your medicines and health conditions, and don’t stop a blood thinner or any other prescribed medicine before your visit unless the doctor who prescribed it tells you to.",
     "If something comes up unexpectedly, like a broken tooth, a lost crown or sudden pain, we offer prompt emergency care, so you won’t have to wait until you get home or search for an unfamiliar office. Whether you’re here for a few weeks or the whole winter, you’ll be treated like a regular patient, because to us, you are.",
   ],
+  safety: { note: snowbirdSafety },
   photo: images.teamGroup,
   care: {
     heading: "The care we provide",

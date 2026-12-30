@@ -142,11 +142,11 @@ function photosOf(t: Treatment): Img[] {
 /** The page's main photo: the treatment page's own photo (not a before and after), else the home services photo, else the team. Never an excluded photo. */
 export function heroPhoto(match: Treatment | null, home: Pick<HomeContent, "services">, own?: Img): Img {
   if (own) return own;
-  if (!match) return images.heroVideoPoster;
+  if (!match) return images.teamFrontDesk;
   const plain = photosOf(match).find((img) => !isBeforeAfter(img) && (img.width ?? 2) >= (img.height ?? 1));
   if (plain) return plain;
   const slide = home.services.slides.find((s) => s.href === `/${match.slug}/`);
-  return allowed(slide?.image) ? slide.image : images.heroVideoPoster;
+  return allowed(slide?.image) ? slide.image : images.teamFrontDesk;
 }
 
 /** Before and after photos: only those the matching treatment page already shows, at most four. */
@@ -170,7 +170,7 @@ export function relatedServices(match: Treatment | null, treatments: Treatment[]
     // The home page's first three services, as their own pages.
     return home.services.slides.slice(0, 3).map((s) => {
       const t = treatments.find((x) => `/${x.slug}/` === s.href);
-      return t ? card(t) : { title: s.title, text: s.text, href: s.href, image: allowed(s.image) ? s.image : images.heroVideoPoster };
+      return t ? card(t) : { title: s.title, text: s.text, href: s.href, image: allowed(s.image) ? s.image : images.teamFrontDesk };
     });
   }
   const group = treatments.filter((t) => t.category === match.category && t.slug !== match.slug);

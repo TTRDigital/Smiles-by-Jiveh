@@ -2,6 +2,7 @@ import "server-only";
 
 import { draftMode } from "next/headers";
 import { unstable_rethrow } from "next/navigation";
+import { replacePhoto } from "@/lib/data/replaced-photos";
 import { apiVersion, dataset, projectId } from "@/sanity/env";
 
 /**
@@ -45,14 +46,14 @@ export async function sanityFetch<T>(query: string, params: Record<string, unkno
 /*
  * Jiveh Aesthetics (Dec 18, 2026): the practice is renamed on this version of the site. Sanity is shared with the
  * live smilesbyjiveh.com, which still says "Smiles By Jiveh", so the content stays as it is in Sanity and this site
- * swaps the name as it reads it. Slugs, ids and the smilesbyjiveh.com domain and email are untouched (no spaces).
+ * swaps the name as it reads it (and the photos with the old name printed on them, lib/data/replaced-photos.ts). Slugs, ids and the smilesbyjiveh.com domain and email are untouched (no spaces).
  */
 // "formerly Smiles By Jiveh" keeps the old name.
 const OLD_NAME = /(?<!formerly )smiles by jiveh(?! main form)/gi;
 function renamePractice<T>(value: T): T {
   if (typeof value === "string") return value.replace(OLD_NAME, "Jiveh Aesthetics") as T;
   if (Array.isArray(value)) return value.map(renamePractice) as T;
-  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, renamePractice(v)])) as T;
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(replacePhoto(value)).map(([k, v]) => [k, renamePractice(v)])) as T;
   return value;
 }
 

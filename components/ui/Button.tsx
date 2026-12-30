@@ -9,8 +9,8 @@ const styles: Record<Variant, string> = {
   primary: "bg-teal text-ivory shadow-[0_16px_34px_-16px_rgb(79_109_115/0.75)] hover:bg-teal-hi",
   sand: "bg-sand text-ink hover:bg-sand-hi",
   outline: "border border-teal/35 bg-transparent text-ink hover:border-teal hover:text-teal-deep",
-  // Ivory pill on photos and teal.
-  white: "bg-ivory text-teal shadow-[0_16px_34px_-18px_rgb(36_56_61/0.6)] hover:bg-white",
+  // Ivory pill on photos and teal, its words in the deep bronze (6.67:1).
+  white: "bg-ivory text-sand-deep shadow-[0_16px_34px_-18px_rgb(36_56_61/0.6)] hover:bg-white",
   // Outline buttons on photos and the deep teal.
   light: "border border-ivory/70 bg-transparent text-ivory hover:bg-ivory/10",
   ghost: "border border-teal/25 bg-paper/70 text-ink hover:border-teal hover:text-teal-deep",

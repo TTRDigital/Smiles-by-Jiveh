@@ -157,7 +157,7 @@ export const fallbackTreatments: Treatment[] = [
         ],
         image: images.generalHero,
       },
-      { _type: "sharedBlock", kind: "process", hideButtons: true },
+      { _type: "sharedBlock", kind: "process" },
     ],
     seo: {
       title: "General Dentistry in Royal Palm Beach, FL - Jiveh Aesthetics",
@@ -878,8 +878,9 @@ export const fallbackTreatments: Treatment[] = [
       { _type: "sharedBlock", kind: "testimonials" },
     ],
     seo: {
-      title: "Teeth Whitening Near Royal Palm Beach, FL - Jiveh Aesthetics",
-      description: "Coffee, tea, wine, smoking, and everyday habits can gradually stain teeth over time. At Jiveh Aesthetics, we offer professional whitening solutions to…",
+      title: "KöR Teeth Whitening Near Royal Palm Beach - Jiveh Aesthetics",
+      // KöR as a keyword (Dr. Jiveh, Dec 8). The words are the page's own.
+      description: "Professional whitening solutions at Jiveh Aesthetics to safely brighten your smile, including KöR whitening, custom take-home trays, and Opalescence Go.",
     },
   },
   {

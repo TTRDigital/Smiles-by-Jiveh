@@ -1,12 +1,15 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { Clock4, Mail, MapPin, Phone } from "lucide-react";
 import { getAppointment, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
+import { appointmentSafety } from "@/lib/data/safety";
 import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
 import { GhlFormEmbed } from "@/components/forms/GhlFormEmbed";
 import { Display } from "@/components/ui/Display";
+import { SafetyNoteBox } from "@/components/sections/SafetyNoteBox";
 import { PageReviews } from "@/components/sections/PageReviews";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,9 +39,11 @@ export default async function AppointmentPage() {
         <SeoSchema seo={page.seo} />
         <JsonLd data={breadcrumbSchema([{ name: "Book An Appointment", path: "/appointment/" }])} />
         <div className="self-start">
-          <Display as="h1" text={page.heading} className="text-[40px] leading-[1.06] md:text-[60px]" statementClassName="md:text-[54px]!" />
+          {/* 40px, and on screens under 384px just small enough that "APPOINTMENT" fits on its line. */}
+          <Display as="h1" text={page.heading} className="text-[length:min(40px,calc((100vw-40px)/8.6))] leading-[1.06] md:text-[60px]" statementClassName="md:text-[54px]!" />
           <span aria-hidden="true" className="mt-7 block h-px w-20 bg-sand" />
           {page.text ? <p className="mt-6 max-w-[620px] text-[15px] leading-[1.8] md:text-[16.5px]">{page.text}</p> : null}
+          <SafetyNoteBox note={appointmentSafety} className="mt-6 max-w-[620px]" />
           <div className={`mt-8 ${ghl ? "" : "rounded-[var(--radius-card)] bg-white p-3 shadow-[0_40px_80px_-50px_rgb(23_46_48/0.45)] sm:p-6 md:p-8"}`}>
             {ghl ? (
               // GoHighLevel's script takes the iframe out of the layout while the form loads, which used to collapse this card and
@@ -67,7 +72,8 @@ export default async function AppointmentPage() {
               </Row>
               <Row icon={<Mail className="h-4 w-4" strokeWidth={1.5} />} title="Email Address">
                 <a href={`mailto:${s.email}`} className="inline-block py-1 hover:text-sand">
-                  {s.email}
+                  {/* On the narrowest screens it goes on to a second line at the @. */}
+                  {s.email.split("@").map((part, i) => (i ? <Fragment key={i}><wbr />@{part}</Fragment> : part))}
                 </a>
               </Row>
               <Row icon={<MapPin className="h-4 w-4" strokeWidth={1.5} />} title="Location">

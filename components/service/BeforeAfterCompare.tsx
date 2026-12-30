@@ -10,11 +10,12 @@ import type { Img } from "@/lib/types";
  * after half and uncovers the before half from the left as the handle moves. The handle is a real range input, so it
  * works with a keyboard and screen readers. The thumbnails switch cases.
  */
-/* Each view is WINDOW of the photo's height: the before from the top, the after from AFTER_FROM down (see below). */
-const WINDOW = 0.42;
-const AFTER_FROM = 0.53;
-const BEFORE = { height: `${100 / WINDOW}%`, top: 0 };
-const AFTER = { height: `${100 / WINDOW}%`, top: `${(-100 * AFTER_FROM) / WINDOW}%` };
+/* Each view is a strip of the photo, WINDOW high, from BEFORE_FROM and AFTER_FROM down, in pixels of a photo 1080 wide (see below). */
+const WINDOW = 469;
+const BEFORE_FROM = 94;
+const AFTER_FROM = 715;
+const BEFORE = { top: `${(-100 * BEFORE_FROM) / WINDOW}%` };
+const AFTER = { top: `${(-100 * AFTER_FROM) / WINDOW}%` };
 
 export function BeforeAfterCompare({ images, label, priority = false }: { images: Img[]; label: string; /** In the page banner: load the photo first. */ priority?: boolean }) {
   const [i, setI] = useState(0);
@@ -22,27 +23,28 @@ export function BeforeAfterCompare({ images, label, priority = false }: { images
   const id = useId();
   const img = images[i];
   if (!img) return null;
-  // Both halves come from the same file. The seam sits between 47% and 52% of the height in these photos, and one has
-  // a watermark just above it, so each view is an equal 42% window: the before from the top (0-42%), the after from
-  // 53% down (53-95%).
+  // Both halves come from the same file. The seam sits between 640 and 690 down in these photos, one has a watermark just
+  // above it (from 569), and the full-length copies in Sanity have the old logo printed near the bottom (from 1192). So
+  // each view is an equal strip clear of all three: the before from 94 to 563, the after from 715 to 1184. Measured from
+  // the top, it holds for both the full-length copies and this site's own, which end at 1184.
   const half = (which: "before" | "after") => (
     <Image
       src={img.src}
       alt={which === "before" ? `Before: ${img.alt}` : `After: ${img.alt}`}
       width={img.width ?? 1080}
-      height={img.height ?? 1350}
+      height={img.height ?? 1184}
       sizes={priority ? "(min-width: 1340px) 640px, (min-width: 1024px) 48vw, 92vw" : "(min-width: 1340px) 1100px, 92vw"}
       priority={priority}
       fetchPriority={priority ? "high" : undefined}
       draggable={false}
-      className="absolute left-0 w-full max-w-none select-none object-cover"
+      className="absolute left-0 h-auto w-full max-w-none select-none object-cover"
       style={which === "before" ? BEFORE : AFTER}
     />
   );
   return (
     // data-image-group: one photo shown as one slider (two halves and a thumbnail), counted once by the image check.
     <div data-image-group="">
-      <div {...(priority ? { "data-hero-photo": "" } : {})} className="relative mx-auto w-full max-w-[1100px] overflow-hidden rounded-[var(--radius-panel)] bg-ink" style={{ aspectRatio: `1080 / ${1350 * WINDOW}` }}>
+      <div {...(priority ? { "data-hero-photo": "" } : {})} className="relative mx-auto w-full max-w-[1100px] overflow-hidden rounded-[var(--radius-panel)] bg-ink" style={{ aspectRatio: `1080 / ${WINDOW}` }}>
         {half("after")}
         <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           {half("before")}
@@ -90,8 +92,10 @@ export function BeforeAfterCompare({ images, label, priority = false }: { images
                 }}
                 className={`relative block h-12 w-16 overflow-hidden rounded-xl ring-offset-2 ring-offset-mist transition sm:h-14 sm:w-20 md:h-16 md:w-24 ${n === i ? "ring-2 ring-teal" : "opacity-60 hover:opacity-100"}`}
               >
-                {/* The after half as the thumbnail. */}
-                <Image src={im.src} alt="" width={im.width ?? 1080} height={im.height ?? 1350} sizes="96px" className="absolute left-0 w-full max-w-none object-cover" style={AFTER} />
+                {/* The after strip as the thumbnail, at its own shape and as high as the button: the sides are cut. */}
+                <span className="absolute inset-y-0 left-1/2 block -translate-x-1/2" style={{ aspectRatio: `1080 / ${WINDOW}` }}>
+                  <Image src={im.src} alt="" width={im.width ?? 1080} height={im.height ?? 1184} sizes="150px" className="absolute left-0 h-auto w-full max-w-none object-cover" style={AFTER} />
+                </span>
               </button>
             </li>
           ))}

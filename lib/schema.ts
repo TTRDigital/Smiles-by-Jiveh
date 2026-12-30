@@ -29,7 +29,7 @@ export function businessSchema(s: SiteSettings) {
     telephone: s.phone,
     email: s.email,
     logo: absoluteUrl(s.logo.src.startsWith("http") ? "/images/brand/logo-jiveh-aesthetics.png" : s.logo.src),
-    image: absoluteUrl(images.heroVideoPoster.src),
+    image: absoluteUrl(images.teamFrontDesk.src),
     address: { "@type": "PostalAddress", streetAddress: s.street, addressLocality: s.city, addressRegion: s.region, postalCode: s.postalCode, addressCountry: "US" },
     openingHours: s.openingHours,
     ...(s.mapsUrl ? { hasMap: s.mapsUrl } : {}),

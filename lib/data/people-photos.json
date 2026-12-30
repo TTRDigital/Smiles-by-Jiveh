@@ -1,11 +1,17 @@
 {
  "_note": "Photos with people in them (team, doctor, patients, consultations) and every before and after photo, by file (folder/name as scripts/image-names.mjs and photoKey() name them). The value is the part of the photo that must always stay visible, as fractions [left, top, right, bottom]: every face with hair and chin, plus key content (a tablet, an aligner in hand). Set by eye, Dec 9 (TTR-4036). null means the whole photo is protected (group collages, composites, every before and after). Frames may crop outside the box (background, bodies) but never inside it; scripts/check-photo-crops.mjs checks this on every page. Add every new people photo here.",
  "people": {
-  "home/hero-team": [
-   0.18,
-   0.0,
-   0.82,
-   0.52
+  "home/team-banner": [
+   0.23,
+   0.05,
+   0.76,
+   0.66
+  ],
+  "home/team-front-desk": [
+   0.1,
+   0.05,
+   0.9,
+   0.66
   ],
   "home/cta-banner": null,
   "home/consultation": [
@@ -64,7 +70,7 @@
    0.9,
    0.56
   ],
-  "treatments/general-dentistry": [
+  "treatments/general-dentistry-visit": [
    0.0,
    0.0,
    1.0,
@@ -133,10 +139,10 @@
   "before-after/smile-makeover-woman": null,
   "before-after/front-teeth": null,
   "before-after/portrait-woman": null,
-  "before-after/smile-1": null,
-  "before-after/smile-2": null,
-  "before-after/smile-3": null,
-  "before-after/smile-4": null,
+  "before-after/smile-pair-1": null,
+  "before-after/smile-pair-2": null,
+  "before-after/smile-pair-3": null,
+  "before-after/smile-pair-4": null,
   "before-after/veneers-mobile-1": null,
   "before-after/veneers-mobile-2": null,
   "before-after/veneers-mobile-3": null,

@@ -65,7 +65,7 @@ async function asset(src: string) {
     uploaded.set(src, `image-dry-${uploaded.size}`);
     return uploaded.get(src)!;
   }
-  // The file name keeps the local path (images__home__hero-team.jpg), so the site finds the photo's crop and kind (lib/data/focal.ts localPath).
+  // The file name keeps the local path (images__team__team-group.jpg), so the site finds the photo's crop and kind (lib/data/focal.ts localPath).
   const doc = await client.assets.upload("image", createReadStream(file), { filename: src.replace(/^\/+/, "").replace(/\//g, "__") });
   uploaded.set(src, doc._id);
   process.stdout.write(".");

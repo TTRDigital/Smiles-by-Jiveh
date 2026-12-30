@@ -4,8 +4,12 @@ import type { Img } from "../types";
 
 export const images = {
   logo: { src: "/images/brand/logo-jiveh-aesthetics.png", alt: "Jiveh Aesthetics", width: 1000, height: 331 },
-  favicon: { src: "/images/brand/favicon.png", alt: "Jiveh Aesthetics", width: 512, height: 512 },
-  heroVideoPoster: { src: "/images/home/hero-team.webp", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 1280, height: 720 },
+  favicon: { src: "/images/brand/icon-jiveh-aesthetics-192.png", alt: "Jiveh Aesthetics", width: 192, height: 192 },
+  // The team photo's file had the old "Smiles By Jiveh" logo printed across its lower part (Dec 23, 2026): both copies below are cut above it.
+  // Wide, for the home banner only.
+  heroVideoPoster: { src: "/images/home/team-banner.webp", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 2560, height: 888 },
+  // The same photo closer in, for the pages, and for link previews and Google (1200 by 630).
+  teamFrontDesk: { src: "/images/home/team-front-desk.jpg", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 1200, height: 630 },
   ctaBand: { src: "/images/home/cta-banner.webp", alt: "Smiling patient at a dental checkup, with gloved hands holding dental tools", width: 1935, height: 812 },
   homeConsultation: { src: "/images/home/consultation.webp", alt: "Smiling patient during a consultation at Jiveh Aesthetics", width: 1402, height: 1122 },
   drJiveh: { src: "/images/team/dr-farokh-jiveh.jpg", alt: "Dr. Farokh Jiveh", width: 1121, height: 1403 },
@@ -18,7 +22,8 @@ export const images = {
   serviceAllOnX: { src: "/images/treatments/all-on-x-patient.jpg", alt: "Smiling woman with a confident smile", width: 561, height: 338 },
   serviceAlignment: { src: "/images/treatments/clear-aligners.jpg", alt: "Smiling man holding a clear aligner", width: 1492, height: 1054 },
   serviceSurgical: { src: "/images/treatments/surgical-implant-rehabilitation.webp", alt: "Smiling woman seated in a bright dental office", width: 1023, height: 1537 },
-  generalHero: { src: "/images/treatments/general-dentistry.webp", alt: "Patient reviewing her smile plan on a tablet with the dentist", width: 1717, height: 916 },
+  // Cut left of a cup and a book with the old name on them (Dec 23, 2026).
+  generalHero: { src: "/images/treatments/general-dentistry-visit.webp", alt: "Patient reviewing her smile plan on a tablet with the dentist", width: 1422, height: 916 },
   generalCta: { src: "/images/treatments/general-dentistry-consultation.webp", alt: "Smiling patient talking with the dentist", width: 1692, height: 929 },
   hygieneVisit: { src: "/images/treatments/dental-cleaning.webp", alt: "Smiling patient in the dental chair with a hygienist", width: 1536, height: 1024 },
   bridgesHero: { src: "/images/treatments/dental-bridges.webp", alt: "Smiling man with before and after photos of a dental bridge closing a gap", width: 1536, height: 1024 },
@@ -75,10 +80,11 @@ export const images = {
   baPortrait: { src: "/images/before-after/smile-makeover-woman.jpg", alt: "Smile makeover patient before and after", width: 2000, height: 1066 },
   baFrontTeeth: { src: "/images/before-after/front-teeth.jpg", alt: "Before and after: broken, discolored front teeth restored", width: 1200, height: 630 },
   baPortraitCurly: { src: "/images/before-after/portrait-woman.jpg", alt: "Patient portrait before and after her smile makeover", width: 1000, height: 1475 },
-  compare1: { src: "/images/before-after/smile-1.webp", alt: "Before and after smile transformation by Jiveh Aesthetics", width: 1080, height: 1350 },
-  compare2: { src: "/images/before-after/smile-2.webp", alt: "Before and after porcelain veneers by Jiveh Aesthetics", width: 1080, height: 1350 },
-  compare3: { src: "/images/before-after/smile-3.webp", alt: "Before and after smile enhancement by Jiveh Aesthetics", width: 1080, height: 1350 },
-  compare4: { src: "/images/before-after/smile-4.webp", alt: "Before and after smile transformation by Jiveh Aesthetics", width: 1080, height: 1350 },
+  // Cut above the old logo that was printed in the bottom left corner (Dec 23, 2026).
+  compare1: { src: "/images/before-after/smile-pair-1.webp", alt: "Before and after smile transformation by Jiveh Aesthetics", width: 1080, height: 1184 },
+  compare2: { src: "/images/before-after/smile-pair-2.webp", alt: "Before and after porcelain veneers by Jiveh Aesthetics", width: 1080, height: 1184 },
+  compare3: { src: "/images/before-after/smile-pair-3.webp", alt: "Before and after smile enhancement by Jiveh Aesthetics", width: 1080, height: 1184 },
+  compare4: { src: "/images/before-after/smile-pair-4.webp", alt: "Before and after smile transformation by Jiveh Aesthetics", width: 1080, height: 1184 },
   veneersMobile1: { src: "/images/before-after/veneers-mobile-1.jpg", alt: "Before and after porcelain veneers", width: 900, height: 1096 },
   veneersMobile2: { src: "/images/before-after/veneers-mobile-2.jpg", alt: "Before and after smile transformation", width: 900, height: 1149 },
   veneersMobile3: { src: "/images/before-after/veneers-mobile-3.jpg", alt: "Before and after porcelain veneers", width: 900, height: 1131 },
