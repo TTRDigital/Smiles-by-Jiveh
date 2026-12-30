@@ -4,6 +4,8 @@ import type { Img } from "../types";
 
 export const images = {
   logo: { src: "/images/brand/logo-jiveh-aesthetics.png", alt: "Jiveh Aesthetics", width: 1000, height: 331 },
+  // The main logo, with the tagline (Katrin, Dec 28: "The main logo is this:"): the header from tablets up. Phones keep the name-only logo above, where the tagline would be too small to read.
+  logoMain: { src: "/images/brand/logo-jiveh-aesthetics-main.png", alt: "Jiveh Aesthetics", width: 1000, height: 431 },
   favicon: { src: "/images/brand/icon-jiveh-aesthetics-192.png", alt: "Jiveh Aesthetics", width: 192, height: 192 },
   // The team photo's file had the old "Smiles By Jiveh" logo printed across its lower part (Dec 23, 2026): both copies below are cut above it.
   // Wide, for the home banner only.

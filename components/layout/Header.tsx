@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { images } from "@/lib/data/images";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -74,7 +75,9 @@ export function Header({ nav, cta, phone, phoneHref, address, mapsUrl, logo }: P
       >
         <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-6 xl:h-[84px]">
           <Link href="/" className="shrink-0" aria-label={`${logo.alt || "Jiveh Aesthetics"} home`}>
-            <Image src={logo.src} alt={logo.alt || "Jiveh Aesthetics"} width={1000} height={331} priority sizes="170px" className="h-[32px] w-auto sm:h-[48px] xl:h-[56px]" />
+            {/* Phones: the name-only logo (the main logo's tagline would be about 2 px tall). From tablets up: the main logo, with the tagline. */}
+            <Image src={logo.src} alt={logo.alt || "Jiveh Aesthetics"} width={1000} height={331} priority sizes="100px" className="h-[32px] w-auto sm:hidden" />
+            <Image src={images.logoMain.src} alt={logo.alt || "Jiveh Aesthetics"} width={images.logoMain.width} height={images.logoMain.height} priority sizes="150px" className="hidden h-[56px] w-auto sm:block xl:h-[66px]" />
           </Link>
 
           <nav aria-label="Main menu" className="ml-auto hidden h-full items-center pl-10 xl:flex 2xl:pl-16">
