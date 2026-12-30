@@ -4,8 +4,13 @@
  * The webhook comes from the GHL_WEBHOOK_URL environment variable (Vercel >
  * Project > Settings > Environment Variables). Until it is set, requests are
  * refused with 503 and the form asks the visitor to call.
+ * TTR OS first (TTR-5054; lib/ttr-os.ts): once TTR_FORM_SECRET is set, a signed copy goes to the TTR OS form guard before
+ * GoHighLevel. Only what it keeps as a lead goes on; a pitch or scam it files under "Not a customer", and a bot it refuses,
+ * stop there (the visitor sees the normal thank-you). When TTR OS can't say, the request goes on as before, so no patient
+ * is lost. A test ("[TEST]" from an agency address) goes to TTR OS only, never to GoHighLevel.
  */
 import { MIN_FILL_MS, serviceOptions } from "@/lib/lead-options";
+import { goesOn, sendToTtrOs, ttrOsSettings, type TtrOsAnswer } from "@/lib/ttr-os";
 
 type In = Record<string, unknown>;
 
@@ -66,6 +71,35 @@ export async function POST(request: Request) {
   const tooFast = elapsed !== null && elapsed < MIN_FILL_MS;
   if (trapFilled && tooFast) return reply(200, { ok: true });
   const spamCheck = trapFilled ? "suspect: hidden field filled" : tooFast ? `suspect: sent in ${elapsed} ms` : "ok";
+
+  // TTR OS first (TTR-5054).
+  const fullName = form === "contact" ? lead.name : `${lead.first_name} ${lead.last_name}`.trim();
+  const testDomains = ((process.env.LEAD_TEST_DOMAINS ?? "").trim() || "ttrdigitalmarketing.com").toLowerCase().split(/[,\s]+/).filter(Boolean);
+  const test = /^\s*\[TEST\]/i.test(lead.message) && testDomains.includes(lead.email.toLowerCase().split("@")[1] ?? "");
+  const ttr = ttrOsSettings();
+  let answer: TtrOsAnswer | null = null;
+  if (ttr.settings) {
+    const extra: Record<string, string> = {};
+    if (lead.service) extra.Service = lead.service;
+    if (lead.preferred_time) extra["Preferred time"] = lead.preferred_time;
+    if (spamCheck !== "ok") extra["Spam check"] = spamCheck;
+    answer = await sendToTtrOs(
+      { form: form === "contact" ? "Contact form" : "Appointment form", name: fullName, email: lead.email, phone: lead.phone, message: lead.message, fields: extra,
+        page: text(input, "page_url", 1000) || `https://smilesbyjiveh.com/${form === "contact" ? "contact" : "appointment"}/`, test,
+        ip: (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim(), userAgent: request.headers.get("user-agent") ?? undefined },
+      ttr.settings,
+    );
+    if (answer.result === "unknown") console.error(`[lead] TTR OS did not say what it did (${answer.status ?? "no answer"}${answer.reason ? `, ${answer.reason}` : ""}): sending on to GoHighLevel.`);
+  }
+  if (test) {
+    const kept = answer?.result === "lead" || answer?.result === "not_customer";
+    console.log(`[lead] test request: TTR OS ${answer?.result ?? "not connected"}; not sent to GoHighLevel.`);
+    return reply(kept ? 200 : 502, { ok: kept, delivered: false, test: true });
+  }
+  if (!goesOn(answer)) {
+    console.log(`[lead] TTR OS ${answer!.result === "not_customer" ? "filed it under Not a customer" : `refused it (${answer!.reason})`}: not sent to GoHighLevel.`);
+    return reply(200, { ok: true });
+  }
 
   const webhook = (process.env.GHL_WEBHOOK_URL ?? "").trim().replace(/^["']|["']$/g, "");
   if (!webhook.startsWith("https://")) {
