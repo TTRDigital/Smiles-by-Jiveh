@@ -10,7 +10,7 @@
  * is lost. A test ("[TEST]" from an agency address) goes to TTR OS only, never to GoHighLevel.
  */
 import { MIN_FILL_MS, serviceOptions } from "@/lib/lead-options";
-import { goesOn, sendToTtrOs, ttrOsSettings, type TtrOsAnswer } from "@/lib/ttr-os";
+import { ATTRIBUTION_KEYS, goesOn, sendToTtrOs, ttrOsSettings, type TtrOsAnswer } from "@/lib/ttr-os";
 
 type In = Record<string, unknown>;
 
@@ -86,6 +86,8 @@ export async function POST(request: Request) {
     answer = await sendToTtrOs(
       { form: form === "contact" ? "Contact form" : "Appointment form", name: fullName, email: lead.email, phone: lead.phone, message: lead.message, fields: extra,
         page: text(input, "page_url", 1000) || `https://smilesbyjiveh.com/${form === "contact" ? "contact" : "appointment"}/`, test,
+        referrer: text(input, "referrer", 1000), landing: text(input, "landing_page", 1000),
+        attribution: Object.fromEntries(ATTRIBUTION_KEYS.map((k) => [k, text(input, k, 300)])),
         ip: (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim(), userAgent: request.headers.get("user-agent") ?? undefined },
       ttr.settings,
     );
