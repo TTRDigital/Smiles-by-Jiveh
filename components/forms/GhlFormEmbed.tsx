@@ -22,7 +22,7 @@ import { preconnect } from "react-dom";
  */
 export function GhlFormEmbed({
   formId,
-  title = "Smiles by Jiveh Main Form",
+  title = "Jiveh Aesthetics appointment form",   // the frame's name for screen readers; the form in GoHighLevel keeps its own
   height = 523,
   eager = false,
 }: {

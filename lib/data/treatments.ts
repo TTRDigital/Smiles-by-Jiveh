@@ -1754,7 +1754,7 @@ export const fallbackTreatments: Treatment[] = [
       },
     ],
     seo: {
-      title: "Full Mouth Dental Reconstruction in Royal Palm Beach, FL",
+      title: "Full Mouth Reconstruction in Royal Palm Beach, FL - Jiveh Aesthetics",
       description: "When teeth become worn, broken, failing, or missing, everyday activities like eating, smiling, and speaking can become frustrating. Full mouth…",
     },
   },

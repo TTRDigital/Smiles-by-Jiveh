@@ -9,6 +9,8 @@ export const images = {
   // Wide, for the home banner only.
   heroVideoPoster: { src: "/images/home/team-banner.webp", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 2560, height: 888 },
   // The same photo closer in, for the pages, and for link previews and Google (1200 by 630).
+  // The link preview for pages without a photo of their own: the Jiveh Aesthetics main logo on black (brand kit, color-on-dark), 1200 by 630
+  shareLogo: { src: "/images/brand/share-jiveh-aesthetics.png", alt: "Jiveh Aesthetics: cosmetic, implant and biological dentistry", width: 1200, height: 630 },
   teamFrontDesk: { src: "/images/home/team-front-desk.jpg", alt: "Dr. Farokh Jiveh and the Jiveh Aesthetics team in the office", width: 1200, height: 630 },
   ctaBand: { src: "/images/home/cta-banner.webp", alt: "Smiling patient at a dental checkup, with gloved hands holding dental tools", width: 1935, height: 812 },
   homeConsultation: { src: "/images/home/consultation.webp", alt: "Smiling patient during a consultation at Jiveh Aesthetics", width: 1402, height: 1122 },
