@@ -47,3 +47,12 @@ test("TTR OS's answer: lead, not a customer, refused, or unknown when it is down
   const down = (async () => { throw Object.assign(new Error("x"), { name: "TypeError" }); }) as unknown as typeof fetch;
   assert.match((await sendToTtrOs(lead, s, down)).reason, /could not be reached/);
 });
+
+test("where the visit came from (TTR-6106): r is the first referrer, u the landing address with its codes, and each code as f_<code>", () => {
+  const p = new URLSearchParams(ttrOsBody({ ...lead, page: "https://smilesbyjiveh.com/appointment/", referrer: "https://www.google.com/",
+    landing: "https://smilesbyjiveh.com/teeth-whitening/?utm_source=google&utm_medium=cpc&gclid=abc", attribution: { utm_source: "google", utm_medium: "cpc", utm_campaign: "", gclid: "abc", fbclid: "fb1", other: "x" } }, "KEY", 1));
+  assert.deepEqual([p.get("p"), p.get("r"), p.get("u")], ["/appointment/", "https://www.google.com/", "https://smilesbyjiveh.com/teeth-whitening/?utm_source=google&utm_medium=cpc&gclid=abc"]);
+  assert.deepEqual([p.get("f_utm_source"), p.get("f_utm_medium"), p.get("f_utm_campaign"), p.get("f_gclid"), p.get("f_fbclid"), p.get("f_other")], ["google", "cpc", null, "abc", "fb1", null], "only the known codes, never empty ones");
+  const none = new URLSearchParams(ttrOsBody(lead, "KEY", 1));
+  assert.deepEqual([none.get("r"), none.get("u")], ["", lead.page], "without them, as before: no referrer and the form's page");
+});

@@ -35,6 +35,11 @@ export type TtrOsLead = {
   /** Every field as the visitor filled it, by label. */
   fields: Record<string, string>;
   page: string;
+  /** Where the visit came from (TTR-6106): the visit's first referrer and landing address (with its utm and gclid query), and the
+   *  campaign codes, as the form's hidden fields carry them (components/forms/AttributionCapture.tsx). TTR OS works out the source from them. */
+  referrer?: string;
+  landing?: string;
+  attribution?: Record<string, string>;
   /** TTR OS files it as a test and alerts nobody. */
   test?: boolean;
   ip?: string;
@@ -46,6 +51,9 @@ const MAX_FIELD = 2000;
 const cut = (s: string, n = MAX_FIELD) => (s.length > n ? s.slice(0, n) : s);
 /** A field label as a form key: "Preferred Time" -> "preferred_time". */
 const keyOf = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "field";
+
+/** The campaign codes TTR OS reads from a form (f_<code>), the same list as the tracker's. */
+export const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"] as const;
 
 /** The exact text to send and sign. */
 export function ttrOsBody(lead: TtrOsLead, key: string, now = Date.now()): string {
@@ -60,17 +68,23 @@ export function ttrOsBody(lead: TtrOsLead, key: string, now = Date.now()): strin
     if (Object.keys(extra).length >= 20) break;
     extra[k] = cut(String(value));
   }
+  const codes: Record<string, string> = {};
+  for (const k of ATTRIBUTION_KEYS) {
+    const v = (lead.attribution?.[k] || "").trim();
+    if (v) codes[`f_${k}`] = v.slice(0, 300);
+  }
   return new URLSearchParams({
     k: key,
     p: path.slice(0, 300),
-    r: "",
-    u: lead.page.slice(0, 1000),
+    r: (lead.referrer || "").slice(0, 1000),
+    u: (lead.landing || lead.page).slice(0, 1000),
     f_form: lead.form.slice(0, 100),
     f_name: lead.name.slice(0, 200),
     f_email: lead.email.slice(0, 254),
     f_phone: lead.phone.slice(0, 100),
     f_message: cut(lead.message),
     ...extra,
+    ...codes,
     ...(lead.test ? { f_test: "1" } : {}),
     ttr_bot: "unknown",
     // The visitor's address, so TTR OS's limits count the visitor and not this server.
