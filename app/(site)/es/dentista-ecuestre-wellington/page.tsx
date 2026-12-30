@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { Community, communityMetadata } from "@/components/sections/Community";
 import { equestrian, equestrianEs as page } from "@/lib/data/communities";
 import { spanishEquestrianOnHold } from "@/lib/data/on-hold";
@@ -9,6 +9,6 @@ export const metadata: Metadata = spanishEquestrianOnHold ? {} : communityMetada
 
 export default function EquestrianSpanishPage() {
   // Someone may already have this address. Temporary, so that no browser remembers it once the page is back.
-  if (spanishEquestrianOnHold) redirect(equestrian.path);
+  if (spanishEquestrianOnHold) permanentRedirect(equestrian.path);
   return <Community page={page} />;
 }

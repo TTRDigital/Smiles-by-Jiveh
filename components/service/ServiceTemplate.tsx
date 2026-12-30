@@ -268,7 +268,8 @@ function ServiceHero({
   const stats = whyStats(shared.whyChooseUs);
   // No review count: a typed-in number goes stale against Google (Ben, Dec 9).
   const trust = [
-    ...(settings.googleRating ? [{ value: settings.googleRating.toFixed(1), label: "on Google" }] : []),
+    // The Google rating is a review number: off while the review numbers are on hold (Kia, Dec 30: nothing unready on the site).
+    ...(settings.googleRating && !onHold.reviewNumbers ? [{ value: settings.googleRating.toFixed(1), label: "on Google" }] : []),
     ...stats,
   ];
   return (
@@ -411,7 +412,7 @@ function KorWords() {
     <div className="mx-auto max-w-[820px] text-center">
       <Display text="Tried Whitening Before? Try KöR." className="text-[30px] leading-[1.15] md:text-[44px]" statementClassName="md:text-[40px]!" />
       <p className="mt-5 text-[15px] leading-[1.8] md:text-[16.5px]">
-        KöR is professional whitening for stubborn stains. Your dentist plans it, and you do most of it at home.
+        KöR is considered the gold standard in professional teeth whitening. It works deeper than other systems to lift stubborn stains, and its results last longer, even for patients other treatments have left disappointed.
       </p>
     </div>
   );

@@ -2,6 +2,26 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/wedding-smile-package",
+      "destination": "/cosmetic-dentistry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wedding-smile-package/",
+      "destination": "/cosmetic-dentistry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/dentista-ecuestre-wellington",
+      "destination": "/equestrian-dentist-wellington/",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/dentista-ecuestre-wellington/",
+      "destination": "/equestrian-dentist-wellington/",
+      "statusCode": 301
+    },
+    {
       "source": "/appoinment",
       "destination": "/appointment/",
       "statusCode": 301

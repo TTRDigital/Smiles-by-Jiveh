@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getContentPage, getContentPages, getHome, getShared, getSiteSettings, getTestimonials, getTreatment, getTreatments } from "@/lib/content";
 import { onHold, WEDDING_ON_HOLD_PATH, WEDDING_SLUG } from "@/lib/data/on-hold";
 import { pageMetadata } from "@/lib/seo";
@@ -45,7 +45,7 @@ const hubNames = { general: "General Dentistry", cosmetic: "Cosmetic Dentistry",
 export default async function SlugPage(props: Props) {
   const { slug } = await props.params;
   // Someone may already have this address. Temporary, so that no browser remembers it once the page is back.
-  if (onHold.packages && slug === WEDDING_SLUG) redirect(WEDDING_ON_HOLD_PATH);
+  if (onHold.packages && slug === WEDDING_SLUG) permanentRedirect(WEDDING_ON_HOLD_PATH);
   const [t, shared, settings, reviews, home] = await Promise.all([getTreatment(slug), getShared(), getSiteSettings(), getTestimonials(), getHome()]);
   if (!t) {
     const page = await getContentPage(slug);

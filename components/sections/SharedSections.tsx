@@ -5,6 +5,7 @@ import { Pill } from "@/components/ui/Pill";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
 import { ReviewsWidget } from "@/components/sections/Reviews";
 import { StackCards } from "@/components/ui/StackCards";
+import { onHold } from "@/lib/data/on-hold";
 
 /**
  * The figures in the strip, only when the Why Choose copy itself says them ("since 1997", "over 28 years",
@@ -161,8 +162,8 @@ export function ReviewsCard({ data, settings, reviews, id }: { data: SharedSecti
           <ReviewsWidget
             widgetId={settings.reviewsWidgetId}
             reviews={reviews}
-            rating={settings.googleRating}
-            count={settings.reviewCount}
+            rating={onHold.reviewNumbers ? undefined : settings.googleRating}
+            count={onHold.reviewNumbers ? undefined : settings.reviewCount}
             reviewsUrl={settings.reviewsUrl}
             writeReviewUrl={settings.writeReviewUrl}
           />
