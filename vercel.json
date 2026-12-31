@@ -327,6 +327,16 @@
       "source": "/tmj-treatment.html/",
       "destination": "/tmj-treatment/",
       "permanent": true
+    },
+    {
+      "source": "/images-smiles-by-jiveh/dental-treatment/dental-crown-1.jpg",
+      "destination": "/dental-crowns/",
+      "permanent": true
+    },
+    {
+      "source": "/images-smiles-by-jiveh/dental-treatment/dental-crown-1.jpg/",
+      "destination": "/dental-crowns/",
+      "permanent": true
     }
   ],
   "headers": [
