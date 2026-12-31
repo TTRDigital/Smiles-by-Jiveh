@@ -9,6 +9,7 @@ import { ReadMore } from "@/components/ui/ReadMore";
 import { Slider } from "@/components/ui/Slider";
 import { focal } from "@/lib/data/focal";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /**
  * Inner page header: eyebrow, large serif heading and intro beside a big
@@ -24,7 +25,7 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
         {imgs.map((img, i) => (
           // Each photo keeps its own shape: these are before/after photos with labels printed on them.
           <div key={img.src} data-hero-photo="" className="relative overflow-hidden rounded-[var(--radius-card)]" style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : "3 / 2" }}>
-            <Image src={img.src} alt={img.alt || hero.heading} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className="object-cover" style={{ objectPosition: focal(img.src) }} />
+            <Image {...ttrAttr(img)} src={img.src} alt={img.alt || hero.heading} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className="object-cover" style={{ objectPosition: focal(img.src) }} />
           </div>
         ))}
       </div>
@@ -38,7 +39,7 @@ export function PageHero({ hero }: { hero: PageHeroContent }) {
             className="relative w-full overflow-hidden rounded-[var(--radius-panel)] bg-paper"
             style={{ aspectRatio: imgs[0].width && imgs[0].height ? `${imgs[0].width} / ${imgs[0].height}` : "4 / 5" }}
           >
-            <Image src={img.src} alt={img.alt || hero.heading} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className={i === 0 ? "object-cover" : "object-contain"} style={i === 0 ? { objectPosition: focal(img.src) } : undefined} />
+            <Image {...ttrAttr(img)} src={img.src} alt={img.alt || hero.heading} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="(min-width: 1340px) 720px, (min-width: 1024px) 55vw, 100vw" className={i === 0 ? "object-cover" : "object-contain"} style={i === 0 ? { objectPosition: focal(img.src) } : undefined} />
           </div>
         ))}
       </Slider>

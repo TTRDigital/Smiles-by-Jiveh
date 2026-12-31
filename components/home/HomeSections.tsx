@@ -18,6 +18,7 @@ import { heroVideoFiles, images } from "@/lib/data/images";
 import { Slider } from "@/components/ui/Slider";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { focal } from "@/lib/data/focal";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /* Home rhythm: film banner -> philosophy + stacking cards -> story with its photo -> numbers band -> services gallery ->
    Dr. Jiveh -> why choose -> before & after -> reviews -> stacking process -> contact -> closing call.
@@ -47,7 +48,7 @@ export function HomeHero({ hero }: { hero: HomeContent["hero"] }) {
       <div className="hero-media" data-full-bleed="">
         {/* A photo much wider than the screen fills only the top of a landscape banner (else the type would cover the faces), and shows only its middle on phones, so it loads larger. */}
         <div data-hero-photo="" className={`${wide ? "hero-photo-wide " : ""}drift absolute inset-0 origin-top`}>
-          <Image src={hero.image.src} alt={hero.image.alt ?? ""} fill priority fetchPriority="high" sizes={wide ? "(max-width: 899px) 170vw, (orientation: portrait) 170vw, 130vw" : "(orientation: portrait) 100vw, 110vw"} className="object-cover" style={{ objectPosition: focal(hero.image.src) }} />
+          <Image {...ttrAttr(hero.image)} src={hero.image.src} alt={hero.image.alt ?? ""} fill priority fetchPriority="high" sizes={wide ? "(max-width: 899px) 170vw, (orientation: portrait) 170vw, 130vw" : "(orientation: portrait) 100vw, 110vw"} className="object-cover" style={{ objectPosition: focal(hero.image.src) }} />
         </div>
         <div className="absolute inset-0">
           <HeroVideo url={hero.videoUrl} files={heroVideoFiles} />
@@ -138,7 +139,7 @@ export function HomeAbout({ about }: { about: HomeContent["about"] }) {
     <section className="pb-24 md:pb-32">
       <div className="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
         <div data-reveal="up" className="photo-frame parallax relative aspect-[5/4] overflow-hidden rounded-[var(--radius-panel)]">
-          <Image src={about.image.src} alt={about.image.alt || about.heading} fill sizes="(min-width: 1340px) 820px, (min-width: 1024px) 62vw, 110vw" className="object-cover object-[50%_30%]" style={{ objectPosition: focal(about.image.src) }} />
+          <Image {...ttrAttr(about.image)} src={about.image.src} alt={about.image.alt || about.heading} fill sizes="(min-width: 1340px) 820px, (min-width: 1024px) 62vw, 110vw" className="object-cover object-[50%_30%]" style={{ objectPosition: focal(about.image.src) }} />
         </div>
         <div data-reveal="up" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
           <span aria-hidden="true" className="mb-7 block h-px w-14 bg-sand" />
@@ -176,7 +177,7 @@ export function HomeServices({ services }: { services: HomeContent["services"] }
               <Link key={s.title} href={s.href} className="group block h-full">
                 {/* 3:2 like most of these photos, the whole photo shown (contain), so no one is cut off (Kia, Dec 9). */}
                 <span className="photo-frame relative block aspect-[3/2] overflow-hidden rounded-[var(--radius-card)] bg-mist">
-                  <Image
+                  <Image {...ttrAttr(s.image)}
                     src={s.image.src}
                     alt={s.image.alt || s.title}
                     fill
@@ -209,7 +210,7 @@ export function HomeDoctor({ doctor }: { doctor: HomeContent["doctor"] }) {
           <div data-reveal="left" className="w-full max-w-[460px] justify-self-center md:max-w-none md:self-stretch">
             {/* The portrait is a cut-out on white: shown whole (contain) on an ivory-to-teal panel, in a white border. */}
             <div className="photo-frame relative aspect-[1121/1403] overflow-hidden rounded-[var(--radius-panel)] md:sticky md:top-28 bg-[linear-gradient(180deg,#f5f2e9_0%,#d3e0e0_100%)] [&_img]:mix-blend-multiply">
-              <Image src={doctor.image.src} alt={doctor.image.alt || doctor.heading} fill sizes="(min-width: 1340px) 480px, (min-width: 768px) 40vw, 100vw" className="object-contain object-bottom" />
+              <Image {...ttrAttr(doctor.image)} src={doctor.image.src} alt={doctor.image.alt || doctor.heading} fill sizes="(min-width: 1340px) 480px, (min-width: 768px) 40vw, 100vw" className="object-contain object-bottom" />
             </div>
           </div>
           <div data-reveal="up">
@@ -287,7 +288,7 @@ export function HomeBeforeAfter({ data }: { data: HomeContent["beforeAfter"] }) 
           <Slider label={data.heading} slide="basis-full sm:basis-[calc(50%-10px)] md:basis-[calc(50%-12px)] lg:basis-[calc(25%-18px)]" gap="gap-5 md:gap-6" arrows="below">
             {data.images.map((img) => (
               <figure key={img.src} className="photo-frame relative aspect-[1080/1184] overflow-hidden rounded-[var(--radius-card)]">
-                <Image src={img.src} alt={img.alt || data.heading} fill sizes="(min-width: 1340px) 380px, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, 80vw" className="object-cover object-top" />
+                <Image {...ttrAttr(img)} src={img.src} alt={img.alt || data.heading} fill sizes="(min-width: 1340px) 380px, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, 80vw" className="object-cover object-top" />
                 <figcaption className="absolute inset-x-0 top-[46.2%] flex h-[13.1%] items-center justify-between bg-ivory/95 px-4 text-[12px] font-bold uppercase tracking-[0.18em] text-teal shadow-[0_8px_20px_-12px_rgb(0_0_0/0.4)] md:px-5 md:text-[12px]">
                   <span className="flex items-center gap-1.5">
                     <ArrowUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
@@ -316,7 +317,7 @@ export function HomeCtaBand({ band }: { band: HomeContent["ctaBand"] }) {
           {band.image ? (
             // The live site's closing banner photo, with nothing laid over it (the smile stays clear); text beside it.
             <div className="relative aspect-[16/9] overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[460px]">
-              <Image src={band.image.src} alt={band.image.alt || images.ctaBand.alt} fill sizes="(min-width: 1024px) 1100px, 120vw" className="object-cover object-[66%_0%]" />
+              <Image {...ttrAttr(band.image)} src={band.image.src} alt={band.image.alt || images.ctaBand.alt} fill sizes="(min-width: 1024px) 1100px, 120vw" className="object-cover object-[66%_0%]" />
             </div>
           ) : null}
           <div className="flex flex-col items-start justify-center px-6 py-12 md:px-12 md:py-14 lg:order-1 lg:min-h-[460px] lg:px-16 lg:py-16" data-reveal="up">

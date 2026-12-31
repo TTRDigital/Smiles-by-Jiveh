@@ -6,6 +6,7 @@ import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { RichText } from "@/components/ui/RichText";
 import { focal } from "@/lib/data/focal";
 import type { V2Page } from "./types";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /* Pieces both smiles-v2 layouts use: the byline, the booking buttons, the questions, the related pages. */
 
@@ -14,7 +15,7 @@ export function Byline({ page, className = "" }: { page: V2Page; className?: str
   return (
     <div className={`flex items-center gap-4 ${className}`}>
       <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-mist ring-2 ring-white">
-        <Image src={page.doctor.src} alt={page.doctor.alt} fill sizes="96px" className="object-cover object-top" />
+        <Image {...ttrAttr(page.doctor)} src={page.doctor.src} alt={page.doctor.alt} fill sizes="96px" className="object-cover object-top" />
       </span>
       <span className="min-w-0 text-[14px] leading-[1.5]">
         <Link href="/meet-dr-jiveh/" className="block font-display text-[18px] font-light text-heading hover:text-teal">
@@ -75,7 +76,7 @@ export function RelatedCards({ page }: { page: V2Page }) {
         <li key={s.href}>
           <Link href={s.href} className="group block h-full">
             <span className="photo-frame relative block aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-mist">
-              <Image
+              <Image {...ttrAttr(s.image)}
                 src={s.image.src}
                 alt={s.image.alt || s.title}
                 fill
@@ -105,7 +106,7 @@ export function BeforeAfterGrid({ page, sizes }: { page: V2Page; sizes: string }
     <ul className={`grid gap-5 md:gap-6 ${page.beforeAfter.length > 1 ? "sm:grid-cols-2" : ""}`}>
       {page.beforeAfter.map((img) => (
         <li key={img.src} className="photo-frame overflow-hidden rounded-[var(--radius-card)] bg-white">
-          <Image src={img.src} alt={img.alt} width={img.width ?? 1000} height={img.height ?? 1000} sizes={sizes} className="h-auto w-full" />
+          <Image {...ttrAttr(img)} src={img.src} alt={img.alt} width={img.width ?? 1000} height={img.height ?? 1000} sizes={sizes} className="h-auto w-full" />
         </li>
       ))}
     </ul>

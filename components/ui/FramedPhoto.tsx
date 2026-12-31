@@ -4,6 +4,7 @@ import type { Img } from "@/lib/types";
 import { photoKey } from "@/lib/safe-content";
 import people from "@/lib/data/people-photos.json";
 import trimData from "@/lib/data/photo-trim.json";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 const keepBoxes = people.people as Record<string, number[] | null>;
 const trims = trimData.trims as Record<string, number[]>;
@@ -105,7 +106,7 @@ export function FramedPhoto({
         } as CSSProperties
       }
     >
-      <Image
+      <Image {...ttrAttr(img)}
         src={img.src}
         alt={alt ?? img.alt}
         fill

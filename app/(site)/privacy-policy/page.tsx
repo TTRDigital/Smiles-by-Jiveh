@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPrivacy } from "@/lib/content";
+import { getPrivacy, swapped } from "@/lib/content";
 import { PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
 import { isPlaceholder } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PrivacyPage() {
-  const page = await getPrivacy();
+  const page = await swapped("/privacy-policy/", getPrivacy());
   return (
     <section className="container-x pb-24 pt-10 md:pb-32 md:pt-16">
       <PageJsonLd path="/privacy-policy/" />

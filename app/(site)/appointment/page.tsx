@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import { Clock4, Mail, MapPin, Phone } from "lucide-react";
-import { getAppointment, getSiteSettings } from "@/lib/content";
+import { getAppointment, getSiteSettings, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { appointmentSafety } from "@/lib/data/safety";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -29,7 +29,7 @@ function Row({ icon, title, children }: { icon: React.ReactNode; title: string; 
 }
 
 export default async function AppointmentPage() {
-  const [page, s] = await Promise.all([getAppointment(), getSiteSettings()]);
+  const [page, s] = await Promise.all([swapped("/appointment/", getAppointment()), getSiteSettings()]);
   const address = `${s.street}, ${s.city}, ${s.region} ${s.postalCode}`;
   const ghl = page.ghlFormId && page.ghlFormId.toLowerCase() !== "off" ? page.ghlFormId.trim() : "";
   return (

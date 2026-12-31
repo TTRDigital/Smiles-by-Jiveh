@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useId, useState } from "react";
 import type { Img } from "@/lib/types";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /**
  * Dr. Jiveh's own before and after photos (the live home page's gallery), large, one case at a time with a drag
@@ -28,7 +29,7 @@ export function BeforeAfterCompare({ images, label, priority = false }: { images
   // each view is an equal strip clear of all three: the before from 94 to 563, the after from 715 to 1184. Measured from
   // the top, it holds for both the full-length copies and this site's own, which end at 1184.
   const half = (which: "before" | "after") => (
-    <Image
+    <Image {...ttrAttr(img)}
       src={img.src}
       alt={which === "before" ? `Before: ${img.alt}` : `After: ${img.alt}`}
       width={img.width ?? 1080}
@@ -94,7 +95,7 @@ export function BeforeAfterCompare({ images, label, priority = false }: { images
               >
                 {/* The after strip as the thumbnail, at its own shape and as high as the button: the sides are cut. */}
                 <span className="absolute inset-y-0 left-1/2 block -translate-x-1/2" style={{ aspectRatio: `1080 / ${WINDOW}` }}>
-                  <Image src={im.src} alt="" width={im.width ?? 1080} height={im.height ?? 1184} sizes="150px" className="absolute left-0 h-auto w-full max-w-none object-cover" style={AFTER} />
+                  <Image {...ttrAttr(im)} src={im.src} alt="" width={im.width ?? 1080} height={im.height ?? 1184} sizes="150px" className="absolute left-0 h-auto w-full max-w-none object-cover" style={AFTER} />
                 </span>
               </button>
             </li>

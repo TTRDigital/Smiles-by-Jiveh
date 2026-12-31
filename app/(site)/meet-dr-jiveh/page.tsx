@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FramedPhoto } from "@/components/ui/FramedPhoto";
-import { getDoctor, getSiteSettings } from "@/lib/content";
+import { getDoctor, getSiteSettings, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, doctorSchema } from "@/lib/schema";
 import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
@@ -13,6 +13,7 @@ import { ReadMore } from "@/components/ui/ReadMore";
 import { richLength } from "@/lib/rich";
 import { CheckColumns } from "@/components/sections/CheckColumns";
 import { PageReviews } from "@/components/sections/PageReviews";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getDoctor();
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function MeetDrJivehPage() {
-  const [page, settings] = await Promise.all([getDoctor(), getSiteSettings()]);
+  const [page, settings] = await Promise.all([swapped("/meet-dr-jiveh/", getDoctor()), getSiteSettings()]);
   return (
     <div>
       <PageJsonLd path="/meet-dr-jiveh/" />
@@ -42,7 +43,7 @@ export default async function MeetDrJivehPage() {
         </div>
         <div className="flex justify-center md:justify-end">
           <div className="relative aspect-[1121/1403] w-full max-w-[480px] overflow-hidden photo-frame rounded-[var(--radius-panel)] bg-[linear-gradient(180deg,#f5f2e9_0%,#cddcdc_100%)] [&_img]:mix-blend-multiply">
-            <Image src={page.hero.image.src} alt={page.hero.image.alt || page.hero.heading} fill priority fetchPriority="high" sizes="(min-width: 768px) 480px, 100vw" className="object-cover" />
+            <Image {...ttrAttr(page.hero.image)} src={page.hero.image.src} alt={page.hero.image.alt || page.hero.heading} fill priority fetchPriority="high" sizes="(min-width: 768px) 480px, 100vw" className="object-cover" />
           </div>
         </div>
       </section>

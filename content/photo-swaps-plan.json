@@ -1,0 +1,374 @@
+{
+ "/": [
+  {
+   "from": "/images/home/team-banner.webp",
+   "file": "/images/home/team-banner.webp"
+  },
+  {
+   "from": "/images/home/consultation.webp",
+   "file": "/images/home/consultation.webp"
+  },
+  {
+   "from": "/images/treatments/cosmetic-dentistry.webp",
+   "file": "/images/treatments/cosmetic-dentistry.webp"
+  },
+  {
+   "from": "/images/treatments/porcelain-veneers.jpg",
+   "file": "/images/treatments/porcelain-veneers.jpg"
+  },
+  {
+   "from": "/images/treatments/all-on-x-patient.jpg",
+   "file": "/images/treatments/all-on-x-patient.jpg"
+  },
+  {
+   "from": "/images/treatments/clear-aligners.jpg",
+   "file": "/images/treatments/clear-aligners.jpg"
+  },
+  {
+   "from": "/images/treatments/surgical-implant-rehabilitation.webp",
+   "file": "/images/treatments/surgical-implant-rehabilitation.webp"
+  },
+  {
+   "from": "/images/team/dr-farokh-jiveh.jpg",
+   "file": "/images/team/dr-farokh-jiveh.jpg"
+  },
+  {
+   "from": "/images/before-after/smile-pair-1.webp",
+   "file": "/images/before-after/smile-pair-1.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-2.webp",
+   "file": "/images/before-after/smile-pair-2.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-3.webp",
+   "file": "/images/before-after/smile-pair-3.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-4.webp",
+   "file": "/images/before-after/smile-pair-4.webp"
+  },
+  {
+   "from": "/images/home/cta-banner.webp",
+   "file": "/images/home/cta-banner.webp"
+  }
+ ],
+ "/who-we-are/": [
+  {
+   "from": "/images/team/team-collage.jpg",
+   "file": "/images/team/team-collage.jpg"
+  },
+  {
+   "from": "/images/team/team-group.jpg",
+   "file": "/images/team/team-group.jpg"
+  }
+ ],
+ "/meet-dr-jiveh/": [
+  {
+   "from": "/images/team/dr-farokh-jiveh.jpg",
+   "file": "/images/team/dr-farokh-jiveh.jpg"
+  },
+  {
+   "from": "/images/team/dr-jiveh-treating-patient.jpg",
+   "file": "/images/team/dr-jiveh-treating-patient.jpg"
+  }
+ ],
+ "/insurance-payment-options/": [
+  {
+   "from": "/images/treatments/dental-cleaning.webp",
+   "file": "/images/treatments/dental-cleaning.webp"
+  },
+  {
+   "from": "/images/team/dr-jiveh-treating-patient.jpg",
+   "file": "/images/team/dr-jiveh-treating-patient.jpg"
+  }
+ ],
+ "/equestrian-dentist-wellington/": [
+  {
+   "from": "/images/team/dr-jiveh-treating-patient.jpg",
+   "file": "/images/team/dr-jiveh-treating-patient.jpg"
+  }
+ ],
+ "/es/dentista-ecuestre-wellington/": [
+  {
+   "from": "/images/team/dr-jiveh-treating-patient.jpg",
+   "file": "/images/team/dr-jiveh-treating-patient.jpg"
+  }
+ ],
+ "/dentist-away-from-home/": [
+  {
+   "from": "/images/team/team-group.jpg",
+   "file": "/images/team/team-group.jpg"
+  }
+ ],
+ "/general-dentistry/": [
+  {
+   "from": "/images/treatments/general-dentistry-visit.webp",
+   "file": "/images/treatments/general-dentistry-visit.webp"
+  },
+  {
+   "from": "/images/treatments/general-dentistry-consultation.webp",
+   "file": "/images/treatments/general-dentistry-consultation.webp"
+  }
+ ],
+ "/dental-cleanings/": [
+  {
+   "from": "/images/treatments/dental-cleaning.webp",
+   "file": "/images/treatments/dental-cleaning.webp"
+  },
+  {
+   "from": "/images/team/hygienist-treating-patient.webp",
+   "file": "/images/team/hygienist-treating-patient.webp"
+  }
+ ],
+ "/tooth-color-fillings/": [
+  {
+   "from": "/images/treatments/crown-filling-before-after.jpg",
+   "file": "/images/treatments/crown-filling-before-after.jpg"
+  },
+  {
+   "from": "/images/treatments/tooth-colored-filling-before-after.jpg",
+   "file": "/images/treatments/tooth-colored-filling-before-after.jpg"
+  }
+ ],
+ "/root-canal-treatment/": [
+  {
+   "from": "/images/treatments/root-canal.jpg",
+   "file": "/images/treatments/root-canal.jpg"
+  }
+ ],
+ "/gum-therapy/": [
+  {
+   "from": "/images/treatments/gum-health-connection.webp",
+   "file": "/images/treatments/gum-health-connection.webp"
+  },
+  {
+   "from": "/images/treatments/gum-health-overall-health.webp",
+   "file": "/images/treatments/gum-health-overall-health.webp"
+  },
+  {
+   "from": "/images/treatments/saliva-testing.webp",
+   "file": "/images/treatments/saliva-testing.webp"
+  },
+  {
+   "from": "/images/treatments/perio-protect.webp",
+   "file": "/images/treatments/perio-protect.webp"
+  }
+ ],
+ "/laser-dental-treatment/": [
+  {
+   "from": "/images/treatments/fotona-laser.webp",
+   "file": "/images/treatments/fotona-laser.webp"
+  }
+ ],
+ "/oral-surgery/": [
+  {
+   "from": "/images/treatments/oral-surgery.jpg",
+   "file": "/images/treatments/oral-surgery.jpg"
+  }
+ ],
+ "/sedation-dentistry/": [
+  {
+   "from": "/images/treatments/sedation-dentistry.jpg",
+   "file": "/images/treatments/sedation-dentistry.jpg"
+  }
+ ],
+ "/sleep-apnea-treatment/": [
+  {
+   "from": "/images/treatments/sleep-apnea.webp",
+   "file": "/images/treatments/sleep-apnea.webp"
+  }
+ ],
+ "/tmj-treatment/": [
+  {
+   "from": "/images/treatments/tmj-jaw-pain.webp",
+   "file": "/images/treatments/tmj-jaw-pain.webp"
+  }
+ ],
+ "/cosmetic-dentistry/": [
+  {
+   "from": "/images/treatments/cosmetic-dentistry.webp",
+   "file": "/images/treatments/cosmetic-dentistry.webp"
+  },
+  {
+   "from": "/images/treatments/smiling-man.webp",
+   "file": "/images/treatments/smiling-man.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-1.webp",
+   "file": "/images/before-after/smile-pair-1.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-2.webp",
+   "file": "/images/before-after/smile-pair-2.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-3.webp",
+   "file": "/images/before-after/smile-pair-3.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-4.webp",
+   "file": "/images/before-after/smile-pair-4.webp"
+  }
+ ],
+ "/teeth-whitening-treatment/": [
+  {
+   "from": "/images/team/team-group.jpg",
+   "file": "/images/team/team-group.jpg"
+  },
+  {
+   "from": "/images/before-after/smile-pair-1.webp",
+   "file": "/images/before-after/smile-pair-1.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-2.webp",
+   "file": "/images/before-after/smile-pair-2.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-3.webp",
+   "file": "/images/before-after/smile-pair-3.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-4.webp",
+   "file": "/images/before-after/smile-pair-4.webp"
+  }
+ ],
+ "/wedding-smile-package/": [
+  {
+   "from": "/images/treatments/cosmetic-dentistry.webp",
+   "file": "/images/treatments/cosmetic-dentistry.webp"
+  }
+ ],
+ "/dental-veneers/": [
+  {
+   "from": "/images/before-after/smile-pair-1.webp",
+   "file": "/images/before-after/smile-pair-1.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-2.webp",
+   "file": "/images/before-after/smile-pair-2.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-3.webp",
+   "file": "/images/before-after/smile-pair-3.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-4.webp",
+   "file": "/images/before-after/smile-pair-4.webp"
+  },
+  {
+   "from": "/images/before-after/veneers-mobile-2.jpg",
+   "file": "/images/before-after/veneers-mobile-2.jpg"
+  },
+  {
+   "from": "/images/before-after/veneers-mobile-1.jpg",
+   "file": "/images/before-after/veneers-mobile-1.jpg"
+  },
+  {
+   "from": "/images/before-after/veneers-mobile-3.jpg",
+   "file": "/images/before-after/veneers-mobile-3.jpg"
+  },
+  {
+   "from": "/images/before-after/veneers-mobile-4.jpg",
+   "file": "/images/before-after/veneers-mobile-4.jpg"
+  },
+  {
+   "from": "/images/before-after/portrait-woman.jpg",
+   "file": "/images/before-after/portrait-woman.jpg"
+  }
+ ],
+ "/smile-makeovers/": [
+  {
+   "from": "/images/treatments/smile-makeover-shade-guide.webp",
+   "file": "/images/treatments/smile-makeover-shade-guide.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-1.webp",
+   "file": "/images/before-after/smile-pair-1.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-2.webp",
+   "file": "/images/before-after/smile-pair-2.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-3.webp",
+   "file": "/images/before-after/smile-pair-3.webp"
+  },
+  {
+   "from": "/images/before-after/smile-pair-4.webp",
+   "file": "/images/before-after/smile-pair-4.webp"
+  }
+ ],
+ "/invisalign/": [
+  {
+   "from": "/images/treatments/invisalign.jpg",
+   "file": "/images/treatments/invisalign.jpg"
+  }
+ ],
+ "/clear-aligners/": [
+  {
+   "from": "/images/treatments/clear-aligners.jpg",
+   "file": "/images/treatments/clear-aligners.jpg"
+  }
+ ],
+ "/reconstructive-dentistry/": [
+  {
+   "from": "/images/before-after/reconstruction-smile.jpg",
+   "file": "/images/before-after/reconstruction-smile.jpg"
+  }
+ ],
+ "/dental-implants/": [
+  {
+   "from": "/images/treatments/dental-implant-model.webp",
+   "file": "/images/treatments/dental-implant-model.webp"
+  }
+ ],
+ "/all-on-x-full-arch-restoration/": [
+  {
+   "from": "/images/before-after/all-on-x-woman.jpg",
+   "file": "/images/before-after/all-on-x-woman.jpg"
+  },
+  {
+   "from": "/images/before-after/all-on-x-man.jpg",
+   "file": "/images/before-after/all-on-x-man.jpg"
+  }
+ ],
+ "/dental-crowns/": [
+  {
+   "from": "/images/treatments/dental-crowns.webp",
+   "file": "/images/treatments/dental-crowns.webp"
+  }
+ ],
+ "/dental-bridges/": [
+  {
+   "from": "/images/treatments/dental-bridges.webp",
+   "file": "/images/treatments/dental-bridges.webp"
+  }
+ ],
+ "/dentures/": [
+  {
+   "from": "/images/treatments/dentures.jpg",
+   "file": "/images/treatments/dentures.jpg"
+  }
+ ],
+ "/full-mouth-reconstruction/": [
+  {
+   "from": "/images/before-after/full-mouth-reconstruction-man.jpg",
+   "file": "/images/before-after/full-mouth-reconstruction-man.jpg"
+  },
+  {
+   "from": "/images/before-after/smile-makeover-woman.jpg",
+   "file": "/images/before-after/smile-makeover-woman.jpg"
+  },
+  {
+   "from": "/images/before-after/front-teeth.jpg",
+   "file": "/images/before-after/front-teeth.jpg"
+  }
+ ],
+ "/worn-teeth-rehabilitation/": [
+  {
+   "from": "/images/before-after/worn-teeth.jpg",
+   "file": "/images/before-after/worn-teeth.jpg"
+  }
+ ]
+}

@@ -8,6 +8,7 @@ import { focal } from "@/lib/data/focal";
 import { firstParagraph } from "./content";
 import { BeforeAfterGrid, BookButtons, Byline, FaqList, RelatedCards } from "./parts";
 import type { V2Page } from "./types";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /*
  * Direction A, "service page": a TTR OS page is built like the site's treatment pages, in the site's design
@@ -35,7 +36,7 @@ export function Design({ page }: { page: V2Page }) {
         <div className="grid gap-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16">
           <div className="lg:order-2">
             <div className="photo-frame relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-panel)] lg:aspect-square">
-              <Image
+              <Image {...ttrAttr(page.photo)}
                 src={page.photo.src}
                 alt={page.photo.alt || page.title}
                 fill
@@ -97,7 +98,7 @@ export function Design({ page }: { page: V2Page }) {
           <div className="grid items-start gap-10 rounded-[var(--radius-panel)] bg-mist p-5 sm:p-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:p-10 lg:gap-20 lg:p-14">
             <div className="w-full max-w-[460px] justify-self-center md:max-w-none md:self-stretch">
               <div className="photo-frame relative aspect-[1121/1403] overflow-hidden rounded-[var(--radius-panel)] bg-[linear-gradient(180deg,#f5f2e9_0%,#d3e0e0_100%)] md:sticky md:top-28 [&_img]:mix-blend-multiply">
-                <Image src={page.doctor.src} alt={page.doctor.alt} fill sizes="(min-width: 1340px) 480px, (min-width: 768px) 40vw, 100vw" className="object-contain object-bottom" />
+                <Image {...ttrAttr(page.doctor)} src={page.doctor.src} alt={page.doctor.alt} fill sizes="(min-width: 1340px) 480px, (min-width: 768px) 40vw, 100vw" className="object-contain object-bottom" />
               </div>
             </div>
             <div>

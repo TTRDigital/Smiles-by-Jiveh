@@ -11,6 +11,7 @@ import { onHold, WEDDING_SLUG } from "@/lib/data/on-hold";
 import { images } from "@/lib/data/images";
 import { equestrianEs } from "@/lib/data/communities";
 import { spanishEquestrianOnHold } from "@/lib/data/on-hold";
+import { applySwaps, swapsFromCms, NO_SWAPS, type Swaps } from "@/lib/photo-swaps";
 import type {
   AboutContent,
   AppointmentContent,
@@ -287,3 +288,16 @@ export const getPrivacy = cache(async (): Promise<LegalContent> => {
   const cms = await sanityFetch<Partial<LegalContent>>(`*[_id == "privacyPage"][0]{ heading, updated, body, ${SEO} }`, {}, ["privacyPage"]);
   return merge(fallbackPrivacy, cms);
 });
+
+/* ---------- Photo and word swaps (TTR-6226) ---------- */
+
+/** A built-in page's photo and word swaps (lib/photo-swaps.ts), published only. None when Sanity has none or can't be reached: the page shows as it is. */
+export const getSwaps = cache(async (path: string): Promise<Swaps> => {
+  const raw = await sanityFetch<Record<string, unknown>>(`*[_type == "photoSwaps" && path == $path && !(_id in path("drafts.**"))][0]{"swaps": swaps[]{_key, from, "image": image${IMG}}, textSwaps}`, { path }, ["photoSwaps"]);
+  return raw ? swapsFromCms(raw, (v) => (typeof v.src === "string" && v.src ? { src: v.src, alt: typeof v.alt === "string" ? v.alt : "", width: Number(v.width) || undefined, height: Number(v.height) || undefined } : null)) : NO_SWAPS;
+});
+/** The page's own content with its swaps applied, for what the page shows. Never used for metadata. */
+export async function swapped<T>(path: string, value: T | Promise<T>): Promise<T> {
+  const [v, s] = await Promise.all([value, getSwaps(path)]);
+  return applySwaps(v, s);
+}

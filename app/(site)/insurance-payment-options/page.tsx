@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getInsurance } from "@/lib/content";
+import { getInsurance, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { rich } from "@/lib/rich";
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function InsurancePage() {
-  const page = await getInsurance();
+  const page = await swapped("/insurance-payment-options/", getInsurance());
   const p = page.payment;
   return (
     <>

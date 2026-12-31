@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAbout } from "@/lib/content";
+import { getAbout, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd, PageJsonLd, SeoSchema } from "@/components/ui/JsonLd";
@@ -22,7 +22,7 @@ const fmt = (s: { value: number; decimals?: number; suffix?: string }) =>
   `${s.value.toLocaleString("en-US", { minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ""}`;
 
 export default async function WhoWeArePage() {
-  const page = await getAbout();
+  const page = await swapped("/who-we-are/", getAbout());
   return (
     <div>
       <PageJsonLd path="/who-we-are/" />

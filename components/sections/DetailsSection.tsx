@@ -7,6 +7,7 @@ import { ReadMore } from "@/components/ui/ReadMore";
 import { RichText } from "@/components/ui/RichText";
 import { CardSection } from "@/components/sections/Card";
 import { DetailItem } from "@/components/sections/DetailItem";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /** Each topic as a soft card (no "on this page" list, Kia, Dec 10): heading and text, or a photo beside the text. On phones the topics open on tap. */
 export function DetailsSection({ block }: { block: DetailsBlock }) {
@@ -38,7 +39,7 @@ export function DetailsSection({ block }: { block: DetailsBlock }) {
                   }
                   media={
                     <div className="photo-frame relative mt-5 overflow-hidden rounded-[20px] md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0">
-                      <Image
+                      <Image {...ttrAttr(it.image)}
                         src={it.image.src}
                         alt={it.image.alt || it.heading}
                         width={it.image.width ?? 800}

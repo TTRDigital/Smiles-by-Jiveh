@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getHome, getShared, getSiteSettings, getTestimonials } from "@/lib/content";
+import { getHome, getShared, getSiteSettings, getTestimonials, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { HomeAbout, HomeApproach, HomeBeforeAfter, HomeContact, HomeCtaBand, HomeDoctor, HomeHero, HomeIntro, HomeServices } from "@/components/home/HomeSections";
 import { Process } from "@/components/sections/SharedSections";
@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [home, settings, reviews, shared] = await Promise.all([getHome(), getSiteSettings(), getTestimonials(), getShared()]);
+  const [home, settings, reviews, shared] = await Promise.all([swapped("/", getHome()), getSiteSettings(), getTestimonials(), swapped("/", getShared())]);
   return (
     <>
       <PageJsonLd path="/" />
