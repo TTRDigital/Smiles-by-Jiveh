@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { HomeCtaBand } from "@/components/home/HomeSections";
-import { Process } from "@/components/sections/SharedSections";
+import { Process, ReviewsCard } from "@/components/sections/SharedSections";
 import { Button } from "@/components/ui/Button";
 import { Pill } from "@/components/ui/Pill";
 import { RichText } from "@/components/ui/RichText";
@@ -154,6 +154,9 @@ export function Design({ page }: { page: V2Page }) {
           </div>
         </div>
       </section>
+
+      {/* The practice's real Google reviews, as on the service pages (TTR-6238, TTR-5413); English pages only. */}
+      {page.lang !== "es" && page.reviews?.length ? <ReviewsCard id="reviews" data={page.shared.testimonials} settings={page.settings} reviews={page.reviews} /> : null}
 
       {/* 6. Closing band. */}
       <HomeCtaBand band={band} />
