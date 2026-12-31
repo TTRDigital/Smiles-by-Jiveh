@@ -337,6 +337,16 @@
       "source": "/images-smiles-by-jiveh/dental-treatment/dental-crown-1.jpg/",
       "destination": "/dental-crowns/",
       "permanent": true
+    },
+    {
+      "source": "/images-smiles-by-jiveh/dental-treatment/worn-teeth.jpg",
+      "destination": "/worn-teeth-rehabilitation/",
+      "permanent": true
+    },
+    {
+      "source": "/images-smiles-by-jiveh/dental-treatment/worn-teeth.jpg/",
+      "destination": "/worn-teeth-rehabilitation/",
+      "permanent": true
     }
   ],
   "headers": [
