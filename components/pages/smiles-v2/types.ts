@@ -1,4 +1,4 @@
-import type { HomeContent, Img, Rich, SharedSections, SiteSettings } from "@/lib/types";
+import type { HomeContent, Img, Rich, SharedSections, SiteSettings, Testimonial } from "@/lib/types";
 import type { Faq, Lang, Related, Section, Words } from "./content";
 
 /** Everything the smiles-v2 design shows for one page or post. */
@@ -20,4 +20,6 @@ export type V2Page = {
   home: HomeContent;
   shared: SharedSections;
   settings: SiteSettings;
+  /** The practice's Google reviews (English pages), shown above the closing band. */
+  reviews?: Testimonial[];
 };

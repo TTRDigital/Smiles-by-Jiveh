@@ -1,5 +1,5 @@
 import type { Img, Rich } from "@/lib/types";
-import { getHome, getShared, getSiteSettings, getTreatments } from "@/lib/content";
+import { getHome, getShared, getSiteSettings, getTestimonials, getTreatments } from "@/lib/content";
 import { formatDate } from "@/lib/text";
 import { images } from "@/lib/data/images";
 import { beforeAfterOf, closestTreatment, heroPhoto, langOf, parseBody, relatedServices, words } from "@/components/pages/smiles-v2/content";
@@ -15,7 +15,7 @@ export const TTR_DESIGN = "smiles-v2";
  * This file gathers what the design shows; Design.tsx lays it out.
  */
 export async function SanityPageLayout({ slug, title, body, image, date }: { slug: string; title: string; body: Rich; image?: Img; date?: string }) {
-  const [treatments, home, shared, settings] = await Promise.all([getTreatments(), getHome(), getShared(), getSiteSettings()]);
+  const [treatments, home, shared, settings, reviews] = await Promise.all([getTreatments(), getHome(), getShared(), getSiteSettings(), getTestimonials()]);
   const lang = langOf(title, body);
   // A Spanish page is about the practice, not one treatment: the team photo, no before and after.
   const match = lang === "es" ? null : closestTreatment(slug, treatments);
@@ -33,6 +33,7 @@ export async function SanityPageLayout({ slug, title, body, image, date }: { slu
     home,
     shared,
     settings,
+    reviews,
   };
 
   // TTR OS design mark: the portal's design gate looks for it in the page's HTML. It sits on this wrapper, not <body>
